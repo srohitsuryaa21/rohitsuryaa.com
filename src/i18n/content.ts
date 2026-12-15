@@ -67,7 +67,7 @@ export const home = {
       label: 'Where I have been', title: 'Built across', titleEm: 'the stack.',
       timeline: [
         { when: '2020 to 2024', what: 'BTech, Big Data Computer Science', where: 'SRM University · Chennai, India', body: 'Distributed data and algorithms. Both IEEE papers came from here.', tags: [] as string[] },
-        { when: '2024 to 2025', what: 'Associate Software Developer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, access control and compliance workflows for a cybersecurity startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
+        { when: '2024 to 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, access control and compliance workflows for a cybersecurity startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
         { when: '2025 to now', what: 'MSc Data Science', where: 'Hochschule Fulda · Germany', body: 'Statistics, ML and data engineering. Most projects here grew from it.', tags: [] as string[] },
       ],
       papersLabel: 'IEEE publications',
@@ -148,7 +148,7 @@ export const home = {
       label: 'Wo ich war', title: 'Vom Backend', titleEm: 'bis zum Modell.',
       timeline: [
         { when: '2020 bis 2024', what: 'B.Tech. Big Data Computer Science', where: 'SRM University · Chennai, Indien', body: 'Verteilte Daten und Algorithmen. Beide IEEE Paper entstanden hier.', tags: [] as string[] },
-        { when: '2024 bis 2025', what: 'Associate Software Developer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, Zugriffskontrolle und Compliance Abläufe für ein Cybersecurity Startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
+        { when: '2024 bis 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, Zugriffskontrolle und Compliance Abläufe für ein Cybersecurity Startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
         { when: '2025 bis heute', what: 'M.Sc. Data Science', where: 'Hochschule Fulda · Deutschland', body: 'Statistik, ML und Data Engineering. Die meisten Projekte hier sind daraus entstanden.', tags: [] as string[] },
       ],
       papersLabel: 'Veröffentlichungen bei IEEE',
