@@ -7,6 +7,8 @@ import '../styles/site.css';
 import { localePath, type Lang } from '../i18n/content';
 interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[] }
 const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [] } = Astro.props;
+// raise this when the share images change: LinkedIn, WhatsApp and Slack keep their own copy per address
+const ogVersion = '?v=2';
 const url = (l: Lang) => `https://rohitsuryaa.com${localePath(l, path)}`;
 const abs = (p: string) => `https://rohitsuryaa.com${p}`;
 ---
@@ -33,7 +35,7 @@ const abs = (p: string) => `https://rohitsuryaa.com${p}`;
   <meta property="og:description" content={description} />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content="Rohit Suryaa" />
-  <meta property="og:image" content={abs(image)} />
+  <meta property="og:image" content={abs(image + ogVersion)} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
@@ -43,7 +45,7 @@ const abs = (p: string) => `https://rohitsuryaa.com${p}`;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={abs(image)} />
+  <meta name="twitter:image" content={abs(image + ogVersion)} />
   {schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })} />}
   <script is:inline>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f6f4ef'}}catch(e){}</script>
 </head>
