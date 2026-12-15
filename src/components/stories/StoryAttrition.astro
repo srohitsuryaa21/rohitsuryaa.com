@@ -1,6 +1,6 @@
 ---
 // Employee attrition. Numbers: the notebook in github.com/srohitsuryaa21/employee-attrition-prediction, rerun on the
-// real IBM HR Analytics dataset (1,470 employees, 237 left). Group rates computed directly from that dataset.
+// IBM HR Analytics sample dataset (1,470 employees, 237 left). Group rates computed directly from that dataset.
 // Real world: CNBC, April 2019 (IBM's predictive attrition program).
 import ScrollStory, { type Step } from '../ScrollStory.astro';
 import type { Lang } from '../../i18n/content';
@@ -10,7 +10,7 @@ const src = [{ label: 'CNBC, April 2019', url: 'https://www.cnbc.com/2019/04/03/
 const steps: Step[] = de ? [
   { k: 'q', h: 'Wer geht als Nächstes, und warum?', p: '1.470 Mitarbeiter in den HR Daten von IBM. 237 davon sind gegangen.' },
   { k: 'trap', h: 'Genauigkeit lügt hier.', p: 'Wer sagt, dass niemand geht, liegt schon zu 83,9 % richtig. Also habe ich nach AUC verglichen.' },
-  { k: 'mirage', h: 'Mein erstes Ergebnis war eine Täuschung.', p: 'Eine synthetische Kopie der Daten ergab AUC 0,565, fast Zufall. Mit den echten Daten: 0,80.' },
+  { k: 'mirage', h: 'Mein erstes Ergebnis war eine Täuschung.', p: 'Eine synthetische Kopie der Daten ergab AUC 0,565, fast Zufall. Mit IBMs eigenem Datensatz: 0,80.' },
   { k: 'result', h: 'Das einfachste Modell gewann.', p: 'Logistische Regression: AUC 0,80, vor drei komplexeren Modellen.' },
   { k: 'why', h: 'Überstunden verdreifachen das Risiko fast.', p: 'Mit Überstunden gingen 30,5 %, ohne 10,4 %.' },
   { k: 'roles', h: 'Vertrieb geht am häufigsten.', p: '39,8 % der Vertriebsmitarbeiter gingen. 2,5 % der Forschungsleiter.' },
@@ -20,7 +20,7 @@ const steps: Step[] = de ? [
 ] : [
   { k: 'q', h: 'Who leaves next, and why?', p: '1,470 employees in IBM’s HR data. 237 of them left.' },
   { k: 'trap', h: 'Accuracy lies here.', p: 'Predict that nobody leaves and you are 83.9% right. So I compared models by AUC.' },
-  { k: 'mirage', h: 'My first result was a mirage.', p: 'A synthetic copy of the data gave AUC 0.565, close to a coin flip. On the real data: 0.80.' },
+  { k: 'mirage', h: 'My first result was a mirage.', p: 'A synthetic copy of the data gave AUC 0.565, close to a coin flip. On IBM’s own dataset: 0.80.' },
   { k: 'result', h: 'The simplest model won.', p: 'Logistic regression: AUC 0.80, ahead of three more complex models.' },
   { k: 'why', h: 'Overtime nearly triples the risk.', p: '30.5% of people on overtime left. Without overtime, 10.4%.' },
   { k: 'roles', h: 'Sales reps leave most.', p: '39.8% of sales representatives left. 2.5% of research directors.' },
@@ -78,7 +78,7 @@ const roles = [
     <text x="195" y={404 - 0.565 * 360} class="t-mid mid">{dec(0.565, 3)}</text>
     <text x="405" y={404 - 0.798 * 360} class="t-mid mid t-hl">{dec(0.80)}</text>
     <text x="195" y="448" class="t-cap mid">{n('Synthetic copy', 'Synthetische Kopie')}</text>
-    <text x="405" y="448" class="t-cap mid">{n('Real IBM data', 'Echte IBM Daten')}</text>
+    <text x="405" y="448" class="t-cap mid">{n('IBM sample data', 'IBM Beispieldaten')}</text>
   </g>
 
   <g data-show="result">

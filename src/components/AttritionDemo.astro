@@ -1,5 +1,5 @@
 ---
-// "Try it": a logistic regression on eight features of the real IBM HR dataset, run live in the browser.
+// "Try it": a logistic regression on eight features of IBM's sample HR dataset, run live in the browser.
 // The model and its cross validated AUC come from scripts/demos/attrition-model.py.
 import model from '../data/demos/attrition.json';
 import type { Lang } from '../i18n/content';
@@ -43,7 +43,7 @@ const labels: Record<string, string> = {
       <div class="demo-meter"><i data-meter></i><span class="demo-base" style={`left:${base}%`}><small class="mono">{n('average', 'Schnitt')} {de ? String(base).replace('.', ',') : base}%</small></span></div>
       <p class="mono demo-cap">{n('Why', 'Warum')}</p>
       <ul class="demo-why" data-why></ul>
-      <p class="demo-note mono">{n(`Logistic regression on ${model.rows.toLocaleString('en-US')} real IBM HR records, 8 features, cross validated AUC ${fmt(model.auc)}. A learning tool, not a way to judge real people.`, `Logistische Regression auf ${model.rows.toLocaleString('de-DE')} echten HR Datensätzen von IBM, 8 Merkmale, kreuzvalidierte AUC ${fmt(model.auc)}. Ein Lernwerkzeug, kein Urteil über echte Menschen.`)}</p>
+      <p class="demo-note mono">{n(`Logistic regression on ${model.rows.toLocaleString('en-US')} records from IBM’s sample HR dataset, 8 features, cross validated AUC ${fmt(model.auc)}. A learning tool, not a way to judge real people.`, `Logistische Regression auf ${model.rows.toLocaleString('de-DE')} Einträgen aus IBMs HR Beispieldaten, 8 Merkmale, kreuzvalidierte AUC ${fmt(model.auc)}. Ein Lernwerkzeug, kein Urteil über echte Menschen.`)}</p>
     </div>
   </div>
 </section>
