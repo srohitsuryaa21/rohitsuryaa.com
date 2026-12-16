@@ -24,7 +24,7 @@ Homepage sequence (a thin accent progress bar runs across the top):
 4. **Numbers.** Counters: 96%, 110,123, 63K, 02.
 5. **Work showcase (pinned).** On desktop, a project index sits on the left with the active project highlighted and a progress rail. Each project wipes up over the previous one, which sinks back, and scrolling snaps to one project at a time. Clicking the index jumps to a project. Mobile and short screens get a stacked list with clip reveals.
 6. **Principles.** Stacking sticky cards that recede in 3D as they are covered.
-7. **Experience.** Scroll-drawn timeline whose entries light up as the line reaches them, plus IEEE papers and certifications.
+7. **Experience.** Scroll-drawn timeline whose entries light up as the line reaches them, plus IEEE papers. Below it, the certificates: a wall of seals (`src/components/Certificates.astro`, data in `src/data/certs.ts`), each linking to the original.
 8. **Toolkit network (pinned).** A six-layer network (`src/components/Network.astro`): raw data, clean and shape, model, build, ship, results. Each node is a tool. While the section is pinned, the camera moves down one layer at a time and the connections draw in as the signal passes. The text on the left follows the current layer. Reduced motion shows the whole network and all six layers as plain text.
 9. **Contact.** Curtain reveal: the footer is uncovered from underneath. It has a magnetic button, copy-email and Fulda local time.
 
@@ -73,4 +73,4 @@ To regenerate, run `python scripts/brand/make-logo.py` (needs `fonttools` and `b
 
 ## Résumés
 
-`public/resumes/*.pdf` are generated from `scripts/resume/resume.html` (`?lang=de` for German), printed to A4 with Chrome. The template holds the content for both languages and follows the site: the same projects, numbers and wording, and no dashes. The previous PDFs are kept in `archive/resumes-2026-09/`. Update the template, not the PDFs.
+`public/resumes/*.pdf` are generated from `scripts/resume/resume.html` (`?lang=de` for German), printed to A4 with Chrome (`node scripts/resume/render.mjs`). Keep both on two pages. The template holds the content for both languages and follows the site: the same projects, numbers and wording, and no dashes. The previous PDFs are kept in `archive/resumes-2026-09/`. Update the template, not the PDFs.

@@ -1,5 +1,6 @@
 // Structured data for search engines (schema.org JSON-LD): who the site is about, and what each page is.
 import { site, type Lang } from '../i18n/content';
+import { certs } from './certs';
 
 export const origin = 'https://rohitsuryaa.com';
 const personId = `${origin}/#person`;
@@ -15,7 +16,8 @@ export const person = (lang: Lang) => ({
   jobTitle: lang === 'de' ? 'Softwareentwickler und Data Scientist' : 'Software Developer and Data Scientist',
   address: { '@type': 'PostalAddress', addressLocality: 'Fulda', addressCountry: 'DE' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Hochschule Fulda' },
-  knowsAbout: ['Data science', 'Machine learning', 'Time series forecasting', 'Data engineering', 'Backend development', 'C#', '.NET', 'Python', 'AI agents', 'LangGraph'],
+  knowsAbout: ['Data science', 'Machine learning', 'Time series forecasting', 'Data engineering', 'Backend development', 'C#', '.NET', 'Python', 'AI agents', 'LangGraph', 'Model Context Protocol'],
+  hasCredential: certs.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: c.by }, ...(c.url ? { url: new URL(c.url, origin).href } : {}) })),
   sameAs: [site.linkedin, site.github],
 });
 

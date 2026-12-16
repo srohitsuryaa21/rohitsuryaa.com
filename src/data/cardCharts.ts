@@ -67,6 +67,16 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
         { v: '20', l: n('tests', 'Tests') }, { v: n('1.5 s', '1,5 s'), l: n('to run', 'Laufzeit') }, { v: '0', l: n('tokens', 'Tokens') },
       ] },
     ],
+    'mcp-document-chat': [
+      { kind: 'cols', h: n('One plug instead of many.', 'Ein Stecker statt vieler.'), note: n('Connections between 3 apps and 3 tools', 'Verbindungen zwischen 3 Apps und 3 Werkzeugen'), max: 9, rows: [
+        { l: n('Each to each', 'Jede mit jedem'), v: 9, d: '9', tone: 'bad' },
+        { l: n('Through MCP', 'Über MCP'), v: 6, d: '6', tone: 'hl' },
+      ] },
+      { kind: 'bars', h: n('21 tests, all passing.', '21 Tests, alle bestanden.'), note: n('No API key needed', 'Ohne API Schlüssel'), max: 15, rows: [
+        { l: n('Chat app', 'Chat App'), v: 15, d: '15', tone: 'hl' },
+        { l: n('Five demos', 'Fünf Demos'), v: 6, d: '6' },
+      ] },
+    ],
     'finguard-payops': [
       { kind: 'stack', h: n('This one scores 85.', 'Diese hier: 85 Punkte.'), note: n('Risk points · 70 review · 90 block', 'Risikopunkte · 70 Prüfung · 90 Sperre'),
         parts: [

@@ -1,0 +1,132 @@
+---
+// MCP Document Chat. Facts: README.md, cli_project/ and advanced_demos/ in github.com/srohitsuryaa21/mcp-course-projects.
+// The document text, the tool names and the 15 + 6 tests are copied from that code. Real world: the MCP changelog of 28 July 2026.
+import ScrollStory, { type Step } from '../ScrollStory.astro';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const src = [{ label: n('MCP changelog, July 2026', 'MCP Changelog, Juli 2026'), url: 'https://modelcontextprotocol.io/specification/2026-07-28/changelog' }];
+const steps: Step[] = de ? [
+  { k: 'q', h: 'Was steht im Bericht?', p: 'Ein Sprachmodell kann deine Dateien nicht von allein öffnen. Es braucht eine Verbindung.' },
+  { k: 'plug', h: 'Ein Stecker statt vieler.', p: 'Das Model Context Protocol ist ein gemeinsamer Standard. Apps und Werkzeuge müssen ihn nur einmal lernen.' },
+  { k: 'parts', h: 'Drei Wege hinein.', p: 'Werkzeuge wählt Claude. Dokumente holt die App. Befehle startet der Mensch.' },
+  { k: 'loop', h: 'Fragen, nachsehen, antworten.', p: 'Claude bittet um ein Werkzeug, mein Server führt es aus, und die Schleife läuft, bis die Antwort steht.' },
+  { k: 'tests', h: 'Dann habe ich es stabil gemacht.', p: 'Basis sind die Kursdateien von Anthropic. Dazu kamen ein Befehl zum Zusammenfassen, mehrere behobene Abstürze und 21 Tests.' },
+  { k: 'demos', h: 'Fünf Demos schauen tiefer.', p: 'Selbst geschrieben, eine pro Thema. Eine zeigt jede Nachricht zwischen Client und Server.' },
+  { k: 'real', h: 'Der Standard bewegt sich.', p: 'Die Version vom Juli 2026 braucht keinen Handshake und keine Sitzungen mehr. Meine Demos zeigen noch die Version aus dem Kurs.', src },
+] : [
+  { k: 'q', h: 'What does the report say?', p: 'A language model can’t open your files on its own. It needs a connection.' },
+  { k: 'plug', h: 'One plug instead of many.', p: 'The Model Context Protocol is a shared standard. Apps and tools only have to learn it once.' },
+  { k: 'parts', h: 'Three ways in.', p: 'Claude picks the tools. The app fetches the documents. You start the commands.' },
+  { k: 'loop', h: 'Ask, look it up, answer.', p: 'Claude asks for a tool, my server runs it, and the loop repeats until there is an answer.' },
+  { k: 'tests', h: 'Then I made it hold up.', p: 'It starts from Anthropic’s course files. I added a summarize command, fixed several crashes and wrote 21 tests.' },
+  { k: 'demos', h: 'Five demos go deeper.', p: 'Written from scratch, one per topic. One of them shows every message between client and server.' },
+  { k: 'real', h: 'The standard keeps moving.', p: 'The July 2026 version dropped the handshake and the sessions. My demos still show the version the course teaches.', src },
+];
+const apps = ['Chat', 'Editor', 'Agent'];
+const tools = [n('Files', 'Dateien'), n('Database', 'Datenbank'), n('Calendar', 'Kalender')];
+const ys = [110, 230, 350];
+const parts = [
+  { t: n('Tools', 'Werkzeuge'), who: n('Claude decides', 'Claude entscheidet'), c: ['read_doc_contents', 'edit_document'] },
+  { t: n('Resources', 'Ressourcen'), who: n('The app fetches', 'Die App holt sie'), c: ['@report.pdf'] },
+  { t: 'Prompts', who: n('You start them', 'Du startest sie'), c: ['/summarize', '/format'] },
+];
+const lanes = [{ x: 90, t: n('You', 'Du') }, { x: 300, t: 'Claude' }, { x: 510, t: n('My server', 'Mein Server') }];
+const msgs = [
+  { a: 0, b: 1, t: n('What is in the report?', 'Was steht im Bericht?') },
+  { a: 1, b: 2, t: 'read_doc_contents' },
+  { a: 2, b: 1, t: n('a 20m condenser tower', 'ein 20 m Kondensatorturm') },
+  { a: 1, b: 0, t: n('It covers a 20m tower.', 'Es geht um einen Turm.') },
+];
+const demos = [
+  ['Sampling', n('the server asks Claude', 'der Server fragt Claude')],
+  ['Notifications', n('logs and progress', 'Logs und Fortschritt')],
+  ['Roots', n('only approved folders', 'nur erlaubte Ordner')],
+  ['JSON, stdio', n('the raw messages', 'die rohen Nachrichten')],
+  ['StreamableHTTP', n('three server modes', 'drei Servermodi')],
+];
+---
+<ScrollStory steps={steps} label={n('The story', 'Die Geschichte')} sources={n('Sources', 'Quellen')}>
+  <g data-show="q">
+    <rect x="60" y="90" width="480" height="280" rx="20" class="box pop" />
+    <circle cx="90" cy="118" r="5" class="dot" /><circle cx="108" cy="118" r="5" class="dot" /><circle cx="126" cy="118" r="5" class="dot" />
+    <text x="92" y="190" class="t-mid"><tspan class="t-hl">&gt;</tspan> {n('What does', 'Was steht in')}</text>
+    <text x="92" y="236" class="t-mid t-hl">@report.pdf</text>
+    <text x="92" y="282" class="t-mid">{n('say?', 'drin?')}</text>
+    <rect x="92" y="312" width="15" height="28" class="bar hl" />
+  </g>
+
+  <g data-show="plug">
+    {ys.flatMap((y, i) => [
+      <path d={`M190 ${y} C245 ${y} 235 230 256 230`} pathLength="1" class="ln hl draw" style={`--i:${i}`} />,
+      <path d={`M344 230 C365 230 355 ${y} 410 ${y}`} pathLength="1" class="ln hl draw" style={`--i:${i + 3}`} />,
+    ])}
+    {ys.map((y, i) => (
+      <g>
+        <rect x="50" y={y - 32} width="140" height="64" rx="12" class="box" /><text x="120" y={y + 6} class="t-lbl mid">{apps[i]}</text>
+        <rect x="410" y={y - 32} width="140" height="64" rx="12" class="box" /><text x="480" y={y + 6} class="t-lbl mid">{tools[i]}</text>
+      </g>
+    ))}
+    <rect x="256" y="186" width="88" height="88" rx="20" class="box hl pop" /><text x="300" y="238" class="t-lbl mid t-hl">MCP</text>
+    <text x="300" y="436" class="t-cap mid">{n('6 connections instead of 9', '6 Verbindungen statt 9')}</text>
+  </g>
+
+  <g data-show="parts">
+    {parts.map((b, i) => (
+      <g class="pop" style={`--i:${i}`}>
+        <rect x="40" y={54 + i * 124} width="520" height="104" rx="16" class={i === 0 ? 'box hl' : 'box'} />
+        <text x="68" y={100 + i * 124} class="t-mid">{b.t}</text>
+        <text x="68" y={130 + i * 124} class="t-cap">{b.who}</text>
+        {b.c.map((c, j) => <text x="532" y={(b.c.length > 1 ? 98 + j * 28 : 112) + i * 124} class="t-lbl end t-hl">{c}</text>)}
+      </g>
+    ))}
+  </g>
+
+  <g data-show="loop">
+    {lanes.map((l, i) => (
+      <g>
+        <line x1={l.x} x2={l.x} y1="84" y2="430" class="ln" />
+        <rect x={l.x - 70} y="36" width="140" height="48" rx="12" class={i === 2 ? 'box hl' : 'box'} /><text x={l.x} y="66" class="t-lbl mid">{l.t}</text>
+      </g>
+    ))}
+    {msgs.map((m, i) => {
+      const a = lanes[m.a].x, b = lanes[m.b].x, y = 148 + i * 78, d = Math.sign(b - a) * 8;
+      return <g class="pop" style={`--i:${i * 3}`}><text x={(a + b) / 2} y={y - 14} class="t-lbl mid" style="font-size:14px">{m.t}</text><line x1={a + d} x2={b - d} y1={y} y2={y} class="arrow" /></g>;
+    })}
+  </g>
+
+  <g data-show="tests">
+    <text x="60" y="180" class="t-huge">21</text>
+    <text x="200" y="150" class="t-lbl">{n('tests, all passing', 'Tests, alle bestanden')}</text>
+    <text x="200" y="176" class="t-cap">{n('no API key needed', 'ohne API Schlüssel')}</text>
+    {Array.from({ length: 21 }, (_, i) => {
+      const demo = i >= 15;
+      return <rect x={60 + (i % 15) * 32} y={demo ? 350 : 240} width="24" height="24" rx="6" class={demo ? 'bar pop' : 'bar hl pop'} style={`--i:${i % 15}`} />;
+    })}
+    <text x="60" y="292" class="t-cap">15 · {n('chat app', 'Chat App')}</text>
+    <text x="60" y="402" class="t-cap">6 · Demos</text>
+  </g>
+
+  <g data-show="demos">
+    {demos.map(([t, s], i) => (
+      <g class="pop" style={`--i:${i}`}>
+        <rect x="40" y={40 + i * 78} width="520" height="64" rx="14" class={i === 3 ? 'box hl' : 'box'} />
+        <text x="66" y={78 + i * 78} class="t-lbl">{t}</text>
+        <text x="534" y={77 + i * 78} class="t-cap end">{s}</text>
+      </g>
+    ))}
+  </g>
+
+  <g data-show="real">
+    <text x="300" y="120" class="t-cap mid">{n('MCP specification', 'MCP Spezifikation')}</text>
+    <text x="300" y="206" class="t-big mid t-hl">{n('28 July 2026', '28. Juli 2026')}</text>
+    {[n('Handshake', 'Handshake'), n('Sessions', 'Sitzungen')].map((t, i) => (
+      <g class="pop" style={`--i:${i}`}>
+        <rect x={110 + i * 200} y="270" width="180" height="68" rx="14" class="box" style="stroke-dasharray:6 6" />
+        <text x={200 + i * 200} y="311" class="t-lbl mid t-dim" style="text-decoration:line-through">{t}</text>
+      </g>
+    ))}
+    <text x="300" y="390" class="t-cap mid">{n('every request stands alone', 'jede Anfrage steht für sich')}</text>
+  </g>
+</ScrollStory>

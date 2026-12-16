@@ -6,6 +6,7 @@ import Exhibit from './Exhibit.astro';
 import CardChart from './CardChart.astro';
 import { cardCharts } from '../data/cardCharts';
 import Network from './Network.astro';
+import Certificates from './Certificates.astro';
 import OnMyDesk from './OnMyDesk.astro';
 import { projects, localize } from '../data/projects';
 import { home, site, localePath, type Lang } from '../i18n/content';
@@ -225,12 +226,11 @@ const glyphs = [0, 1, 2];
         <h3 class="mono">{t.experience.papersLabel}</h3>
         <ul>{t.experience.papers.map((title, i) => <li><a href={`https://doi.org/${dois[i]}`} target="_blank" rel="noopener"><span class="mono">{i ? '2024' : '2023'}</span><b>{title}</b><span>↗</span></a></li>)}</ul>
       </div>
-      <div data-reveal>
-        <h3 class="mono">{t.experience.certsLabel}</h3>
-        <ul>{t.experience.certs.map((c) => <li><div><span class="mono">✓</span><b>{c.name}</b><span class="mono by">{c.by}</span></div></li>)}</ul>
-      </div>
     </div>
   </section>
+
+  <!-- CERTIFICATES (a wall of seals) -->
+  <Certificates lang={lang} />
 
   <!-- 07 TOOLKIT (a network you travel down) -->
   <Network lang={lang} />

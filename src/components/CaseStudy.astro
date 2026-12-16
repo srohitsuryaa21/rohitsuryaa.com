@@ -10,6 +10,7 @@ import StoryFinGuard from './stories/StoryFinGuard.astro';
 import StoryDefi from './stories/StoryDefi.astro';
 import StoryAviation from './stories/StoryAviation.astro';
 import StoryAttrition from './stories/StoryAttrition.astro';
+import StoryMcp from './stories/StoryMcp.astro';
 import StoryJumo from './stories/StoryJumo.astro';
 import AttritionDemo from './AttritionDemo.astro';
 import { person, caseStudy, breadcrumbs, origin } from '../data/seo';
@@ -29,7 +30,7 @@ const [first, ...rest] = project.name.split(' ');
 const Story = ({
   'windmill-pitch-prediction': StoryWindmill, 'supply-chain-intelligence': StorySupply, 'luxury-concierge': StoryConcierge,
   'finguard-payops': StoryFinGuard, 'defi-farmer-platform': StoryDefi, 'aviation-delay-ontology': StoryAviation,
-  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo,
+  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp,
 } as Record<string, any>)[project.slug];
 const path = `/work/${project.slug}/`;
 const pageUrl = `${origin}${localePath(lang, path)}`;

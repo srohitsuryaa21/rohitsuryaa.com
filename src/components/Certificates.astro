@@ -1,0 +1,44 @@
+---
+// Certificates as a wall of seals. Each seal is a rosette like the line work on banknotes: one closed curve, repeated by rotation.
+import { certs } from '../data/certs';
+import { projects } from '../data/projects';
+import { home, localePath, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang].certificates;
+const month = new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const TURNS = 12;
+const rosette = (petals: number) => Array.from({ length: 145 }, (_, i) => {
+  const a = (i / 144) * Math.PI * 2;
+  const r = 57 + 17 * Math.cos(petals * a);
+  return `${i ? 'L' : 'M'}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+}).join('') + 'Z';
+const short = (slug: string) => projects.find((p) => p.slug === slug)!.short;
+---
+<section class="certs" id="certificates" aria-labelledby="certs-title">
+  <div class="section-label mono"><span>{t.label}</span></div>
+  <div class="certs-head">
+    <h2 id="certs-title">{t.title} <em>{t.titleEm}</em></h2>
+    <p>{t.intro}</p>
+  </div>
+  <ul class="cert-grid">
+    {certs.map((c, i) => (
+      <li class="cert" style={`--c:${c.color}`} data-reveal>
+        <svg class="seal" viewBox="-110 -110 220 220" aria-hidden="true">
+          <defs><path id={`rose-${i}`} d={rosette(c.petals)} /><path id={`ring-${i}`} d="M0 91a91 91 0 1 1 .01 0" /></defs>
+          <circle r="106" class="seal-edge" /><circle r="82" class="seal-edge" />
+          <g class="seal-rose">{Array.from({ length: TURNS }, (_, k) => <use href={`#rose-${i}`} transform={`rotate(${(k * 360) / c.petals / TURNS})`} />)}</g>
+          <text class="seal-ring"><textPath href={`#ring-${i}`} textLength="560" startOffset="3">{`${c.by} ✦ `.repeat(3).trim()}</textPath></text>
+          <circle r="35" class="seal-core" /><text class="seal-mark" y="6" style={`font-size:${c.mark.length > 4 ? 18 : 21}px`}>{c.mark}</text>
+        </svg>
+        <div class="cert-text">
+          <p class="mono cert-by">{c.by}</p>
+          <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h3>
+          <p class="cert-body">{c.body[lang]}</p>
+          {c.project && <a class="cert-project" href={localePath(lang, `/work/${c.project}/`)}>{t.built} {short(c.project)} →</a>}
+        </div>
+        {(c.date || c.url) && <p class="cert-foot mono"><span>{c.date && <time datetime={c.date}>{month.format(new Date(c.date))}</time>}</span>{c.url && <span class="cert-check" aria-hidden="true">{t.check} ↗</span>}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

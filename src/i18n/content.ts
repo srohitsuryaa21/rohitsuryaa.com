@@ -16,7 +16,7 @@ export const localePath = (lang: Lang, path = '/') => (lang === 'en' ? path : `/
 export const home = {
   en: {
     htmlTitle: 'Rohit Suryaa Saravanan | Software Developer & Data Scientist',
-    description: 'Software developer and data scientist in Fulda, Germany. Backends, data pipelines, machine learning and AI agents, with nine projects told as interactive stories.',
+    description: 'Software developer and data scientist in Fulda, Germany. Backends, data pipelines, machine learning and AI agents, with ten projects told as interactive stories.',
     role: 'Software developer & data scientist',
     loaderWords: ['Code', 'Data', 'Models', 'Systems'],
     nav: { work: 'Work', about: 'Who am I', experience: 'Experience', contact: 'Contact', home: 'Rohit Suryaa, back to top', switchLabel: 'Deutsch', switchText: 'DE', toLight: 'Switch to white mode', toDark: 'Switch to dark mode' },
@@ -50,8 +50,8 @@ export const home = {
       { value: 2, suffix: '', label: 'IEEE papers', note: 'Machine learning and blockchain finance', pad: true, why: 'Windmill pitch prediction (2023) and blockchain finance for farmers (2024).' },
     ],
     work: {
-      label: 'What I built', title: 'Nine projects.', titleEm: 'Real questions.',
-      intro: 'One from a real factory line. Eight with all the code on GitHub.',
+      label: 'What I built', title: 'Ten projects.', titleEm: 'Real questions.',
+      intro: 'One from a real factory line. Nine with all the code on GitHub.',
       index: 'Project index', cursor: 'Play ▶', play: 'Play the story', tiles: ['The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
       prev: 'Previous project', next: 'Next project',
     },
@@ -73,9 +73,9 @@ export const home = {
       papersLabel: 'IEEE publications',
       papers: ['Windmill pitch prediction with XGBoost and residual correction', 'A DeFi platform for transparent agricultural finance'],
       more: 'More coming',
-      certsLabel: 'Certifications',
-      certs: [{ name: 'IBM Data Science Professional', by: 'IBM, Coursera' }],
     },
+    // the certificates themselves live in src/data/certs.ts
+    certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:' },
     contact: {
       label: 'Say hello', aside: 'Software, backend, data and ML roles. Germany or remote.',
       kicker: 'Have a problem worth solving?', title: 'Let’s build something', titleEm: 'worth using.',
@@ -98,7 +98,7 @@ export const home = {
   },
   de: {
     htmlTitle: 'Rohit Suryaa Saravanan | Softwareentwickler & Data Scientist',
-    description: 'Softwareentwickler und Data Scientist in Fulda. Backends, Datenpipelines, Machine Learning und Agentensysteme, mit neun Projekten als interaktive Stories.',
+    description: 'Softwareentwickler und Data Scientist in Fulda. Backends, Datenpipelines, Machine Learning und Agentensysteme, mit zehn Projekten als interaktive Stories.',
     role: 'Softwareentwickler & Data Scientist',
     loaderWords: ['Code', 'Daten', 'Modelle', 'Systeme'],
     nav: { work: 'Projekte', about: 'Wer bin ich', experience: 'Erfahrung', contact: 'Kontakt', home: 'Rohit Suryaa, nach oben', switchLabel: 'English', switchText: 'EN', toLight: 'Zum hellen Modus wechseln', toDark: 'Zum dunklen Modus wechseln' },
@@ -131,8 +131,8 @@ export const home = {
       { value: 2, suffix: '', label: 'Veröffentlichungen', note: 'IEEE, Machine Learning und Blockchain', pad: true, why: 'Windrad Pitch Prognose (2023) und Blockchain Finanzierung für Bauern (2024).' },
     ],
     work: {
-      label: 'Was ich gebaut habe', title: 'Neun Projekte.', titleEm: 'Echte Fragen.',
-      intro: 'Eins aus einer echten Fertigungslinie. Acht mit dem ganzen Code auf GitHub.',
+      label: 'Was ich gebaut habe', title: 'Zehn Projekte.', titleEm: 'Echte Fragen.',
+      intro: 'Eins aus einer echten Fertigungslinie. Neun mit dem ganzen Code auf GitHub.',
       index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', tiles: ['Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
       prev: 'Vorheriges Projekt', next: 'Nächstes Projekt',
     },
@@ -154,9 +154,8 @@ export const home = {
       papersLabel: 'Veröffentlichungen bei IEEE',
       papers: ['Vorhersage des Blattwinkels von Windkraftanlagen mit XGBoost und Fehlerkorrektur', 'Transparente Agrarfinanzierung auf der Blockchain'],
       more: 'Fortsetzung folgt',
-      certsLabel: 'Zertifikate',
-      certs: [{ name: 'IBM Data Science Professional', by: 'IBM, Coursera' }],
     },
+    certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:' },
     contact: {
       label: 'Sag hallo', aside: 'Stellen in Software, Backend, Data und ML. Deutschland oder remote.',
       kicker: 'Ein Problem, das sich zu lösen lohnt?', title: 'Bauen wir etwas,', titleEm: 'das man gern benutzt.',

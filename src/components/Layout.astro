@@ -8,7 +8,7 @@ import { localePath, type Lang } from '../i18n/content';
 interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[] }
 const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [] } = Astro.props;
 // raise this when the share images change: LinkedIn, WhatsApp and Slack keep their own copy per address
-const ogVersion = '?v=2';
+const ogVersion = '?v=3';
 const url = (l: Lang) => `https://rohitsuryaa.com${localePath(l, path)}`;
 const abs = (p: string) => `https://rohitsuryaa.com${p}`;
 ---
