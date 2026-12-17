@@ -361,44 +361,54 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .creds li>a{transition:color .3s,padding .4s var(--ease)}
 .creds li>a:hover{color:var(--accent);padding-left:8px}
 
-/* ───────── Certificates: a wall of seals ───────── */
+/* ───────── Certificates: a shelf of columns ───────── */
 .certs{padding:0 var(--gutter) clamp(60px,8vw,120px);background:var(--ink)}
 .certs .section-label{margin-bottom:clamp(30px,4vw,56px)}
 .certs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(36px,4.5vw,72px)}
 .certs-head h2{font:700 clamp(40px,5vw,86px)/.95 var(--display);letter-spacing:-.06em}
 .certs-head h2 em{display:block;color:var(--accent)}
 .certs-head p{max-width:30ch;color:var(--fg-2);font-size:17px;line-height:1.5}
-.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.cert{--hl:var(--cd,var(--c));position:relative;display:flex;flex-direction:column;padding:clamp(22px,2vw,32px);border:1px solid var(--line-d);border-radius:22px;background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--hl) 13%,transparent),transparent 58%),var(--ink-2);transition:border-color .4s}
-.cert:hover,.cert:focus-within{border-color:var(--hl)}
-.seal{display:block;width:min(100%,230px);margin:6px auto 30px;color:var(--hl);overflow:visible}
-.seal-edge{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
-.seal-rose{fill:none;stroke:currentColor;stroke-width:.6;opacity:.8;transition:transform 1.6s var(--ease)}
-.cert:hover .seal-rose{transform:rotate(60deg)}
-.seal-ring{fill:currentColor;font:600 10.5px var(--mono);text-transform:uppercase}
-.seal-core{fill:var(--ink-2);stroke:currentColor;stroke-width:1.2}
-.seal-mark{fill:currentColor;font-family:var(--display);font-weight:800;letter-spacing:-.04em;text-anchor:middle}
-.cert-text{flex:1}
-.cert-by{color:var(--hl)}
-.cert h3{margin:10px 0;font:700 clamp(20px,1.6vw,26px)/1.15 var(--display);letter-spacing:-.035em;text-wrap:balance}
-/* the whole card opens the certificate; the project link sits above it */
-.cert h3 a::after{content:'';position:absolute;inset:0;border-radius:22px}
-.cert h3 a:focus-visible{outline:none}
-.cert h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:4px}
-.cert-body{color:var(--fg-2);font-size:16px;line-height:1.5}
-.cert-project{position:relative;z-index:1;display:inline-block;margin-top:12px;font-size:15px;font-weight:600;border-bottom:1px solid var(--line-d);transition:border-color .3s}
-.cert-project:hover{border-color:var(--hl)}
-.cert-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line-d);color:var(--fg-dim);min-height:34px}
-.cert-check{color:var(--paper)}
-.cert:hover .cert-check{color:var(--hl)}
-@media (max-width:1099px){.cert-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){
-  .cert-grid{grid-template-columns:1fr}
-  .cert{display:grid;grid-template-columns:104px 1fr;column-gap:18px}
-  .seal{width:104px;margin:0}
-  .cert-foot{grid-column:1/-1}
+.shelf-wrap{container-type:inline-size}
+.shelf{--spine:clamp(60px,5.2vw,78px);--gap:8px;--tall:clamp(500px,40vw,600px);--open:calc(100cqi - (var(--n) - 1)*(var(--spine) + var(--gap)));display:flex;gap:var(--gap);height:var(--tall)}
+.spine{--hl:var(--cd,var(--c));position:relative;flex:0 0 var(--spine);min-width:0;overflow:hidden;border-radius:18px;background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-d);transition:flex-basis .7s var(--ease),background-color .45s}
+.spine:has(details[open]){flex-basis:var(--open);background:var(--c);box-shadow:none}
+.spine details{height:100%}
+.spine summary{position:absolute;inset:0 auto 0 0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:var(--spine);padding:24px 0;list-style:none;cursor:pointer}
+.spine summary::-webkit-details-marker{display:none}
+.spine summary:focus-visible{outline:2px solid var(--accent);outline-offset:-6px;border-radius:18px}
+.spine-no{color:var(--hl);transition:color .3s}
+.spine-name{writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(16px,1.25vw,19px)/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap;transition:opacity .25s}
+.spine:hover .spine-name{color:var(--hl)}
+.spine [open] summary{cursor:default}
+.spine [open] .spine-no{color:#0d0d0c}
+.spine [open] .spine-name{opacity:0}
+/* as wide as the open column from the start, so the text never rewraps while it slides open */
+.poster{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:var(--open);height:var(--tall);padding:24px clamp(24px,2.4vw,38px) 0 var(--spine);color:#0d0d0c;animation:poster-in .55s .12s var(--ease) both}
+@keyframes poster-in{from{opacity:0;transform:translateX(26px)}}
+.poster-top{display:flex;justify-content:space-between;gap:16px;align-self:stretch}
+.poster h3{margin:clamp(22px,2.4vw,38px) 0 14px;max-width:17ch;font:700 clamp(30px,3.3vw,54px)/1 var(--display);letter-spacing:-.05em;text-wrap:balance}
+.poster-body{max-width:40ch;font-size:17px;font-weight:500;line-height:1.5}
+.poster-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px;font-size:15px;font-weight:600}
+.poster-check{padding:12px 20px;border-radius:99px;background:#0d0d0c;color:#fff;transition:transform .3s var(--ease)}
+.poster-check:hover{transform:translateY(-2px)}
+.poster-project{border-bottom:1.5px solid #0d0d0c66;transition:border-color .3s}
+.poster-project:hover{border-color:#0d0d0c}
+.poster a:focus-visible{outline:2px solid #0d0d0c;outline-offset:4px}
+.poster-mark{position:absolute;right:clamp(14px,1.6vw,26px);bottom:-.16em;font:800 min(calc(var(--open)*.92/(var(--len)*.62)),clamp(150px,17vw,270px))/.9 var(--display);letter-spacing:-.07em;white-space:nowrap;opacity:.14;pointer-events:none}
+/* narrower screens: the shelf lies down and works as a list */
+@media (max-width:999px){
+  .shelf{--open:100cqi;flex-direction:column;height:auto}
+  .spine,.spine:has(details[open]){flex:none}
+  .spine summary{position:relative;inset:auto;flex-direction:row;justify-content:flex-start;gap:18px;width:100%;padding:20px 22px}
+  .spine-name{writing-mode:horizontal-tb;transform:none;font-size:18px;white-space:normal}
+  .spine [open] summary{position:absolute;inset:0 0 auto;width:72px;cursor:pointer}
+  .spine [open] .spine-name{position:absolute;pointer-events:none}
+  .poster{height:auto;padding:20px 22px 120px}
+  .poster-top{padding-left:44px;flex-wrap:wrap;gap:2px 16px}
+  .poster h3{font-size:clamp(30px,8.4vw,48px)}
+  .poster-mark{font-size:min(calc(var(--open)*.9/(var(--len)*.62)),150px)}
 }
-@media (prefers-reduced-motion:reduce){.seal-rose{transition:none}.cert:hover .seal-rose{transform:none}}
+@media (prefers-reduced-motion:reduce){.spine,.spine *{transition:none;animation:none}}
 
 /* ───────── Toolkit network ───────── */
 .network{background:var(--ink);padding:clamp(80px,10vw,150px) var(--gutter)}
