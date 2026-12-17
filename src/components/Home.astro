@@ -7,6 +7,7 @@ import CardChart from './CardChart.astro';
 import { cardCharts } from '../data/cardCharts';
 import Network from './Network.astro';
 import Certificates from './Certificates.astro';
+import Publications from './Publications.astro';
 import OnMyDesk from './OnMyDesk.astro';
 import { projects, localize } from '../data/projects';
 import { home, site, localePath, type Lang } from '../i18n/content';
@@ -23,7 +24,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // a story tile shows the first sentence of each part of the case study
 const lead = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
 const work = (slug: string) => localePath(lang, `/work/${slug}/`);
-const dois = ['10.1109/ICEMCE57940.2023.10433983', '10.1109/ICSCSS60660.2024.10625462'];
 const glyphs = [0, 1, 2];
 ---
 <Layout lang={lang} title={t.htmlTitle} description={t.description} path="/" imageAlt={t.hero.sr}
@@ -221,12 +221,7 @@ const glyphs = [0, 1, 2];
         ))}
       </ol>
     </div>
-    <div class="creds">
-      <div data-reveal>
-        <h3 class="mono">{t.experience.papersLabel}</h3>
-        <ul>{t.experience.papers.map((title, i) => <li><a href={`https://doi.org/${dois[i]}`} target="_blank" rel="noopener"><span class="mono">{i ? '2024' : '2023'}</span><b>{title}</b><span>↗</span></a></li>)}</ul>
-      </div>
-    </div>
+    <Publications lang={lang} />
   </section>
 
   <!-- CERTIFICATES (a shelf of columns) -->

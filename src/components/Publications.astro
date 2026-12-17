@@ -1,0 +1,59 @@
+---
+// The two IEEE papers as sheets on a desk. --p runs from 0 to 1 while scrolling (buildPapers in scripts/site.ts) and draws the figures;
+// without JavaScript or with reduced motion it stays at 1. Figures: kWh and adoption as published, see data/cardCharts.ts.
+import { projects } from '../data/projects';
+import { home, localePath, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang].experience;
+const de = lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const papers = [
+  { slug: 'windmill-pitch-prediction', conf: 'IEEE ICEMCE', year: '2023', value: n('+21%', '+21 %'), label: n('modelled turbine output', 'modellierte Leistung der Turbine') },
+  { slug: 'defi-farmer-platform', conf: 'IEEE ICSCSS', year: '2024', value: n('≈80%', '≈80 %'), label: n('modelled use of digital records, up from under 50%', 'modellierte Nutzung digitaler Nachweise, vorher unter 50 %') },
+].map((p, i) => { const pr = projects.find((x) => x.slug === p.slug)!; return { ...p, title: t.papers[i], doi: pr.doi!, color: pr.color }; });
+const blocks = de ? ['Kredit', 'Zahlung', 'Versicherung', 'Lieferkette'] : ['Loan', 'Payment', 'Insurance', 'Supply chain'];
+const kwh = [{ l: n('Before', 'Vorher'), v: 841.54, d: n('841.54', '841,54') }, { l: n('After', 'Nachher'), v: 1019.41, d: n('1,019.41', '1.019,41') }];
+---
+<div class="papers">
+  <h3 class="papers-title">{t.papersTitle} <em>{t.papersEm}</em></h3>
+  <div class="papers-desk">
+    {papers.map((p, i) => (
+      <article class="paper" style={`--pc:${p.color}`}>
+        <p class="paper-top mono"><span>{p.conf}</span><span>{p.year}</span></p>
+        <h4>{p.title}</h4>
+        <figure>
+          {i === 0 ? (
+            <svg viewBox="0 0 520 250" aria-hidden="true">
+              {[58, 92, 126].map((y, k) => <path class="pf-wind" style={`--k:${k}`} pathLength="1" d={`M8 ${y}c22 -16 42 16 64 0s34 -10 46 -2`} />)}
+              <path class="pf-line" d="M196 236L202 100h8L216 236" /><path class="pf-line" d="M150 236H262" />
+              <g transform="translate(206 100)"><g class="pf-rotor">{[0, 120, 240].map((a) => <path class="pf-blade" transform={`rotate(${a})`} d="M0 0C-10 -16 -9 -38 -4 -58L0 -90L5 -18Z" />)}</g><circle class="pf-hub" r="7" /></g>
+              {kwh.map((b, k) => { const h = b.v / 1019.41 * 168; return (
+                <g><rect class={k ? 'pf-bar pf-hl' : 'pf-bar'} style={`--k:${k}`} x={318 + k * 104} y={212 - h} width="84" height={h} rx="5" />
+                  <text class="pf-num" style={`--k:${k}`} x={360 + k * 104} y={202 - h}>{b.d}</text><text class="pf-lbl" x={360 + k * 104} y="236">{b.l}</text></g>
+              ); })}
+            </svg>
+          ) : (
+            <svg viewBox="0 0 520 250" aria-hidden="true">
+              {blocks.map((b, k) => (
+                <g>
+                  {k > 0 && <path class="pf-link" style={`--k:${k}`} pathLength="1" d={`M${k * 130 - 19} 76H${k * 130 + 9}`} />}
+                  <g class="pf-block" style={`--k:${k}`}><rect x={10 + k * 130} y="28" width="100" height="96" rx="10" /><path d={`M${44 + k * 130} 72l11 12 21 -26`} /></g>
+                  <text class="pf-lbl" x={60 + k * 130} y="150">{b}</text>
+                </g>
+              ))}
+              <rect class="pf-track" x="10" y="196" width="490" height="26" rx="6" /><rect class="pf-bar-x" x="10" y="196" width={490 * 0.8} height="26" rx="6" />
+              <path class="pf-tick" d="M255 188V230" /><text class="pf-lbl" x="255" y="247">{n('50%', '50 %')}</text>
+            </svg>
+          )}
+          <figcaption>{i === 0 ? n('Fig. 1. Energy on the sample day, in kWh.', 'Abb. 1. Energie am Beispieltag, in kWh.') : n('Fig. 2. What the smart contracts handle, and how many would use it.', 'Abb. 2. Was die Smart Contracts übernehmen und wie viele sie nutzen würden.')}</figcaption>
+        </figure>
+        <p class="paper-result"><b>{p.value}</b><span>{p.label}</span></p>
+        <p class="paper-links">
+          <a class="paper-read" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{t.papersRead} <span aria-hidden="true">↗</span><span class="sr-only">: {p.title}</span></a>
+          <a href={localePath(lang, `/work/${p.slug}/`)}>{t.papersCase} <span aria-hidden="true">→</span><span class="sr-only">: {p.title}</span></a>
+        </p>
+      </article>
+    ))}
+  </div>
+</div>

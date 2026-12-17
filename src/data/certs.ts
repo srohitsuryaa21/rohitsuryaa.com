@@ -9,7 +9,7 @@ export interface Cert {
 const claude = (id: string) => `https://academy.claude.com/verify/${id}`;
 
 export const certs: Cert[] = [
-  { name: 'British Airways Data Science Job Simulation', by: 'Forage', mark: 'BA', color: '#ffc24d', date: '2026-12-17', url: '/certificates/british-airways-data-science-job-simulation.pdf',
+  { name: 'British Airways Data Science Job Simulation', by: 'Forage', mark: 'BA', color: '#ffc24d', date: '2026-12-17', url: '/certificates/british-airways-data-science-job-simulation.pdf', project: 'airline-analytics',
     body: { en: 'Modelling lounge eligibility at Heathrow Terminal 3 and predicting customer buying behaviour. An online simulation, not a job at the airline.', de: 'Anspruch auf Lounge Zugang am Terminal 3 in Heathrow modelliert und das Kaufverhalten von Kunden vorhergesagt. Eine Online Simulation, keine Anstellung bei der Airline.' } },
   { name: 'Model Context Protocol: Advanced topics', by: 'Claude Academy', mark: 'MCP+', color: '#f0a488', date: '2026-12-15', url: claude('bb732a16d4142776a2b9644abcf6f004'), project: 'mcp-document-chat',
     body: { en: 'Sampling, notifications, roots and HTTP transport.', de: 'Sampling, Notifications, Roots und Transport über HTTP.' } },

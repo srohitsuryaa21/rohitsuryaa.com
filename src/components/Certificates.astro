@@ -1,6 +1,7 @@
 ---
 // Certificates as a shelf of columns. One is open as a poster in its issuer's colour, the others are spines.
-// Built on <details name>, so it opens and closes without JavaScript; the script adds opening on hover.
+// Built on <details name>, so it opens and closes without JavaScript; on a wide screen buildCerts (scripts/site.ts)
+// pins the section and opens them one by one while you scroll. The script below opens them on hover when it is not pinned.
 import { certs } from '../data/certs';
 import { projects } from '../data/projects';
 import { home, localePath, type Lang } from '../i18n/content';
@@ -46,9 +47,9 @@ const short = (slug: string) => projects.find((p) => p.slug === slug)!.short;
     const items = [...shelf.querySelectorAll('details')];
     for (const d of items) {
       // on the wide shelf one column always stays open
-      d.querySelector('summary')!.addEventListener('click', (e) => { if (wide.matches && d.open) e.preventDefault(); });
+      d.querySelector('summary')!.addEventListener('click', (e) => { if (wide.matches && d.open && !shelf.dataset.pinned) e.preventDefault(); });
       d.addEventListener('pointerenter', (e) => {
-        if (!wide.matches || e.pointerType !== 'mouse' || d.open) return;
+        if (shelf.dataset.pinned || !wide.matches || e.pointerType !== 'mouse' || d.open) return;
         wait = window.setTimeout(() => { d.open = true; }, 130);
       });
       d.addEventListener('pointerleave', () => clearTimeout(wait));

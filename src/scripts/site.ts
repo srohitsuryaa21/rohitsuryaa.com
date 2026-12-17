@@ -492,6 +492,8 @@ function initMotion() {
       ['cards', buildCards],
       ['timeline', buildTimeline],
       ['headerHide', buildHeaderHide],
+      ['papers', buildPapers],
+      ['certs', () => buildCerts(lenis)],
       ['network', buildNetwork],
     ];
     if (finePointer) steps.push(['cursor', buildCursor], ['magnetic', buildMagnetic]);
@@ -790,6 +792,74 @@ function buildTimeline() {
   });
   $$('.timeline > li').forEach((li) => {
     ScrollTrigger.create({ trigger: li, start: 'top 66%', toggleClass: 'is-active' , end: 'max' });
+  });
+}
+
+// The two papers lie across each other, then slide apart and straighten while their figures draw themselves.
+function buildPapers() {
+  const desk = $('.papers-desk');
+  if (!desk) return;
+  const sheets = $$('.paper', desk);
+  const mm = gsap.matchMedia();
+  mm.add({ wide: '(min-width: 900px)', narrow: '(max-width: 899px)' }, (ctx) => {
+    const wide = ctx.conditions!.wide;
+    sheets.forEach((sheet, i) => {
+      const side = i ? 1 : -1;
+      gsap.fromTo(sheet, { rotation: side * (wide ? 8 : 3), xPercent: wide ? -side * 38 : 0, y: wide ? 90 : 40 }, {
+        rotation: 0, xPercent: 0, y: 0, ease: 'power2.out',
+        scrollTrigger: { trigger: wide ? desk : sheet, start: 'top 92%', end: wide ? 'top 34%' : 'top 45%', scrub: 0.6 },
+      });
+      const p = { v: 0 };
+      gsap.to(p, {
+        v: 1, ease: 'none', onUpdate: () => sheet.style.setProperty('--p', p.v.toFixed(3)),
+        scrollTrigger: { trigger: wide ? desk : sheet, start: wide ? 'top 55%' : 'top 60%', end: wide ? 'top 8%' : 'top 12%', scrub: 0.6 },
+      });
+      sheet.style.setProperty('--p', '0');
+    });
+    return () => sheets.forEach((s) => s.style.removeProperty('--p'));
+  });
+}
+
+// The certificate shelf: pinned, one column opens after the other. A click or Enter on a column scrolls to its place.
+function buildCerts(lenis: Lenis) {
+  const section = $('.certs'), shelf = $('.shelf');
+  if (!section || !shelf) return;
+  const cols = $$<HTMLDetailsElement>('details', shelf);
+  const n = cols.length;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1000px) and (min-height: 640px)', () => {
+    section.classList.add('is-pinned');
+    shelf.dataset.pinned = '1';
+    let at = -1, jumping = false;
+    const open = (i: number) => { if (i !== at) { at = i; cols[i].open = true; } };
+    const render = (progress: number) => {
+      if (jumping) return;
+      const pos = progress * (n - 1);
+      open(Math.round(pos));
+      shelf.style.setProperty('--drift', (pos - at).toFixed(3));
+    };
+    const st = ScrollTrigger.create({
+      trigger: section, start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.42}`,
+      pin: true, invalidateOnRefresh: true,
+      onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress),
+    });
+    const onClick = (e: MouseEvent) => {
+      const i = cols.findIndex((d) => d.contains(e.target as Node) && (e.target as Element).closest('summary'));
+      if (i < 0) return;
+      e.preventDefault();
+      open(i);
+      jumping = true;
+      shelf.style.setProperty('--drift', '0');
+      lenis.scrollTo(st.start + (st.end - st.start) * (i / (n - 1)), { duration: 0.9, force: true, onComplete: () => { jumping = false; } });
+    };
+    // scrolling by hand during a jump takes over again
+    const release = () => { jumping = false; };
+    shelf.addEventListener('click', onClick);
+    addEventListener('wheel', release, { passive: true });
+    return () => {
+      st.kill(); shelf.removeEventListener('click', onClick); removeEventListener('wheel', release);
+      section.classList.remove('is-pinned'); delete shelf.dataset.pinned; shelf.style.removeProperty('--drift');
+    };
   });
 }
 

@@ -1,0 +1,112 @@
+---
+// Airline Analytics. Every number comes from results/booking.json, results/lounge.json and the README of
+// github.com/srohitsuryaa21/ba-airline-analytics. The data belongs to the British Airways job simulation on Forage.
+import ScrollStory, { type Step } from '../ScrollStory.astro';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const src = [{ label: n('The simulation on Forage', 'Die Simulation auf Forage'), url: 'https://www.theforage.com/simulations/british-airways/data-science-yqoz' }];
+const steps: Step[] = de ? [
+  { k: 'q', h: '15 von 100 buchen.', p: 'Die anderen Buchungsversuche enden ohne Ticket. Lässt sich vorher erkennen, welche klappen?' },
+  { k: 'clean', h: 'Erst aufräumen.', p: 'Von 50.000 Versuchen waren 719 doppelt. Ich habe sie entfernt, damit das Modell keine Antwort schon kennt.' },
+  { k: 'top', h: 'Im besten Zehntel: 45 von 100.', p: 'Das Modell sortiert alle Versuche nach ihrer Chance. Ganz oben wird dreimal so oft gebucht wie im Schnitt.' },
+  { k: 'why', h: 'Land und Strecke zählen am meisten.', p: 'Ich habe jede Angabe einzeln durcheinandergewürfelt und gemessen, wie viel schlechter das Modell wird.' },
+  { k: 'lounge', h: 'Wie voll wird die Lounge?', p: 'Die zweite Aufgabe. Auf kurzen Strecken dürfen mehr Gäste hinein als auf langen. Gelernt von April bis September.' },
+  { k: 'oct', h: 'Im Oktober geprüft.', p: 'Für 1.345 neue Abflüge lag die Prognose für Club und First nur gut ein Prozent zu niedrig.' },
+  { k: 'next', h: 'Was ich als Nächstes testen würde.', p: 'Vielleicht hätten diese Kunden ohnehin gebucht. Also nur die Hälfte erinnern und dann vergleichen.', src },
+] : [
+  { k: 'q', h: '15 in 100 book.', p: 'The other booking attempts end without a ticket. Can you tell early which ones will work out?' },
+  { k: 'clean', h: 'Clean up first.', p: 'Of 50,000 attempts, 719 were repeats. I removed them, so the model never sees an answer twice.' },
+  { k: 'top', h: 'In the top tenth: 45 in 100.', p: 'The model ranks every attempt by its chance. At the top, people book three times as often as on average.' },
+  { k: 'why', h: 'Country and route matter most.', p: 'I shuffled one detail at a time and measured how much worse the model got.' },
+  { k: 'lounge', h: 'How full will the lounge be?', p: 'The second task. More guests qualify on short flights than on long ones. Learned from April to September.' },
+  { k: 'oct', h: 'Checked against October.', p: 'On 1,345 new departures, the Club and First forecasts came out just over one percent too low.' },
+  { k: 'next', h: 'What I would test next.', p: 'Maybe these customers would have booked anyway. So remind only half of them, then compare.', src },
+];
+const dots = Array.from({ length: 100 }, (_, i) => ({ x: 111 + (i % 10) * 42, y: 40 + Math.floor(i / 10) * 36 }));
+const why = [
+  { l: n('Country', 'Land'), v: 0.1154 }, { l: n('Route', 'Strecke'), v: 0.0958 }, { l: n('Length of stay', 'Aufenthalt'), v: 0.0113 },
+  { l: n('Sales channel', 'Vertriebsweg'), v: 0.009 }, { l: n('Extra baggage', 'Zusatzgepäck'), v: 0.007 },
+];
+const num = (v: number, d = 0) => v.toLocaleString(de ? 'de-DE' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v: number) => `${num(v, 1)}${de ? ' %' : '%'}`;
+// share of seats whose passengers may use the Club lounge
+const day = [n('Morning', 'Morgen'), n('Lunch', 'Mittag'), n('Afternoon', 'Nachmittag'), n('Evening', 'Abend')];
+const short = [16.656, 17.382, 16.504, 17.01], long = [10.652, 10.261, 10.607, 10.176];
+const oct = [
+  { l: 'Club Lounge', e: 40627, r: 41112, d: -1.2 },
+  { l: 'First Lounge', e: 10616, r: 10761, d: -1.3 },
+  { l: 'Concorde Room', e: 807, r: 850, d: -5.1 },
+];
+---
+<ScrollStory steps={steps} label={n('The story', 'Die Geschichte')} sources={n('Sources', 'Quellen')}>
+  <g data-show="q top">
+    {dots.map((p) => <circle cx={p.x} cy={p.y} r="12" class="bar" />)}
+  </g>
+  <g data-show="q">
+    {dots.slice(0, 15).map((p, i) => <circle cx={p.x} cy={p.y} r="12" class="bar hl pop" style={`--i:${i / 3}`} />)}
+    <text x="300" y="430" class="t-cap mid">{n('100 average attempts', '100 Versuche im Schnitt')}</text>
+  </g>
+  <g data-show="top">
+    {dots.slice(0, 45).map((p, i) => <circle cx={p.x} cy={p.y} r="12" class="bar hl pop" style={`--i:${i / 5}`} />)}
+    <text x="300" y="430" class="t-cap mid">{n('100 attempts from the top tenth', '100 Versuche aus dem besten Zehntel')}</text>
+  </g>
+
+  <g data-show="clean">
+    <text x="60" y="140" class="t-cap">{n('Attempts in the file', 'Versuche in der Datei')}</text>
+    <text x="60" y="196" class="t-big">{num(50000)}</text>
+    <rect x="60" y="226" width="473" height="44" rx="8" class="bar hl grow-x" />
+    <rect x="537" y="226" width="7" height="44" rx="2" class="bar" />
+    <text x="60" y="318" class="t-lbl t-hl">{num(49281)} {n('kept', 'behalten')}</text>
+    <text x="544" y="318" class="t-lbl end">719 {n('repeats', 'doppelt')}</text>
+  </g>
+
+  <g data-show="why">
+    <text x="40" y="50" class="t-cap">{n('How much the ranking suffers without it', 'So sehr leidet die Rangfolge ohne sie')}</text>
+    {why.map((w, i) => (
+      <g>
+        <text x="40" y={104 + i * 72} class="t-lbl">{w.l}</text>
+        <rect x="200" y={80 + i * 72} width={w.v / 0.1154 * 270} height="36" rx="7" class={i < 2 ? 'bar hl grow-x' : 'bar grow-x'} style={`--i:${i}`} />
+        <text x={212 + w.v / 0.1154 * 270} y={105 + i * 72} class={i < 2 ? 't-lbl t-hl' : 't-lbl'}>{num(w.v, 3)}</text>
+      </g>
+    ))}
+  </g>
+
+  <g data-show="lounge">
+    <text x="40" y="44" class="t-cap">{n('Seats with Club Lounge access, per 100', 'Plätze mit Zugang zur Club Lounge, je 100')}</text>
+    {day.map((t, i) => (
+      <g>
+        <rect x={48 + i * 132} y={380 - short[i] * 16} width="50" height={short[i] * 16} rx="7" class="bar hl grow-y" style={`--i:${i}`} />
+        <rect x={104 + i * 132} y={380 - long[i] * 16} width="50" height={long[i] * 16} rx="7" class="bar grow-y" style={`--i:${i}`} />
+        <text x={73 + i * 132} y={368 - short[i] * 16} class="t-lbl mid t-hl">{num(short[i])}</text>
+        <text x={129 + i * 132} y={368 - long[i] * 16} class="t-lbl mid">{num(long[i])}</text>
+        <text x={101 + i * 132} y="408" class="t-cap mid">{t}</text>
+      </g>
+    ))}
+    <rect x="150" y="430" width="16" height="16" rx="4" class="bar hl" /><text x="174" y="444" class="t-cap">{n('Short flights', 'Kurzstrecke')}</text>
+    <rect x="320" y="430" width="16" height="16" rx="4" class="bar" /><text x="344" y="444" class="t-cap">{n('Long flights', 'Langstrecke')}</text>
+  </g>
+
+  <g data-show="oct">
+    {oct.map((o, i) => (
+      <g>
+        <text x="40" y={56 + i * 138} class="t-lbl">{o.l}</text>
+        <text x="560" y={56 + i * 138} class="t-lbl end t-hl">{pct(o.d).replace('-', '−')}</text>
+        <rect x="40" y={70 + i * 138} width={o.e / 41112 * 400} height="28" rx="5" class="bar hl grow-x" style={`--i:${i}`} />
+        <rect x="40" y={102 + i * 138} width={o.r / 41112 * 400} height="28" rx="5" class="bar grow-x" style={`--i:${i}`} />
+        <text x={52 + o.e / 41112 * 400} y={90 + i * 138} class="t-cap t-hl">{num(o.e)} {n('forecast', 'Prognose')}</text>
+        <text x={52 + o.r / 41112 * 400} y={122 + i * 138} class="t-cap">{num(o.r)} {n('actual', 'echt')}</text>
+      </g>
+    ))}
+  </g>
+
+  <g data-show="next">
+    <rect x="190" y="50" width="220" height="68" rx="14" class="box pop" /><text x="300" y="91" class="t-lbl mid">{n('Top tenth', 'Bestes Zehntel')}</text>
+    <path d="M270 122L170 190" pathLength="1" class="arrow draw" /><path d="M330 122L430 190" pathLength="1" class="arrow draw" />
+    <rect x="50" y="198" width="220" height="76" rx="14" class="box hl pop" style="--i:2" /><text x="160" y="243" class="t-lbl mid t-hl">{n('Reminder', 'Erinnerung')}</text>
+    <rect x="330" y="198" width="220" height="76" rx="14" class="box pop" style="--i:2" /><text x="440" y="243" class="t-lbl mid">{n('No reminder', 'Keine Erinnerung')}</text>
+    <path d="M160 280L250 346" pathLength="1" class="arrow draw" /><path d="M440 280L350 346" pathLength="1" class="arrow draw" />
+    <text x="300" y="396" class="t-mid mid">{n('Who books more?', 'Wer bucht mehr?')}</text>
+  </g>
+</ScrollStory>

@@ -67,6 +67,13 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
         { v: '20', l: n('tests', 'Tests') }, { v: n('1.5 s', '1,5 s'), l: n('to run', 'Laufzeit') }, { v: '0', l: n('tokens', 'Tokens') },
       ] },
     ],
+    'airline-analytics': [
+      { kind: 'waffle', h: n('15 in 100 attempts end in a booking.', '15 von 100 Versuchen enden mit einer Buchung.'), note: n('49,281 attempts · simulation data', '49.281 Versuche · Daten der Simulation'), n: 100, k: 15, cols: 20 },
+      { kind: 'cols', h: n('Three times the average.', 'Dreimal so viel wie im Schnitt.'), note: n('Share that booked · checked on unseen attempts', 'Anteil mit Buchung · geprüft an ungesehenen Versuchen'), max: 44.8, rows: [
+        { l: n('Everyone', 'Alle'), v: 15, d: n('15%', '15 %') },
+        { l: n('Top tenth', 'Bestes Zehntel'), v: 44.8, d: n('44.8%', '44,8 %'), tone: 'hl' },
+      ] },
+    ],
     'mcp-document-chat': [
       { kind: 'cols', h: n('One plug instead of many.', 'Ein Stecker statt vieler.'), note: n('Connections between 3 apps and 3 tools', 'Verbindungen zwischen 3 Apps und 3 Werkzeugen'), max: 9, rows: [
         { l: n('Each to each', 'Jede mit jedem'), v: 9, d: '9', tone: 'bad' },
