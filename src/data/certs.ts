@@ -9,6 +9,10 @@ export interface Cert {
 const claude = (id: string) => `https://academy.claude.com/verify/${id}`;
 
 export const certs: Cert[] = [
+  { name: 'BCG GenAI Job Simulation', by: 'Forage', mark: 'CHAT', color: '#ff9fc6', date: '2026-12-19', url: '/certificates/bcg-genai-job-simulation.pdf',
+    body: { en: 'A financial chatbot in Python that answers questions about the annual and quarterly reports of companies. An online simulation, not a job at BCG.', de: 'Ein Finanz Chatbot in Python, der Fragen zu Geschäftsberichten von Unternehmen beantwortet. Eine Online Simulation, keine Anstellung bei BCG.' } },
+  { name: 'BCG Data Science Job Simulation', by: 'Forage', mark: 'BCG', color: '#5fe3b0', date: '2026-12-19', url: '/certificates/bcg-data-science-job-simulation.pdf',
+    body: { en: 'Customer churn in Python: framing the business problem, cleaning and exploring the data, building features and a random forest that flags customers likely to leave. An online simulation, not a job at BCG.', de: 'Kundenabwanderung in Python: das Geschäftsproblem eingeordnet, die Daten bereinigt und untersucht, Merkmale gebaut und ein Random Forest, der abwanderungsgefährdete Kunden erkennt. Eine Online Simulation, keine Anstellung bei BCG.' } },
   { name: 'British Airways Data Science Job Simulation', by: 'Forage', mark: 'BA', color: '#ffc24d', date: '2026-12-17', url: '/certificates/british-airways-data-science-job-simulation.pdf', project: 'airline-analytics',
     body: { en: 'Modelling lounge eligibility at Heathrow Terminal 3 and predicting customer buying behaviour. An online simulation, not a job at the airline.', de: 'Anspruch auf Lounge Zugang am Terminal 3 in Heathrow modelliert und das Kaufverhalten von Kunden vorhergesagt. Eine Online Simulation, keine Anstellung bei der Airline.' } },
   { name: 'Model Context Protocol: Advanced topics', by: 'Claude Academy', mark: 'MCP+', color: '#f0a488', date: '2026-12-15', url: claude('bb732a16d4142776a2b9644abcf6f004'), project: 'mcp-document-chat',
