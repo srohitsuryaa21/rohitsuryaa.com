@@ -89,7 +89,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .logo sup{font-size:11px;font-weight:700;letter-spacing:0;margin-left:1px;vertical-align:top;position:relative;top:-2px}
 .lang-switch{border:1px solid currentColor;border-radius:99px;padding:3px 9px;font-size:11px;align-self:center}
 .lang-switch:hover,.theme-switch:hover{background:var(--hfg);color:var(--hbg)}
-.nav-cv{align-self:center;padding:5px 13px;border-radius:99px;border:1px solid currentColor;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.nav-cv{align-self:center;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;box-sizing:border-box;line-height:1;border-radius:99px;border:1px solid currentColor;font-weight:600;transition:background .3s,color .3s,border-color .3s}
 .site-header nav a.nav-cv::after{display:none}
 .nav-cv span{display:inline-block;transition:transform .3s var(--ease)}
 @media (hover:hover){.nav-cv:hover{background:var(--accent);border-color:var(--accent);color:#0d0d0c}.nav-cv:hover span{transform:translateY(2px)}}
@@ -98,7 +98,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 [data-theme="light"] .theme-switch svg{transform:rotate(180deg)}
 .lang-switch::after{display:none}
 .header-role{font:450 11px/1.35 var(--mono);text-transform:uppercase;text-align:center;opacity:.8}
-.site-header nav{justify-self:end;display:flex;gap:26px;font-size:14px;font-weight:500}
+.site-header nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
 .site-header nav a{position:relative}
 /* home, desktop: the text links stay out of the way at the top and arrive with the logo */
 .site-header nav>a:not(.lang-switch){transition:opacity .5s var(--ease),transform .5s var(--ease)}
