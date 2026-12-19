@@ -66,13 +66,14 @@ export const home = {
     experience: {
       label: 'Where I have been', title: 'Built across', titleEm: 'the stack.',
       timeline: [
-        { when: '2020 to 2024', what: 'BTech, Big Data Computer Science', where: 'SRM University · Chennai, India', body: 'Distributed data and algorithms. Both IEEE papers came from here.', tags: [] as string[] },
-        { when: '2024 to 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, access control and compliance workflows for a cybersecurity startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
-        { when: '2025 to now', what: 'MSc Data Science', where: 'Hochschule Fulda · Germany', body: 'Statistics, ML and data engineering. Most projects here grew from it.', tags: [] as string[] },
+        { when: '2020 to 2024', what: 'BTech, Big Data Computer Science', where: 'SRM University · Chennai, India', stop: 'Chennai', body: 'Distributed data and algorithms. Both IEEE papers came from here.', tags: [] as string[] },
+        { when: '2024 to 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', stop: 'Remote · USA', body: 'Backend APIs, access control and compliance workflows for a cybersecurity startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
+        { when: '2025 to now', what: 'MSc Data Science', where: 'Hochschule Fulda · Germany', stop: 'Fulda', body: 'Statistics, ML and data engineering. Most projects here grew from it.', tags: [] as string[] },
       ],
       papersTitle: 'Published twice.', papersEm: 'Both with IEEE.', papersRead: 'Read the paper', papersCase: 'See the project',
       papers: ['Windmill pitch prediction with XGBoost and residual correction', 'A DeFi platform for transparent agricultural finance'],
       more: 'More coming',
+      leg: 'Leg', years: 'Years', status: 'Status', done: 'Completed', now: 'Now', next: 'Next stop', nextVal: 'Your team',
     },
     // the certificates themselves live in src/data/certs.ts
     certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:' },
@@ -147,13 +148,14 @@ export const home = {
     experience: {
       label: 'Wo ich war', title: 'Vom Backend', titleEm: 'bis zum Modell.',
       timeline: [
-        { when: '2020 bis 2024', what: 'B.Tech. Big Data Computer Science', where: 'SRM University · Chennai, Indien', body: 'Verteilte Daten und Algorithmen. Beide IEEE Paper entstanden hier.', tags: [] as string[] },
-        { when: '2024 bis 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', body: 'Backend APIs, Zugriffskontrolle und Compliance Abläufe für ein Cybersecurity Startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
-        { when: '2025 bis heute', what: 'M.Sc. Data Science', where: 'Hochschule Fulda · Deutschland', body: 'Statistik, ML und Data Engineering. Die meisten Projekte hier sind daraus entstanden.', tags: [] as string[] },
+        { when: '2020 bis 2024', what: 'B.Tech. Big Data Computer Science', where: 'SRM University · Chennai, Indien', stop: 'Chennai', body: 'Verteilte Daten und Algorithmen. Beide IEEE Paper entstanden hier.', tags: [] as string[] },
+        { when: '2024 bis 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', stop: 'Remote · USA', body: 'Backend APIs, Zugriffskontrolle und Compliance Abläufe für ein Cybersecurity Startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
+        { when: '2025 bis heute', what: 'M.Sc. Data Science', where: 'Hochschule Fulda · Deutschland', stop: 'Fulda', body: 'Statistik, ML und Data Engineering. Die meisten Projekte hier sind daraus entstanden.', tags: [] as string[] },
       ],
       papersTitle: 'Zweimal veröffentlicht.', papersEm: 'Beide bei IEEE.', papersRead: 'Paper lesen', papersCase: 'Zum Projekt',
       papers: ['Vorhersage des Blattwinkels von Windkraftanlagen mit XGBoost und Fehlerkorrektur', 'Transparente Agrarfinanzierung auf der Blockchain'],
       more: 'Fortsetzung folgt',
+      leg: 'Etappe', years: 'Jahre', status: 'Status', done: 'Abgeschlossen', now: 'Jetzt', next: 'Nächster Halt', nextVal: 'Ihr Team',
     },
     certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:' },
     contact: {

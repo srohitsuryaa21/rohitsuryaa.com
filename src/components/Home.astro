@@ -206,20 +206,36 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
 
   <!-- 06 EXPERIENCE -->
   <section class="experience" id="experience" aria-labelledby="exp-title">
-    <div class="exp-grid">
-      <div class="exp-head">
+    {/* The journey: a flight route through each stop so far, ending in a dashed leg to the next one.
+        Wide screens pin it and a plane flies the route; each stop's write-up comes up as the plane lands. */}
+    <div class="journey">
+      <div class="journey-head">
         <div class="section-label mono"><span>{t.experience.label}</span></div>
         <h2 id="exp-title" data-split>{t.experience.title} <em>{t.experience.titleEm}</em></h2>
       </div>
-      <ol class="timeline" data-more={t.experience.more}>
-        <span class="timeline-line" aria-hidden="true"><i></i></span>
-        {t.experience.timeline.map((e) => (
-          <li data-reveal>
-            <span class="t-when mono">{e.when}</span>
-            <h3>{e.what}</h3>
-            <p class="t-where">{e.where}</p>
-            <p class="t-body">{e.body}</p>
-            {e.tags.length > 0 && <ul class="tags">{e.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <div class="route" aria-hidden="true">
+        <span class="route-track"><i class="route-lit"></i></span>
+        {t.experience.timeline.map((e, i) => (
+          <span class="route-stop" style={`--x:${8 + i * 32}%`}><b>{e.stop}</b><small class="mono">{e.when}</small></span>
+        ))}
+        <span class="route-stop is-next" style="--x:96%"><b>{t.experience.next}</b><small class="mono">{t.experience.nextVal}</small></span>
+        <svg class="route-plane" viewBox="0 0 24 24"><path d="M21.5 15.5v-2l-8-5V3.2c0-.9-.7-1.7-1.5-1.7s-1.5.8-1.5 1.7v5.3l-8 5v2l8-2.5v5.2l-2 1.5v1.5l3.5-1 3.5 1v-1.5l-2-1.5V13z" transform="rotate(90 12 12)" /></svg>
+      </div>
+      <ol class="legs">
+        {t.experience.timeline.map((e, i, all) => (
+          <li class="leg">
+            <div class="leg-side">
+              <span class="leg-n mono">{t.experience.leg} {pad(i + 1)} / {pad(all.length)}</span>
+              <span class="leg-city" aria-hidden="true">{e.stop}</span>
+              <span class="leg-when mono">{e.when}</span>
+              <span class={i === all.length - 1 ? 'leg-status mono is-now' : 'leg-status mono'}>{i === all.length - 1 ? t.experience.now : t.experience.done}</span>
+            </div>
+            <div class="leg-main">
+              <h3>{e.what}</h3>
+              <p class="leg-where">{e.where}</p>
+              <p class="leg-text">{e.body}</p>
+              {e.tags.length > 0 && <ul class="tags">{e.tags.map((tag) => <li>{tag}</li>)}</ul>}
+            </div>
           </li>
         ))}
       </ol>

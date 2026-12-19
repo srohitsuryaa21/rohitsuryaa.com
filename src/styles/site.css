@@ -334,50 +334,54 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .is-pinned .edit-rule:not(.has-link) .edit-link{pointer-events:none}
 .is-pinned .edit-dots{display:flex}
 
-/* ───────── Experience ───────── */
+/* ───────── Experience: the journey ─────────
+   A flight route through each stop so far, with a dashed leg to the next one, and a short write-up per stop.
+   Without scripts (and on narrow screens) the route is fully flown and the stops sit one under another.
+   Wide screens pin it: a plane flies the route and each stop comes up as the plane lands. */
 .experience{padding:clamp(80px,12vw,170px) var(--gutter);background:var(--ink)}
-.exp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px)}
-.exp-head{align-self:start;position:sticky;top:110px}
-.exp-head .section-label{margin-bottom:40px}
-.exp-head h2{font:700 clamp(48px,6.4vw,112px)/.9 var(--display);letter-spacing:-.065em}
-.exp-head h2 em{color:var(--accent)}
-.timeline{position:relative;padding-left:44px}
-.timeline-line{position:absolute;left:6px;top:8px;bottom:0;width:1px;background:var(--line-d)}
-.timeline-line i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(1)}
-.motion .timeline-line i{transform:scaleY(0)}
-.timeline>li{position:relative;padding-bottom:clamp(50px,6vw,90px)}
-.timeline>li::before{content:'';position:absolute;left:-44px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:1px solid var(--accent)}
-.t-when{color:var(--accent)}
-.motion .timeline>li{opacity:.35;transition:opacity .6s var(--ease)}
-.motion .timeline>li.is-active{opacity:1}
-.motion .timeline>li.is-active::before{background:var(--accent);box-shadow:0 0 0 6px #ff4d1f33}
-/* S line (wide screens, once scripts have drawn it): entries step left and right along one flowing curve */
-.timeline-zig,.zig-more{display:none}
-/* phones: the straight line ends in the same note */
-.timeline::after{content:attr(data-more);display:block;margin-top:-20px;color:var(--fg-dim);font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-@media (min-width:900px){
-  .zig-ready.timeline{padding-left:0}
-  .zig-ready .timeline-line,.zig-ready.timeline::after{display:none}
-  .zig-ready .timeline-zig{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-  /* a snake down the middle: entries sit close on either side of it, so each bend only shifts a little */
-  .zig-ready.timeline>li{width:60%;margin-left:40%;padding-left:40px;padding-bottom:clamp(80px,7vw,120px)}
-  .zig-ready.timeline>li:last-of-type{padding-bottom:130px}
-  /* the middle entry sits on the other side of the line: text to the left, right aligned */
-  .zig-ready.timeline>li:nth-of-type(even){margin-left:0;padding-left:0;padding-right:40px;text-align:right}
-  .zig-ready.timeline>li:nth-of-type(even)::before{left:auto;right:0}
-  .zig-ready.timeline>li:nth-of-type(even) .t-body{margin-left:auto}
-  .zig-ready.timeline>li:nth-of-type(even) .tags{justify-content:flex-end}
-  .zig-ready.timeline>li::before{left:0;z-index:1}
-  .zig-base,.zig-lit{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .zig-base{stroke:var(--line-d)}
-  .zig-lit{stroke:var(--accent)}
-  .zig-head{fill:var(--accent);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 8px #ff4d1fb3)}
-  .zig-more{display:block;position:absolute;color:var(--fg-dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-}
-.timeline h3{font:700 clamp(26px,2.8vw,44px)/1.02 var(--display);letter-spacing:-.045em;margin:12px 0 6px}
-.t-where{color:var(--fg-dim);font-weight:500}
-.t-body{margin-top:16px;color:var(--fg-2);max-width:56ch}
-.timeline .tags{margin-top:18px;color:var(--fg-3)}
+.journey{--px:72%}
+.journey-head .section-label{margin-bottom:clamp(28px,4vw,56px)}
+.journey-head h2{font:700 clamp(44px,5.6vw,100px)/.92 var(--display);letter-spacing:-.065em}
+.journey-head h2 em{color:var(--accent)}
+.route{position:relative;height:118px;margin:clamp(40px,6vw,80px) 0 clamp(30px,4vw,56px)}
+.route-track{position:absolute;left:8%;right:4%;top:58px;height:2px}
+.route-track::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--fg-4) 0 7px,transparent 7px 14px)}
+.route-lit{position:absolute;left:0;top:0;bottom:0;width:calc((var(--px) - 8%) / .88);background:var(--accent)}
+.route-stop{position:absolute;top:0;left:var(--x);transform:translateX(-50%);display:grid;grid-template-rows:40px 38px auto;justify-items:center;align-items:center;text-align:center;white-space:nowrap}
+.route-stop b{order:1;align-self:end;font:700 clamp(16px,1.4vw,21px)/1 var(--display);letter-spacing:-.02em}
+.route-stop::after{content:'';order:2;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--accent);box-sizing:border-box;transition:background .3s,border-color .3s,box-shadow .3s}
+.route-stop small{order:3;color:var(--fg-dim);font-size:11px}
+.route-stop.is-next b{color:var(--fg-dim)}
+.route-stop.is-next small{color:var(--accent)}
+.route-stop.is-next::after{background:var(--ink);border-style:dashed}
+.route-plane{display:none;position:absolute;left:var(--px);top:44px;width:30px;height:30px;margin-left:-15px;fill:var(--accent);filter:drop-shadow(0 0 10px #ff4d1f80)}
+.legs{display:grid;gap:28px;max-width:1120px}
+/* each stop, editorial: no card. The city in large italic on the left, the role on the right, a rule above */
+.legs{display:grid;gap:clamp(48px,7vw,96px);max-width:1200px}
+.leg{position:relative;display:grid;grid-template-columns:minmax(220px,.9fr) 2fr;gap:clamp(30px,5vw,90px);padding-top:clamp(22px,3vh,34px);border-top:1px solid var(--line-d)}
+.leg::before{content:'';position:absolute;left:0;top:-1px;width:clamp(60px,8vw,120px);height:2px;background:var(--accent)}
+.leg-side{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.leg-n,.leg-when,.leg-status{font-size:11.5px;letter-spacing:.12em;color:var(--fg-dim)}
+.leg-status.is-now{color:var(--accent)}
+.leg-city{display:block;font:italic 400 clamp(44px,5vw,88px)/.95 var(--serif);color:var(--accent);letter-spacing:-.01em;margin:4px 0 8px}
+.leg h3{font:700 clamp(30px,min(3.8vw,7vh),64px)/.95 var(--display);letter-spacing:-.055em}
+.leg-where{margin-top:10px;color:var(--fg-dim);font-weight:600}
+.leg-text{margin-top:16px;max-width:58ch;font-size:clamp(16px,1.2vw,19px);color:var(--fg-2)}
+.leg .tags{margin-top:18px;color:var(--fg-3)}
+@media (max-width:899px){.leg{grid-template-columns:1fr;gap:16px}}
+@media (max-width:699px){.route{display:none}}
+/* pinned: one stop at a time, the plane flies the route */
+.journey.is-pinned{height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:clamp(84px,11vh,120px);padding-bottom:clamp(20px,3vh,36px)}
+.is-pinned .journey-head .section-label{margin-bottom:clamp(18px,3vh,34px)}
+.is-pinned .journey-head h2{font-size:clamp(40px,min(4.6vw,8.5vh),84px)}
+.is-pinned .route{margin:clamp(16px,4vh,48px) 0 clamp(10px,3vh,34px)}
+.is-pinned .route-plane{display:block}
+.is-pinned .route-stop:not(.is-past):not(.is-next)::after{background:var(--ink);border-color:var(--fg-4)}
+.is-pinned .route-stop.is-past::after{box-shadow:0 0 0 6px #ff4d1f33}
+.is-pinned .legs{flex:1;min-height:0}
+.is-pinned .leg{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(50px) rotate(1.2deg);transition:opacity .2s,transform .5s var(--ease),visibility 0s .5s}
+.is-pinned .leg.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .2s,transform .7s var(--ease) .2s,visibility 0s}
+.is-pinned .leg.is-gone{transform:translateY(-40px) rotate(-1deg)}
 
 /* ───────── Publications: two sheets on a desk ───────── */
 .papers{margin-top:clamp(70px,9vw,150px)}
@@ -806,8 +810,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .numbers li:nth-child(2){border-right:0}
   .numbers li:nth-child(3){padding-left:0}
   .numbers li:nth-child(-n+2){border-bottom:1px solid var(--line-d)}
-  .about-grid,.exp-grid,.case-sum{grid-template-columns:1fr}
-  .about-portrait,.exp-head{position:relative;top:0}
+  .about-grid,.case-sum{grid-template-columns:1fr}
+  .about-portrait{position:relative;top:0}
   .about-portrait{max-width:280px;margin-inline:auto;width:100%}
   .about-portrait figcaption{text-align:center}
   .contact-actions{flex-direction:column;align-items:flex-start}
@@ -1087,7 +1091,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 :root[data-theme="light"] .on-light .site-header.is-scrolled{background:#1212118c}
 :root[data-theme="light"] [style*="--c"]{--cd:color-mix(in oklab,var(--c) 58%,#000)}
 :root[data-theme="light"] .motion main{box-shadow:0 30px 60px #0d0d0c22}
-:root[data-theme="light"] .zig-head{filter:none}
 :root[data-theme="light"] ::selection{color:#fff}
 /* the switch: the new theme opens as a circle from the button */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}

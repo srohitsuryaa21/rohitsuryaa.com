@@ -119,86 +119,6 @@ function setupWorkRow() {
   update();
 }
 
-/* Experience: on wide screens the entries alternate sides of one flowing S shaped line.
-   A faint copy of the line runs through every dot; the orange line and a glowing point travel along it as you scroll. */
-const zig = { total: 0, cum: [] as number[], lit: null as SVGPathElement | null, base: null as SVGPathElement | null, head: null as SVGPathElement | null };
-function zigAt(len: number) {
-  if (!zig.base || !zig.lit || !zig.head || !zig.total) return;
-  zig.lit.style.strokeDashoffset = String(zig.total - len);
-  // the arrow sits at the tip of the drawn line and turns to follow the curve
-  const pt = zig.base.getPointAtLength(len);
-  const a = zig.base.getPointAtLength(Math.max(0, len - 2)), b = zig.base.getPointAtLength(Math.min(zig.total, Math.max(len, 2)));
-  const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-  zig.head.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${angle})`);
-}
-function setupZigzag() {
-  const tl = $('.timeline');
-  const items = $$('.timeline > li');
-  if (!tl || items.length < 2) return;
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('class', 'timeline-zig');
-  svg.setAttribute('aria-hidden', 'true');
-  zig.base = document.createElementNS(ns, 'path');
-  zig.base.setAttribute('class', 'zig-base');
-  zig.lit = document.createElementNS(ns, 'path');
-  zig.lit.setAttribute('class', 'zig-lit');
-  zig.head = document.createElementNS(ns, 'path');
-  zig.head.setAttribute('class', 'zig-head');
-  zig.head.setAttribute('d', 'M-8 -8 L9 0 L-8 8 L-4 0 Z');
-  svg.append(zig.base, zig.lit, zig.head);
-  tl.prepend(svg);
-  // the line runs on past the last entry: the story isn't finished
-  const more = document.createElement('span');
-  more.className = 'zig-more mono';
-  more.textContent = tl.dataset.more ?? '';
-  more.setAttribute('aria-hidden', 'true');
-  tl.append(more);
-  tl.classList.add('zig-ready');
-  const draw = () => {
-    if (!matchMedia('(min-width: 900px)').matches) return;
-    svg.setAttribute('viewBox', `0 0 ${tl.clientWidth} ${tl.clientHeight}`);
-    // each entry's dot: on the left edge of entries 1 and 3, on the right edge of entry 2 (its text sits on the other side)
-    const pts = items.map((li, i) => [i % 2 ? li.offsetLeft + li.offsetWidth - 6.5 : li.offsetLeft + 6.5, li.offsetTop + 12.5]);
-    // where each entry's content ends (the space below it is the gap to the next one)
-    const ends = items.map((li) => li.offsetTop + li.offsetHeight - parseFloat(getComputedStyle(li).paddingBottom));
-    // run straight down beside the text, swing across the gap in an S bend, then drop onto the next dot
-    const step = (i: number) => {
-      const [x0] = pts[i], [x1, y1] = pts[i + 1];
-      const ya = ends[i] + 10, yb = y1 - 14, ym = (ya + yb) / 2;
-      return `L${x0} ${ya} C${x0} ${ym} ${x1} ${ym} ${x1} ${yb} L${x1} ${y1}`;
-    };
-    const last = pts[pts.length - 1], tailY = tl.clientHeight - 36;
-    const tail = `L${last[0]} ${tailY}`;
-    more.style.left = `${last[0] + 22}px`;
-    more.style.top = `${tailY - 6}px`;
-    const d = `M${pts[0].join(' ')} ` + pts.slice(1).map((_, i) => step(i)).join(' ') + ' ' + tail;
-    zig.base!.setAttribute('d', d);
-    zig.lit!.setAttribute('d', d);
-    // path length at each dot, so the scroll can move the point from one entry to the next
-    const probe = document.createElementNS(ns, 'path');
-    zig.cum = [0];
-    for (let i = 0; i < items.length - 1; i++) {
-      probe.setAttribute('d', `M${pts[0].join(' ')} ` + pts.slice(1, i + 2).map((_, k) => step(k)).join(' '));
-      zig.cum.push(probe.getTotalLength());
-    }
-    zig.total = zig.base!.getTotalLength();
-    zig.cum.push(zig.total);
-    zig.lit!.style.strokeDasharray = String(zig.total);
-    // without scroll motion the whole line is drawn and the point rests on the last entry
-    zigAt(reduced ? zig.total : zigPos());
-  };
-  draw();
-  addEventListener('resize', draw);
-  document.fonts.ready.then(draw);
-}
-// scroll position along the line, set by buildTimeline (segment index + fraction)
-let zigT = 0;
-function zigPos() {
-  const k = Math.min(Math.floor(zigT), zig.cum.length - 2);
-  if (k < 0) return 0;
-  return zig.cum[k] + (zig.cum[k + 1] - zig.cum[k]) * (zigT - k);
-}
 
 /* Numbers: on touch screens (no cursor to carry the note) a tap opens the story behind a number */
 function setupNumberNotes() {
@@ -422,7 +342,6 @@ setupReadingLines();
 setupClock();
 setupNumberNotes();
 setupStory();
-setupZigzag();
 setupWorkRow();
 setupCardStories();
 
@@ -490,7 +409,7 @@ function initMotion() {
       ['reveals', buildReveals],
       ['work', () => buildWork(lenis)],
       ['principles', buildPrinciples],
-      ['timeline', buildTimeline],
+      ['journey', buildJourney],
       ['headerHide', buildHeaderHide],
       ['papers', buildPapers],
       ['certs', () => buildCerts(lenis)],
@@ -823,25 +742,50 @@ function buildHeaderHide() {
 }
 
 
-function buildTimeline() {
-  // S line: the point glides from one entry's dot to the next between the moments they light up.
-  // A heavy scrub makes it trail the scroll a little, so it moves slowly and smoothly.
-  const items = $$('.timeline > li');
-  // one part per bend, plus the tail after the last entry
-  const parts = items.map(() => ({ f: 0 }));
-  parts.forEach((part, i) => {
-    gsap.to(part, {
-      f: 1, ease: 'none',
-      scrollTrigger: { trigger: items[i], start: 'top 66%', endTrigger: items[i + 1] ?? '.timeline', end: items[i + 1] ? 'top 66%' : 'bottom 70%', scrub: 1.6 },
-      onUpdate: () => { zigT = parts.reduce((sum, q) => sum + q.f, 0); zigAt(zigPos()); },
+// Where I have been, "the journey": pinned on wide screens. The plane flies from stop to stop and rests at each one;
+// a stop's write-up comes up as the plane lands, and after the last stop it heads a little way down the dashed next leg.
+function buildJourney() {
+  const journey = $('.journey');
+  if (!journey) return;
+  const legs = $$('.leg', journey);
+  const stops = $$('.route-stop:not(.is-next)', journey);
+  const n = legs.length;
+  if (n < 2 || stops.length !== n) return;
+  const xs = stops.map((s) => parseFloat(s.style.getPropertyValue('--x')));
+  const next = parseFloat($('.route-stop.is-next', journey)?.style.getPropertyValue('--x') ?? '96');
+  const glide = gsap.parseEase('power2.inOut');
+  const tail = 0.35;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px) and (min-height: 700px)', () => {
+    journey.classList.add('is-pinned');
+    let cur = -1;
+    const render = (progress: number) => {
+      const pos = progress * (n - 1 + tail);
+      const k = Math.min(Math.floor(pos), n - 1);
+      const x = k >= n - 1
+        ? xs[n - 1] + (next - xs[n - 1]) * 0.4 * glide(Math.min(1, (pos - (n - 1)) / tail))
+        : xs[k] + (xs[k + 1] - xs[k]) * glide(Math.min(1, Math.max(0, (pos - k - 0.25) / 0.5)));
+      journey.style.setProperty('--px', `${x.toFixed(2)}%`);
+      stops.forEach((s, i) => s.classList.toggle('is-past', x >= xs[i] - 0.5));
+      // the write-up changes as the plane lands, not as it takes off
+      const at = Math.min(n - 1, Math.floor(pos + 0.25));
+      if (at !== cur) {
+        cur = at;
+        legs.forEach((l, i) => { l.classList.toggle('is-on', i === at); l.classList.toggle('is-gone', i < at); });
+      }
+    };
+    const st = ScrollTrigger.create({
+      trigger: journey, start: 'top top', end: () => `+=${n * innerHeight * 0.8}`,
+      pin: true, invalidateOnRefresh: true,
+      onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress),
     });
-  });
-  gsap.to('.timeline-line i', {
-    scaleY: 1, ease: 'none',
-    scrollTrigger: { trigger: '.timeline', start: 'top 65%', end: 'bottom 65%', scrub: true },
-  });
-  $$('.timeline > li').forEach((li) => {
-    ScrollTrigger.create({ trigger: li, start: 'top 66%', toggleClass: 'is-active' , end: 'max' });
+    return () => {
+      st.kill();
+      journey.classList.toggle('is-pinned', false);
+      journey.style.setProperty('--px', '');
+      stops.forEach((s) => s.classList.toggle('is-past', false));
+      legs.forEach((l) => { l.classList.toggle('is-on', false); l.classList.toggle('is-gone', false); });
+    };
   });
 }
 
