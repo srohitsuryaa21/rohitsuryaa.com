@@ -39,6 +39,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     <a href="#work" class="hide-sm">{t.nav.work}</a>
     <a href="#about" class="hide-sm">{t.nav.about}</a>
     <a href="#experience" class="hide-sm">{t.nav.experience}</a>
+    <a class="nav-cv" href={lang === 'de' ? site.cvDe : site.cvEn} target="_blank" rel="noopener">{t.nav.cv} <span aria-hidden="true">↓</span></a>
     <a href="#contact" class="nav-cta">{t.nav.contact}</a>
     <button class="theme-switch" type="button" data-theme-toggle data-to-light={t.nav.toLight} data-to-dark={t.nav.toDark} aria-label={t.nav.toLight}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     <a class="lang-switch mono" href={localePath(other, '/')} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchText}</a>
@@ -90,22 +91,6 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     </div>
   </section>
 
-  <!-- 03 NUMBERS -->
-  <section class="numbers" aria-label={t.stats.map((s) => s.label).join(', ')}>
-    <ul>
-      {t.stats.map((s, i) => (
-        <li data-reveal data-cursor-note={s.why}>
-          <span class="num" data-count={s.value} data-suffix={s.suffix} data-locale={t.numberLocale} data-pad={s.pad ? '2' : undefined}>{s.pad ? pad(s.value) : s.value.toLocaleString(t.numberLocale)}{s.suffix}</span>
-          <span class="num-label">{s.label}</span>
-          <span class="num-note mono">{s.note}</span>
-          {/* mouse users read this in the cursor; touch screens tap to open it in place */}
-          <button class="num-toggle mono" type="button" aria-expanded="false" aria-controls={`why-${i}`}>{t.statsMore} <span aria-hidden="true">+</span></button>
-          <p class="num-why" id={`why-${i}`}><span>{s.why}</span></p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <!-- 04 WORK: every project in one list; on desktops a sticky screen beside it shows the one you are on -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-head">
@@ -152,6 +137,22 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
       <span class="mono">{t.work.more}</span>
       <b>@srohitsuryaa21 <span>↗</span></b>
     </a>
+  </section>
+
+  <!-- NUMBERS: the results behind the projects -->
+  <section class="numbers" aria-label={t.stats.map((s) => s.label).join(', ')}>
+    <ul>
+      {t.stats.map((s, i) => (
+        <li data-reveal data-cursor-note={s.why}>
+          <span class="num" data-count={s.value} data-suffix={s.suffix} data-locale={t.numberLocale} data-pad={s.pad ? '2' : undefined}>{s.pad ? pad(s.value) : s.value.toLocaleString(t.numberLocale)}{s.suffix}</span>
+          <span class="num-label">{s.label}</span>
+          <span class="num-note mono">{s.note}</span>
+          {/* mouse users read this in the cursor; touch screens tap to open it in place */}
+          <button class="num-toggle mono" type="button" aria-expanded="false" aria-controls={`why-${i}`}>{t.statsMore} <span aria-hidden="true">+</span></button>
+          <p class="num-why" id={`why-${i}`}><span>{s.why}</span></p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- 03 ON MY DESK (up next) -->
@@ -218,6 +219,11 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
         ))}
       </ol>
     </div>
+  </section>
+
+  <!-- PAPERS (two IEEE papers on a desk) -->
+  <section class="papers-sec" id="papers" aria-labelledby="papers-title">
+    <div class="section-label mono"><span>{t.experience.papersLabel}</span></div>
     <Publications lang={lang} />
   </section>
 

@@ -89,6 +89,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .logo sup{font-size:11px;font-weight:700;letter-spacing:0;margin-left:1px;vertical-align:top;position:relative;top:-2px}
 .lang-switch{border:1px solid currentColor;border-radius:99px;padding:3px 9px;font-size:11px;align-self:center}
 .lang-switch:hover,.theme-switch:hover{background:var(--hfg);color:var(--hbg)}
+.nav-cv{align-self:center;padding:5px 13px;border-radius:99px;border:1px solid currentColor;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.site-header nav a.nav-cv::after{display:none}
+.nav-cv span{display:inline-block;transition:transform .3s var(--ease)}
+@media (hover:hover){.nav-cv:hover{background:var(--accent);border-color:var(--accent);color:#0d0d0c}.nav-cv:hover span{transform:translateY(2px)}}
 .theme-switch{display:grid;place-items:center;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;align-self:center}
 .theme-switch svg{width:15px;height:15px;transition:transform .7s var(--ease)}
 [data-theme="light"] .theme-switch svg{transform:rotate(180deg)}
@@ -355,7 +359,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 }
 
 /* ───────── Publications: two sheets on a desk ───────── */
-.papers{margin-top:clamp(70px,9vw,150px)}
+.papers-sec{padding:clamp(80px,10vw,150px) var(--gutter);background:var(--ink);border-top:1px solid var(--line-d)}
+.papers{margin-top:clamp(28px,4vw,56px)}
 .papers-title{font:700 clamp(36px,4.2vw,72px)/.98 var(--display);letter-spacing:-.055em;margin-bottom:clamp(34px,4vw,64px)}
 .papers-title em{display:block;color:var(--accent)}
 .papers-desk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,32px)}

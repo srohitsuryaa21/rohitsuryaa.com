@@ -16,7 +16,7 @@ const blocks = de ? ['Kredit', 'Zahlung', 'Versicherung', 'Lieferkette'] : ['Loa
 const kwh = [{ l: n('Before', 'Vorher'), v: 841.54, d: n('841.54', '841,54') }, { l: n('After', 'Nachher'), v: 1019.41, d: n('1,019.41', '1.019,41') }];
 ---
 <div class="papers">
-  <h3 class="papers-title">{t.papersTitle} <em>{t.papersEm}</em></h3>
+  <h2 class="papers-title" id="papers-title">{t.papersTitle} <em>{t.papersEm}</em></h2>
   <div class="papers-desk">
     {papers.map((p, i) => (
       <article class="paper" style={`--pc:${p.color}`}>
