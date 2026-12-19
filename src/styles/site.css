@@ -98,7 +98,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 [data-theme="light"] .theme-switch svg{transform:rotate(180deg)}
 .lang-switch::after{display:none}
 .header-role{font:450 11px/1.35 var(--mono);text-transform:uppercase;text-align:center;opacity:.8}
-.site-header nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.site-header nav{justify-self:end;display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;white-space:nowrap}
 .site-header nav a{position:relative}
 /* home, desktop: the text links stay out of the way at the top and arrive with the logo */
 .site-header nav>a:not(.lang-switch){transition:opacity .5s var(--ease),transform .5s var(--ease)}
