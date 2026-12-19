@@ -40,86 +40,6 @@ function setupClock() {
   setInterval(tick, 30_000);
 }
 
-/* Work row: counter, progress rail, rolodex of project names and arrow buttons, shared by both modes */
-let workIdx = 0;
-let workJump: ((idx: number) => void) | null = null;
-// where each card sits along the row (0..1); the last few can't reach the left edge, so they share the final stretch
-function cardStops(panels: HTMLElement[], distance: number) {
-  const n = panels.length;
-  const raw = panels.map((p) => (p.offsetLeft - panels[0].offsetLeft) / (distance || 1));
-  const f = Math.max(1, raw.findIndex((v) => v >= 1));
-  if (raw[f] === undefined || raw[f] < 1) return raw;
-  return raw.map((v, k) => (k < f ? v : raw[f - 1] + ((1 - raw[f - 1]) * (k - f + 1)) / (n - f)));
-}
-// progress along the row as a fractional card position, so the rolodex turns smoothly between cards
-function fracIndex(p: number, stops: number[]) {
-  if (p <= stops[0]) return 0;
-  for (let k = 0; k < stops.length - 1; k++) {
-    if (p <= stops[k + 1]) return k + (p - stops[k]) / (stops[k + 1] - stops[k] || 1);
-  }
-  return stops.length - 1;
-}
-// elements and the wheel's row height are looked up once, not on every frame (reading a size
-// right after moving the cards would force the browser to lay the page out again each frame)
-const wk = { ready: false, count: null as HTMLElement | null, rail: null as HTMLElement | null, btns: [] as HTMLButtonElement[], items: [] as HTMLElement[], row: 0, idx: -1 };
-function workCache() {
-  wk.count = $('.work-count');
-  wk.rail = $('.work-rail i');
-  wk.btns = $$<HTMLButtonElement>('.work-btn');
-  wk.items = $$('.work-list.is-wheel li');
-  wk.row = wk.items[0]?.offsetHeight ?? 0;
-  wk.ready = true;
-}
-function workState(pos: number, n: number, progress: number) {
-  if (!wk.ready) workCache();
-  const idx = Math.round(pos);
-  workIdx = idx;
-  if (idx !== wk.idx) {
-    wk.idx = idx;
-    if (wk.count) wk.count.textContent = String(idx + 1).padStart(2, '0');
-    wk.btns.forEach((b) => { b.disabled = Number(b.dataset.dir) < 0 ? idx === 0 : idx === n - 1; });
-    wk.items.forEach((li, i) => li.classList.toggle('is-active', i === idx));
-  }
-  if (wk.rail) wk.rail.style.transform = `scaleX(${Math.max(1 / n, progress)})`;
-  wk.items.forEach((li, i) => {
-    const d = i - pos, a = Math.abs(d);
-    if (a > 3.6) { if (li.style.visibility !== 'hidden') li.style.visibility = 'hidden'; return; }
-    li.style.transform = `translate3d(0,${(d * wk.row).toFixed(1)}px,0) scale(${(1 - Math.min(2.6, a) * 0.07).toFixed(3)})`;
-    li.style.opacity = String(Math.max(0, 1 - a * 0.3).toFixed(3));
-    li.style.visibility = a > 2.6 ? 'hidden' : 'visible';
-  });
-}
-addEventListener('resize', () => { wk.ready = false; });
-function setupWorkRow() {
-  const view = $('.work-viewport');
-  const panels = $$('.work-track .panel');
-  if (!view || !panels.length) return;
-  const n = panels.length;
-  $('.work-list')?.classList.add('is-wheel');
-  const update = () => {
-    if (root.classList.contains('motion-h')) return;
-    const max = view.scrollWidth - view.clientWidth;
-    const p = max > 0 ? view.scrollLeft / max : 1;
-    workState(fracIndex(p, cardStops(panels, max)), n, p);
-  };
-  // desktop scrolls the page (workJump), everywhere else the row itself scrolls
-  const go = (idx: number) => {
-    idx = gsap.utils.clamp(0, n - 1, idx);
-    if (root.classList.contains('motion-h') && workJump) return workJump(idx);
-    const max = view.scrollWidth - view.clientWidth;
-    view.scrollTo({ left: cardStops(panels, max)[idx] * max, behavior: reduced ? 'auto' : 'smooth' });
-  };
-  view.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  $$<HTMLButtonElement>('.work-btn').forEach((b) => b.addEventListener('click', () => go(workIdx + Number(b.dataset.dir))));
-  $$<HTMLAnchorElement>('.work-list a').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    go(Number(a.dataset.index));
-  }));
-  update();
-}
-
-
 /* Numbers: on touch screens (no cursor to carry the note) a tap opens the story behind a number */
 function setupNumberNotes() {
   $$('.numbers li').forEach((li) => {
@@ -134,6 +54,31 @@ function setupNumberNotes() {
     // the whole tile is a tap target, not just the small button
     li.addEventListener('click', () => { if (!matchMedia('(pointer: fine)').matches) toggle(); });
   });
+}
+
+/* Project index: on a desktop the hovered project's artwork follows the cursor */
+function setupIndexPeek() {
+  const peek = $('.pi-peek');
+  const rows = $$('.proj-index li');
+  if (!peek || !rows.length || !finePointer) return;
+  const arts = $$('.pi-peek-art', peek);
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = -1;
+  const step = () => {
+    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+    peek.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${((tx - x) * 0.04).toFixed(2)}deg)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+  };
+  const move = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); };
+  rows.forEach((row, i) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (on < 0) { x = tx = e.clientX; y = ty = e.clientY; }
+      on = i;
+      arts.forEach((a, k) => a.classList.toggle('is-on', k === i));
+      peek.classList.add('is-on');
+    });
+    row.addEventListener('pointermove', move);
+  });
+  $('.proj-index')!.addEventListener('pointerleave', () => { on = -1; peek.classList.remove('is-on'); });
 }
 
 /* White mode: remembered per visitor; the new theme opens as a circle from the switch */
@@ -238,103 +183,6 @@ function setupStory() {
   show(steps[0]);
 }
 
-/* Card stories: the card in front plays its story tile by tile, like a phone story.
-   Cover, question, problem, its numbers, what I built, the result as a chart, then the call to watch the whole thing.
-   Tap the left or right edge to step, press and hold to pause; the middle opens the case study. */
-const TILE_MS = 3200;
-function setupCardStories() {
-  const cards = $$('.work-track .panel');
-  if (!cards.length || reduced) return;
-  type Play = { k: number; timer: number; start: number; left: number };
-  const seen = new Set<HTMLElement>();
-  const playing = new Map<HTMLElement, Play>();
-  const total = (card: HTMLElement) => $$('.panel-tiles .tile', card).length + 1;
-  const run = (card: HTMLElement, st: Play, ms: number) => {
-    clearTimeout(st.timer);
-    st.start = performance.now();
-    st.left = ms;
-    st.timer = window.setTimeout(() => show(card, st.k + 1), ms);
-  };
-  const show = (card: HTMLElement, idx: number) => {
-    const n = total(card);
-    const k = ((idx % n) + n) % n;
-    const st = playing.get(card) ?? { k, timer: 0, start: 0, left: TILE_MS };
-    st.k = k;
-    playing.set(card, st);
-    card.dataset.tile = String(k);
-    card.classList.remove('is-held');
-    $$('.panel-tiles .tile', card).forEach((t, i) => t.classList.toggle('is-on', i === k - 1));
-    // chart tiles stay up longer than the text tiles
-    const ms = Number($$('.panel-tiles .tile', card)[k - 1]?.dataset.ms ?? TILE_MS);
-    card.style.setProperty('--tile-ms', `${ms}ms`);
-    $$('.panel-reel i', card).forEach((g, i) => {
-      g.className = '';
-      // restart the running segment so it fills from empty
-      if (i === k) { void g.offsetWidth; g.className = 'now'; } else if (i < k) g.className = 'done';
-    });
-    run(card, st, ms);
-  };
-  const stop = (card: HTMLElement) => {
-    clearTimeout(playing.get(card)?.timer);
-    playing.delete(card);
-    delete card.dataset.tile;
-    card.classList.remove('is-held');
-    $$('.panel-tiles .tile', card).forEach((t) => t.classList.remove('is-on'));
-    $$('.panel-reel i', card).forEach((g) => (g.className = ''));
-  };
-  // a card plays while it is on screen and in front; side cards in the 3D row wait their turn
-  const sync = () => cards.forEach((card) => {
-    const on = seen.has(card) && !card.classList.contains('is-side') && card.style.visibility !== 'hidden' && !document.hidden;
-    if (on && !playing.has(card)) show(card, 0);
-    else if (!on && playing.has(card)) stop(card);
-  });
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target as HTMLElement) : seen.delete(e.target as HTMLElement)));
-    sync();
-  }, { threshold: 0.6 });
-  cards.forEach((c) => io.observe(c));
-  const mo = new MutationObserver(sync);
-  cards.forEach((c) => mo.observe(c, { attributes: true, attributeFilter: ['class', 'style'] }));
-  document.addEventListener('visibilitychange', sync);
-
-  cards.forEach((card) => {
-    const media = $('.panel-media', card);
-    if (!media) return;
-    let hold = 0, held = false, x0 = 0, y0 = 0;
-    const release = () => {
-      clearTimeout(hold);
-      const st = playing.get(card);
-      if (!card.classList.contains('is-held') || !st) return;
-      card.classList.remove('is-held');
-      run(card, st, st.left);
-    };
-    media.addEventListener('pointerdown', (e) => {
-      const st = playing.get(card);
-      if (!st || e.button > 0) return;
-      held = false; x0 = e.clientX; y0 = e.clientY;
-      hold = window.setTimeout(() => {
-        held = true;
-        clearTimeout(st.timer);
-        st.left = Math.max(0, st.left - (performance.now() - st.start));
-        card.classList.add('is-held');
-      }, 240);
-    });
-    // a swipe through the row is not a hold
-    media.addEventListener('pointermove', (e) => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) { clearTimeout(hold); release(); } });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => media.addEventListener(t, release));
-    media.addEventListener('contextmenu', (e) => { if (held) e.preventDefault(); });
-    media.addEventListener('click', (e) => {
-      const st = playing.get(card);
-      if (!st) return;
-      if (held) { e.preventDefault(); held = false; return; }
-      const zone = (e.target as Element).closest<HTMLElement>('[data-step]');
-      if (!zone) return;
-      e.preventDefault();
-      show(card, st.k + Number(zone.dataset.step));
-    });
-  });
-}
-
 setupCopy();
 setupTheme();
 setupHeader();
@@ -342,8 +190,7 @@ setupReadingLines();
 setupClock();
 setupNumberNotes();
 setupStory();
-setupWorkRow();
-setupCardStories();
+setupIndexPeek();
 
 if (reduced) {
   root.classList.add('reduced', 'loader-done');
@@ -407,7 +254,7 @@ function initMotion() {
     const steps: [string, () => void][] = [
       ['hero', () => buildHero(field)],
       ['reveals', buildReveals],
-      ['work', () => buildWork(lenis)],
+      ['work', buildFeatured],
       ['principles', buildPrinciples],
       ['journey', buildJourney],
       ['headerHide', buildHeaderHide],
@@ -542,7 +389,7 @@ function buildReveals() {
   });
 
   // Masked line reveals on headings
-  $$('[data-split], .work-intro h2, .contact-title').forEach((el) => {
+  $$('[data-split], .contact-title').forEach((el) => {
     const split = new SplitText(el, { type: 'lines', linesClass: 'split-line', mask: 'lines' });
     gsap.from(split.lines, {
       yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.08,
@@ -584,93 +431,28 @@ function buildReveals() {
   gsap.to('.scroll-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 }
 
-function buildWork(lenis: Lenis) {
+// Work: the four featured projects lie in a stack. Each one slides up over the last, which sinks back a little.
+function buildFeatured() {
+  const cards = $$('.feat');
+  if (cards.length < 2) return;
   const mm = gsap.matchMedia();
   mm.add('(min-width: 900px) and (min-height: 600px)', () => {
-    root.classList.add('motion-h');
-    const track = $('.work-track')!;
-    const panels = $$('.work-track .panel');
-    const arts = panels.map((p) => $('.panel-art', p));
-    const infos = panels.map((p) => $('.panel-info', p));
-    const n = panels.length;
-    // Coverflow: the current project faces you flat, the others turn and stack to either side like records on a shelf.
-    const clamp = gsap.utils.clamp;
-    // pos is the card facing you, as a fraction (2.5 = halfway between the third and fourth card)
-    const place = (pos: number) => {
-      const w = panels[0].offsetWidth;
-      panels.forEach((panel, i) => {
-        const d = i - pos, a = Math.abs(d), sgn = Math.sign(d), near = Math.min(a, 1), far = Math.max(a - 1, 0);
-        // cards well out of view are hidden once and then left alone
-        if (a > 3.6) { if (panel.style.visibility !== 'hidden') panel.style.visibility = 'hidden'; return; }
-        const x = sgn * (near * w * 0.62 + far * w * 0.16);
-        const o = a > 3.4 ? 0 : 1 - far * 0.25;
-        panel.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-near * 320 - far * 60).toFixed(1)}px) rotateY(${(-sgn * near * 55).toFixed(2)}deg)`;
-        panel.style.opacity = String(o);
-        panel.style.zIndex = String(100 - Math.round(a * 10));
-        panel.style.visibility = o <= 0.01 ? 'hidden' : 'visible';
-        panel.classList.toggle('is-side', a > 0.5);
-        // the artwork drifts inside its frame as the card turns
-        const art = arts[i];
-        if (art) art.style.transform = `translate3d(${(clamp(-2, 2, -d) * 6).toFixed(2)}%,0,0)`;
-        // the cards overlap, so only the front one keeps its text
-        const info = infos[i];
-        if (info) info.style.opacity = String(clamp(0, 1, 1 - a * 1.6));
-      });
-    };
-    place(0);
-
-    // declared before the trigger: it can call onRefresh while being created
-    const turn = { pos: 0, target: 0 };
-    const flow = ScrollTrigger.create({
-      trigger: '.work-pin', start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.55}`,
-      pin: true, invalidateOnRefresh: true,
-      snap: { snapTo: 1 / (n - 1), directional: false, duration: { min: 0.25, max: 0.8 }, delay: 0.1, ease: 'power2.inOut' },
-      onRefresh: (self) => { wk.ready = false; turn.target = self.progress * (n - 1); place(turn.pos); },
-      onUpdate: (self) => { turn.target = self.progress * (n - 1); },
-    });
-    // one loop, in step with the screen: the cards ease a fixed share of the way to the scroll position each frame,
-    // so they glide without starting a new animation on every wheel event, and stop working once they arrive
-    const glide = (_t: number, dt: number) => {
-      const gap = turn.target - turn.pos;
-      if (Math.abs(gap) < 0.0005) {
-        if (gap !== 0) { turn.pos = turn.target; place(turn.pos); workState(turn.pos, n, turn.pos / (n - 1)); }
-        return;
-      }
-      turn.pos += gap * (1 - Math.pow(1 - 0.16, dt / 16.67));
-      place(turn.pos);
-      workState(turn.pos, n, turn.pos / (n - 1));
-    };
-    gsap.ticker.add(glide);
-
-    // a card at the side comes to the front when clicked, instead of opening
-    const onSide = (e: MouseEvent) => {
-      const panel = (e.currentTarget as HTMLElement);
-      if (!panel.classList.contains('is-side')) return;
-      e.preventDefault();
-      workJump?.(Number(panel.dataset.index));
-    };
-    panels.forEach((p) => p.addEventListener('click', onSide, true));
-
-    // the arrows and the rolodex move through the cards by scrolling the page
-    workJump = (idx) => lenis.scrollTo(flow.start + (flow.end - flow.start) * (idx / (n - 1)), { duration: 1.2 });
-
+    const stack = $('.feat-stack')!;
+    stack.classList.add('is-stacked');
+    const tweens = cards.slice(0, -1).map((card, i) => gsap.to(card, {
+      scale: 0.92, '--dim': 0.6, ease: 'none',
+      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true },
+    }));
     return () => {
-      root.classList.remove('motion-h');
-      workJump = null;
-      gsap.ticker.remove(glide);
-      panels.forEach((p) => p.removeEventListener('click', onSide, true));
-      gsap.set([...panels, ...arts, ...infos], { clearProps: 'transform,opacity,visibility,zIndex' });
-      panels.forEach((p) => p.classList.remove('is-side'));
-      track.style.removeProperty('transform');
+      stack.classList.remove('is-stacked');
+      tweens.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
+      gsap.set(cards, { clearProps: 'transform,--dim' });
     };
   });
-
-  mm.add('(max-width: 899px), (max-height: 599px)', () => {
-    gsap.from('.work-track .panel', {
-      x: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08,
-      scrollTrigger: { trigger: '.work-viewport', start: 'top 85%', once: true },
-    });
-  });
+  // everywhere: the artwork drifts slowly inside its frame as the card passes
+  $$('.feat-art-in').forEach((art) => gsap.fromTo(art, { yPercent: -4 }, {
+    yPercent: 4, ease: 'none', scrollTrigger: { trigger: art.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+  }));
 }
 
 // How I think, "the edit": the usual answer is struck out with a red pen, then the proof is written in word by word.
@@ -755,8 +537,11 @@ function buildJourney() {
   const next = parseFloat($('.route-stop.is-next', journey)?.style.getPropertyValue('--x') ?? '96');
   const glide = gsap.parseEase('power2.inOut');
   const tail = 0.35;
+  // the route draws itself in once the section comes into view, and unpinned panels come into focus one by one
+  ScrollTrigger.create({ trigger: journey, start: 'top 70%', once: true, onEnter: () => journey.classList.add('is-in') });
+  legs.forEach((leg) => ScrollTrigger.create({ trigger: leg, start: 'top 82%', once: true, onEnter: () => leg.classList.add('is-in') }));
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (min-height: 700px)', () => {
+  mm.add('(min-width: 900px) and (min-height: 560px)', () => {
     journey.classList.add('is-pinned');
     let cur = -1;
     const render = (progress: number) => {
