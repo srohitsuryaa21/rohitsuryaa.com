@@ -489,7 +489,7 @@ function initMotion() {
       ['hero', () => buildHero(field)],
       ['reveals', buildReveals],
       ['work', () => buildWork(lenis)],
-      ['cards', buildCards],
+      ['principles', buildPrinciples],
       ['timeline', buildTimeline],
       ['headerHide', buildHeaderHide],
       ['papers', buildPapers],
@@ -503,6 +503,18 @@ function initMotion() {
     // pins are created in section order, but other triggers were made first: sort by position before refreshing
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
+    watchHeight();
+  };
+  // Late fonts, images or opened notes can change the page height after the pins were measured.
+  // Pins below would then start and end in the wrong place, so measure again when the height changes.
+  const watchHeight = () => {
+    let measured = document.body.offsetHeight, timer = 0;
+    ScrollTrigger.addEventListener('refresh', () => { measured = document.body.offsetHeight; });
+    new ResizeObserver(() => {
+      if (Math.abs(document.body.offsetHeight - measured) < 2) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+    }).observe(document.body);
   };
   const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
   fontsReady.then(start);
@@ -611,7 +623,7 @@ function buildReveals() {
   });
 
   // Masked line reveals on headings
-  $$('[data-split], .work-intro h2, .contact-title, .principles .card h3').forEach((el) => {
+  $$('[data-split], .work-intro h2, .contact-title').forEach((el) => {
     const split = new SplitText(el, { type: 'lines', linesClass: 'split-line', mask: 'lines' });
     gsap.from(split.lines, {
       yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.08,
@@ -742,19 +754,57 @@ function buildWork(lenis: Lenis) {
   });
 }
 
-function buildCards() {
-  const cards = $$('.card');
-  cards.forEach((card, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    const st = { trigger: next, start: 'top 85%', end: 'top 35%', scrub: true };
-    gsap.to(card, { scale: 0.92 + i * 0.03, rotationX: -6, transformPerspective: 1400, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: st });
-    // covered cards drop their content so only a clean edge peeks out behind the next card
-    gsap.to(card.children, { opacity: 0, ease: 'none', scrollTrigger: st });
-  });
-  cards.forEach((card) => {
-    // the usual answer gets crossed out, then the proof from a real project appears
-    ScrollTrigger.create({ trigger: card, start: 'top 60%', once: true, onEnter: () => card.classList.add('is-in') });
+// How I think, "the edit": the usual answer is struck out with a red pen, then the proof is written in word by word.
+// Wide screens pin the section and the scroll moves through the three rules; elsewhere each rule edits itself once in view.
+function buildPrinciples() {
+  const section = $('.principles');
+  const rules = $$('.edit-rule');
+  if (!section || !rules.length) return;
+  const words = rules.map((r) => $$('.edit-words i', r));
+  const dots = $$('.edit-dots i');
+  const seg = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const pen = gsap.parseEase('power2.inOut');
+  const n = rules.length;
+  const mm = gsap.matchMedia();
+  mm.add({ wide: '(min-width: 900px) and (min-height: 600px)', narrow: '(max-width: 899px), (max-height: 599px)' }, (ctx) => {
+    if (ctx.conditions!.narrow) {
+      const sts = rules.map((rule) => ScrollTrigger.create({ trigger: rule, start: 'top 70%', once: true, onEnter: () => rule.classList.add('is-in') }));
+      return () => sts.forEach((st) => st.kill());
+    }
+    section.classList.add('is-pinned');
+    let cur = -1;
+    const render = (progress: number) => {
+      const pos = Math.min(progress * n, n - 1e-4);
+      const at = Math.floor(pos);
+      if (at !== cur) {
+        cur = at;
+        rules.forEach((r, j) => r.classList.toggle('is-on', j === at));
+        dots.forEach((d, j) => d.classList.toggle('on', j === at));
+      }
+      rules.forEach((rule, j) => {
+        // rules already passed stay fully edited, the ones ahead stay clean
+        const t = j < at ? 1 : j > at ? 0 : pos - at;
+        rule.style.setProperty('--strike', pen(seg(t, 0.06, 0.34)).toFixed(3));
+        const shown = seg(t, 0.38, 0.76) * words[j].length;
+        words[j].forEach((w, k) => w.classList.toggle('on', k < shown));
+        rule.classList.toggle('has-words', shown > 0);
+        rule.classList.toggle('has-link', t > 0.8);
+      });
+    };
+    const st = ScrollTrigger.create({
+      trigger: section, start: 'top top', end: () => `+=${n * innerHeight * 0.85}`,
+      pin: true, invalidateOnRefresh: true,
+      onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress),
+    });
+    return () => {
+      st.kill();
+      section.classList.toggle('is-pinned', false);
+      rules.forEach((r) => {
+        ['is-on', 'has-words', 'has-link'].forEach((c) => r.classList.toggle(c, false));
+        r.style.setProperty('--strike', '');
+      });
+      words.flat().forEach((w) => w.classList.toggle('on', false));
+    };
   });
 }
 

@@ -182,21 +182,25 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
   <!-- 05 PRINCIPLES (stacking cards) -->
   <section class="principles light" aria-labelledby="principles-title">
     <div class="section-label mono"><span id="principles-title">{t.principles.label}</span><span>{t.principles.aside}</span></div>
-    <div class="stack">
+    {/* The edit: the usual answer gets the red pen, and the proof is written in underneath */}
+    <div class="edit">
       {t.principles.items.map((p, i) => (
-        <article class={`card card-${i}`}>
-          <span class="card-n">{pad(i + 1)}</span>
-          <div>
+        <article class="edit-rule">
+          <div class="edit-head">
+            <span class="edit-n mono">{pad(i + 1)}</span>
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </div>
-          <div class="card-proof">
-            <p class="proof-usual"><span class="mono">{t.principles.usual}</span><s>{p.usual}</s></p>
-            <p class="proof-mine"><span class="mono">{t.principles.mine}</span><b>{p.proof}</b></p>
-            <a class="proof-link mono" href={work(p.slug)}>{projects.find((x) => x.slug === p.slug)?.short} →</a>
-          </div>
+          <p class="edit-usual"><span class="sr-only">{t.principles.usual}: </span><s>{p.usual}</s></p>
+          <p class="edit-proof">
+            <span class="edit-caret" aria-hidden="true">^</span>
+            <span class="sr-only">{t.principles.mine}: {p.proof}</span>
+            <span class="edit-words" aria-hidden="true">{p.proof.split(' ').map((w, k) => <i style={`--k:${k}`}>{w} </i>)}</span>
+          </p>
+          <a class="edit-link mono" href={work(p.slug)}>{projects.find((x) => x.slug === p.slug)?.short} →</a>
         </article>
       ))}
+      <div class="edit-dots" aria-hidden="true">{t.principles.items.map(() => <i></i>)}</div>
     </div>
   </section>
 
