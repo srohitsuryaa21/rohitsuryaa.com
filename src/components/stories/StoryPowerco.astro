@@ -1,0 +1,112 @@
+---
+// PowerCo churn. Every number comes from results/synthetic.json and the README of
+// github.com/srohitsuryaa21/bcg-x-powerco-churn. The customers are synthetic: a seeded generator, not real accounts.
+import ScrollStory, { type Step } from '../ScrollStory.astro';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const src = [
+  { label: n('The simulation on Forage', 'Die Simulation auf Forage'), url: 'https://www.theforage.com/simulations/bcg/data-science-ccdz' },
+  { label: n('Results file', 'Ergebnisdatei'), url: 'https://github.com/srohitsuryaa21/bcg-x-powerco-churn/blob/main/results/synthetic.json' },
+];
+const steps: Step[] = de ? [
+  { k: 'q', h: '93,1 % richtig. Keinen gefunden.', p: 'Ein Modell, das immer „bleibt“ sagt, liegt fast immer richtig. Und verpasst trotzdem jeden Kunden, der geht.' },
+  { k: 'data', h: '12.000 erfundene Kunden.', p: 'Echte Kundendaten gibt es hier nicht. Also habe ich einen Generator geschrieben, mit Beschwerden, Vertragsende, Treue und Preissprüngen.' },
+  { k: 'prices', h: 'Helfen die Preise?', p: 'Zwei Random Forests, gleiche fünf Folds, nur die Eingaben anders. Mit vier Preismerkmalen wurde die Rangfolge in jedem Fold besser.' },
+  { k: 'cutoff', h: 'Die Standardschwelle findet 3.', p: 'Von 207 Kunden, die im Test gehen, markiert das Modell bei 50 % nur fünf. Drei davon gehen wirklich.' },
+  { k: 'budget', h: '300 Anrufe, 67 Abgänge.', p: 'Also nicht schwellen, sondern sortieren. Die riskantesten 10 % enthalten 67 Abgänge, zufällig wären es 20,7.' },
+  { k: 'more', h: 'Doppelt so viele Anrufe, nicht doppelt so viel Wirkung.', p: '600 Anrufe erreichen 105 Abgänge, 38 mehr als 300. Die zusätzlichen Anrufe gehen an Kunden mit weniger Risiko.' },
+  { k: 'next', h: 'Lohnt sich ein Angebot?', p: 'Das sagt die Rangfolge nicht. Ich würde Kunden mit hohem Risiko zufällig auf Angebot und normalen Service aufteilen und den gehaltenen Deckungsbeitrag vergleichen.', src },
+] : [
+  { k: 'q', h: '93.1% right. Nobody found.', p: 'A model that always says “stays” is almost always correct. It still misses every customer who leaves.' },
+  { k: 'data', h: '12,000 made-up customers.', p: 'There is no real customer data here. So I wrote a generator with complaints, contract renewals, tenure and price jumps.' },
+  { k: 'prices', h: 'Do prices help?', p: 'Two random forests, the same five folds, only the inputs changed. With four price features, the ranking improved in every fold.' },
+  { k: 'cutoff', h: 'The default cutoff finds 3.', p: 'Of 207 customers who leave in the test, the model flags only five at 50%. Three of them really leave.' },
+  { k: 'budget', h: '300 calls, 67 departures.', p: 'So rank instead of cutting off. The riskiest 10% hold 67 departures. A random list would hold 20.7.' },
+  { k: 'more', h: 'Twice the calls, not twice the reach.', p: '600 calls reach 105 departures, 38 more than 300. The extra calls go to customers with less risk.' },
+  { k: 'next', h: 'Would an offer pay off?', p: 'The ranking cannot say. I would split high risk customers at random between an offer and normal service, then compare the margin kept.', src },
+];
+const num = (v: number, d = 0) => v.toLocaleString(de ? 'de-DE' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+// 207 departures in the 3,000 test accounts, drawn as a grid
+const dots = Array.from({ length: 207 }, (_, i) => ({ x: 66 + (i % 23) * 21, y: 120 + Math.floor(i / 23) * 21 }));
+const folds = [[0.174, 0.259], [0.179, 0.204], [0.199, 0.214], [0.164, 0.213], [0.218, 0.26]];
+// share of departures reached at each 5% of the list
+const curve = [0, 0.217, 0.324, 0.42, 0.507, 0.551, 0.623, 0.662, 0.725, 0.783, 0.821, 0.845, 0.884, 0.908, 0.913, 0.937, 0.947, 0.957, 0.971, 0.99, 1];
+const cx = (i: number) => 70 + i * 24, cy = (v: number) => 390 - v * 320;
+const line = curve.map((v, i) => `${i ? 'L' : 'M'}${cx(i)} ${cy(v)}`).join(' ');
+const plans = [{ c: 150, k: 45 }, { c: 300, k: 67 }, { c: 600, k: 105 }];
+---
+<ScrollStory steps={steps} label={n('The story', 'Die Geschichte')} sources={n('Sources', 'Quellen')}>
+  <g data-show="q">
+    <text x="300" y="150" class="t-cap mid">{n('Accuracy if you predict “stays”', 'Trefferquote bei „bleibt“')}</text>
+    <text x="300" y="250" class="t-huge mid">{n('93.1%', '93,1 %')}</text>
+    <text x="300" y="330" class="t-mid mid t-bad">{n('0 of 207 found', '0 von 207 gefunden')}</text>
+  </g>
+
+  <g data-show="data">
+    {[
+      { v: num(12000), l: n('accounts', 'Kunden') },
+      { v: num(144000), l: n('monthly prices', 'Monatspreise') },
+      { v: num(3000), l: n('held back for the test', 'für den Test zurückgelegt') },
+    ].map((s, i) => (
+      <g class="pop" style={`--i:${i}`}>
+        <rect x="60" y={50 + i * 128} width="480" height="108" rx="16" class={i === 0 ? 'box hl' : 'box'} />
+        <text x="90" y={116 + i * 128} class={i === 0 ? 't-big t-hl' : 't-big'}>{s.v}</text>
+        <text x="510" y={110 + i * 128} class="t-cap end">{s.l}</text>
+      </g>
+    ))}
+  </g>
+
+  <g data-show="prices">
+    <text x="40" y="44" class="t-cap">{n('Average precision per fold', 'Average Precision je Fold')}</text>
+    {folds.map(([a, b], i) => (
+      <g>
+        <rect x={62 + i * 102} y={390 - a * 1100} width="36" height={a * 1100} rx="6" class="bar grow-y" style={`--i:${i}`} />
+        <rect x={102 + i * 102} y={390 - b * 1100} width="36" height={b * 1100} rx="6" class="bar hl grow-y" style={`--i:${i}`} />
+        <text x={100 + i * 102} y="414" class="t-cap mid">{n('Fold', 'Fold')} {i + 1}</text>
+      </g>
+    ))}
+    <rect x="120" y="432" width="16" height="16" rx="4" class="bar" /><text x="144" y="446" class="t-cap">{n('Without prices 0.187', 'Ohne Preise 0,187')}</text>
+    <rect x="340" y="432" width="16" height="16" rx="4" class="bar hl" /><text x="364" y="446" class="t-cap">{n('With prices 0.230', 'Mit Preisen 0,230')}</text>
+  </g>
+
+  <g data-show="cutoff budget">
+    {dots.map((p) => <circle cx={p.x} cy={p.y} r="8" class="dot" />)}
+    <text x="300" y="60" class="t-cap mid">{n('207 customers who leave in the test', '207 Kunden, die im Test gehen')}</text>
+  </g>
+  <g data-show="cutoff">
+    {dots.slice(0, 3).map((p, i) => <circle cx={p.x} cy={p.y} r="8" class="dot hl pop" style={`--i:${i}`} />)}
+    <text x="300" y="420" class="t-mid mid t-hl">{n('3 found at the 50% cutoff', '3 gefunden bei 50 %')}</text>
+  </g>
+  <g data-show="budget">
+    {dots.slice(0, 67).map((p, i) => <circle cx={p.x} cy={p.y} r="8" class="dot hl pop" style={`--i:${i / 8}`} />)}
+    <text x="300" y="420" class="t-mid mid t-hl">{n('67 in the top 300', '67 unter den ersten 300')}</text>
+  </g>
+
+  <g data-show="more">
+    <text x="40" y="40" class="t-cap">{n('Share of departures reached', 'Anteil der erreichten Abgänge')}</text>
+    <line x1={cx(0)} y1={cy(0)} x2={cx(20)} y2={cy(1)} class="ln bad" />
+    <path d={line} pathLength="1" class="ln hl draw" />
+    {plans.map((p, i) => {
+      const at = p.c / 150;
+      return (
+        <g class="pop" style={`--i:${i + 2}`}>
+          <circle cx={cx(at)} cy={cy(p.k / 207)} r="7" class="dot hl" />
+          <text x={cx(at) + 12} y={cy(p.k / 207) + 22} class="t-lbl">{p.c} {n('calls', 'Anrufe')} · {p.k}</text>
+        </g>
+      );
+    })}
+    <text x={cx(20)} y={cy(1) + 120} class="t-cap end">{n('Random list', 'Zufällige Liste')}</text>
+    <text x={cx(0)} y="420" class="t-cap">0</text><text x={cx(20)} y="420" class="t-cap end">{num(3000)} {n('calls', 'Anrufe')}</text>
+  </g>
+
+  <g data-show="next">
+    <rect x="170" y="50" width="260" height="68" rx="14" class="box pop" /><text x="300" y="91" class="t-lbl mid">{n('Highest risk', 'Höchstes Risiko')}</text>
+    <path d="M260 122L170 190" pathLength="1" class="arrow draw" /><path d="M340 122L430 190" pathLength="1" class="arrow draw" />
+    <rect x="50" y="198" width="220" height="76" rx="14" class="box hl pop" style="--i:2" /><text x="160" y="243" class="t-lbl mid t-hl">{n('Offer', 'Angebot')}</text>
+    <rect x="330" y="198" width="220" height="76" rx="14" class="box pop" style="--i:2" /><text x="440" y="243" class="t-lbl mid">{n('Normal service', 'Normaler Service')}</text>
+    <path d="M160 280L250 346" pathLength="1" class="arrow draw" /><path d="M440 280L350 346" pathLength="1" class="arrow draw" />
+    <text x="300" y="396" class="t-mid mid">{n('Who keeps more margin?', 'Wo bleibt mehr Marge?')}</text>
+  </g>
+</ScrollStory>

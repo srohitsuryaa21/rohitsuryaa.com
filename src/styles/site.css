@@ -296,16 +296,24 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .axis-y{top:8%;bottom:8%;left:50%;width:1px}
 
 /* ───────── Principles (stacking cards) ───────── */
-.principles{padding:clamp(80px,12vw,160px) var(--gutter) clamp(60px,8vw,120px)}
-.stack{display:flex;flex-direction:column;gap:24px;perspective:1400px}
-.card{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,70px);align-items:start;min-height:min(62svh,560px);padding:clamp(28px,4vw,60px);border-radius:24px;overflow:hidden;transform-origin:50% 0}
+.principles{padding:clamp(64px,8vw,130px) var(--gutter) clamp(48px,6vw,100px)}
+.stack{display:flex;flex-direction:column;gap:18px;perspective:1400px}
+.card{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,70px);align-items:start;min-height:clamp(220px,36svh,400px);padding:clamp(24px,3vw,52px);border-radius:24px;overflow:hidden;transform-origin:50% 0}
 .card-0{background:var(--ink);color:var(--paper)}
 .card-1{background:var(--accent);color:#0d0d0c}
 .card-2{background:#d6d0c3;color:#0d0d0c}
-.card-n{font:700 clamp(70px,11vw,190px)/.8 var(--display);letter-spacing:-.07em}
-.card h3{font:700 clamp(32px,4.6vw,78px)/.95 var(--display);letter-spacing:-.055em;max-width:12ch}
-.card p{margin-top:24px;font-size:clamp(16px,1.35vw,20px);line-height:1.55;max-width:44ch;opacity:.82}
-.card-glyph{width:clamp(90px,14vw,220px);height:auto;align-self:end;opacity:.9}
+.card-n{font:700 clamp(56px,min(7.5vw,15svh),150px)/.8 var(--display);letter-spacing:-.07em}
+.card h3{font:700 clamp(28px,min(3.4vw,7.5svh),64px)/.95 var(--display);letter-spacing:-.055em;max-width:12ch}
+.card p{margin-top:18px;font-size:clamp(16px,1.35vw,20px);line-height:1.55;max-width:44ch;opacity:.82}
+.card-proof{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:18px;width:clamp(260px,30vw,440px);padding-left:clamp(20px,2.4vw,40px);border-left:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.card-proof span{display:block;margin-bottom:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.proof-usual s{position:relative;text-decoration:none;font-size:clamp(16px,1.3vw,19px);opacity:.55}
+.proof-usual s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:currentColor;transform-origin:left;transition:transform .7s var(--ease) .25s}
+.proof-mine b{display:block;font:600 clamp(19px,1.7vw,26px)/1.25 var(--display);letter-spacing:-.02em;transition:opacity .7s var(--ease) .75s,transform .7s var(--ease) .75s}
+.proof-link{align-self:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:inherit;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .3s}
+.proof-link:hover{opacity:.6}
+.motion .card:not(.is-in) .proof-usual s::after{transform:scaleX(0)}
+.motion .card:not(.is-in) .proof-mine b{opacity:0;transform:translateY(10px)}
 .motion .card{position:sticky;top:calc(96px + var(--i,0) * 28px)}
 .motion .card-0{--i:0}.motion .card-1{--i:1}.motion .card-2{--i:2}
 
@@ -786,7 +794,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .about-portrait{max-width:280px;margin-inline:auto;width:100%}
   .about-portrait figcaption{text-align:center}
   .card{grid-template-columns:1fr;min-height:0}
-  .card-glyph{position:absolute;right:24px;top:24px;width:80px}
+  .card-proof{width:auto;padding:20px 0 0;border-left:0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
   .contact-actions{flex-direction:column;align-items:flex-start}
   .contact-bar{flex-wrap:wrap}
   .case-sum .tags{justify-content:flex-start}

@@ -753,8 +753,8 @@ function buildCards() {
     gsap.to(card.children, { opacity: 0, ease: 'none', scrollTrigger: st });
   });
   cards.forEach((card) => {
-    const glyph = $('.card-glyph', card);
-    if (glyph) gsap.from(glyph.children, { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', stagger: 0.05, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: card, start: 'top 70%', once: true } });
+    // the usual answer gets crossed out, then the proof from a real project appears
+    ScrollTrigger.create({ trigger: card, start: 'top 60%', once: true, onEnter: () => card.classList.add('is-in') });
   });
 }
 

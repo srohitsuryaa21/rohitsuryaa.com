@@ -74,6 +74,23 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
         { l: n('Top tenth', 'Bestes Zehntel'), v: 44.8, d: n('44.8%', '44,8 %'), tone: 'hl' },
       ] },
     ],
+    'powerco-churn': [
+      { kind: 'stats', h: n('93.1% right. Nobody found.', '93,1 % richtig. Keinen gefunden.'), note: n('Always predicting “stays” · synthetic data', 'Immer „bleibt“ vorhergesagt · synthetische Daten'), rows: [
+        { v: n('93.1%', '93,1 %'), l: n('accuracy', 'Trefferquote') }, { v: '0', l: n('of 207 leavers found', 'von 207 Abgängen gefunden') },
+      ] },
+      { kind: 'cols', h: n('3.24 times a random list.', '3,24 mal eine zufällige Liste.'), note: n('Departures among 300 calls · held back accounts', 'Abgänge unter 300 Anrufen · zurückgelegte Kunden'), max: 67, rows: [
+        { l: n('Random', 'Zufällig'), v: 20.7, d: n('20.7', '20,7') },
+        { l: n('Model', 'Modell'), v: 67, d: '67', tone: 'hl' },
+      ] },
+    ],
+    'financial-chatbot': [
+      { kind: 'stats', h: n('More profit, less cash.', 'Mehr Gewinn, weniger Geld.'), note: n('Apple, FY2025 against FY2024 · 10-K', 'Apple, GJ 2025 gegen GJ 2024 · 10-K'), rows: [
+        { v: n('+19.5%', '+19,5 %'), l: n('net income', 'Gewinn') }, { v: n('−5.7%', '−5,7 %'), l: n('cash from operations', 'Geld aus dem Geschäft') },
+      ] },
+      { kind: 'stats', h: n('Every answer traceable.', 'Jede Antwort nachprüfbar.'), note: n('Offline tests · no API key', 'Tests offline · ohne API Schlüssel'), rows: [
+        { v: '45', l: n('combinations tested', 'Kombinationen getestet') }, { v: '5', l: n('questions', 'Fragen') }, { v: '0', l: n('guessed numbers', 'geratene Zahlen') },
+      ] },
+    ],
     'mcp-document-chat': [
       { kind: 'cols', h: n('One plug instead of many.', 'Ein Stecker statt vieler.'), note: n('Connections between 3 apps and 3 tools', 'Verbindungen zwischen 3 Apps und 3 Werkzeugen'), max: 9, rows: [
         { l: n('Each to each', 'Jede mit jedem'), v: 9, d: '9', tone: 'bad' },

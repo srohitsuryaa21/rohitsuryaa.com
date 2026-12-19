@@ -16,7 +16,7 @@ export const localePath = (lang: Lang, path = '/') => (lang === 'en' ? path : `/
 export const home = {
   en: {
     htmlTitle: 'Rohit Suryaa Saravanan | Software Developer & Data Scientist',
-    description: 'Software developer and data scientist in Fulda, Germany. Backends, data pipelines, machine learning and AI agents, with eleven projects told as interactive stories.',
+    description: 'Software developer and data scientist in Fulda, Germany. Backends, data pipelines, machine learning and AI agents, with thirteen projects told as interactive stories.',
     role: 'Software developer & data scientist',
     loaderWords: ['Code', 'Data', 'Models', 'Systems'],
     nav: { work: 'Work', about: 'Who am I', experience: 'Experience', contact: 'Contact', home: 'Rohit Suryaa, back to top', switchLabel: 'Deutsch', switchText: 'DE', toLight: 'Switch to white mode', toDark: 'Switch to dark mode' },
@@ -50,17 +50,17 @@ export const home = {
       { value: 2, suffix: '', label: 'IEEE papers', note: 'Machine learning and blockchain finance', pad: true, why: 'Windmill pitch prediction (2023) and blockchain finance for farmers (2024).' },
     ],
     work: {
-      label: 'What I built', title: 'Eleven projects.', titleEm: 'Real questions.',
-      intro: 'One from a real factory line. Ten with all the code on GitHub.',
+      label: 'What I built', title: 'Thirteen projects.', titleEm: 'Real questions.',
+      intro: 'One from a real factory line. Twelve with all the code on GitHub.',
       index: 'Project index', cursor: 'Play ▶', play: 'Play the story', tiles: ['The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
       prev: 'Previous project', next: 'Next project',
     },
     principles: {
-      label: 'How I think', aside: 'Three rules',
+      label: 'How I think', aside: 'Three rules, with proof', usual: 'The usual answer', mine: 'What I show instead',
       items: [
-        { title: 'Measure the outcome.', body: 'A model only matters if it improves a decision.' },
-        { title: 'Build for production.', body: 'Clean APIs and readable logs. The boring parts earn trust.' },
-        { title: 'Explain it simply.', body: 'If the team cannot follow it, it is not finished.' },
+        { title: 'Measure the outcome.', body: 'A model only matters if it improves a decision.', usual: 'The model is 93.1% accurate.', proof: 'With 300 calls, it reaches 67 of the 207 customers who leave.', slug: 'powerco-churn' },
+        { title: 'Build for production.', body: 'Clean APIs and readable logs. The boring parts earn trust.', usual: 'It works in my notebook.', proof: 'An API, versioned models and an audit log an operator can check.', slug: 'jumo-laser-trimming' },
+        { title: 'Explain it simply.', body: 'If the team cannot follow it, it is not finished.', usual: 'A ROC AUC of 0.798.', proof: 'The top tenth books three times as often as the average.', slug: 'airline-analytics' },
       ],
     },
     experience: {
@@ -98,7 +98,7 @@ export const home = {
   },
   de: {
     htmlTitle: 'Rohit Suryaa Saravanan | Softwareentwickler & Data Scientist',
-    description: 'Softwareentwickler und Data Scientist in Fulda. Backends, Datenpipelines, Machine Learning und Agentensysteme, mit elf Projekten als interaktive Stories.',
+    description: 'Softwareentwickler und Data Scientist in Fulda. Backends, Datenpipelines, Machine Learning und Agentensysteme, mit dreizehn Projekten als interaktive Stories.',
     role: 'Softwareentwickler & Data Scientist',
     loaderWords: ['Code', 'Daten', 'Modelle', 'Systeme'],
     nav: { work: 'Projekte', about: 'Wer bin ich', experience: 'Erfahrung', contact: 'Kontakt', home: 'Rohit Suryaa, nach oben', switchLabel: 'English', switchText: 'EN', toLight: 'Zum hellen Modus wechseln', toDark: 'Zum dunklen Modus wechseln' },
@@ -131,17 +131,17 @@ export const home = {
       { value: 2, suffix: '', label: 'Veröffentlichungen', note: 'IEEE, Machine Learning und Blockchain', pad: true, why: 'Windrad Pitch Prognose (2023) und Blockchain Finanzierung für Bauern (2024).' },
     ],
     work: {
-      label: 'Was ich gebaut habe', title: 'Elf Projekte.', titleEm: 'Echte Fragen.',
-      intro: 'Eins aus einer echten Fertigungslinie. Zehn mit dem ganzen Code auf GitHub.',
+      label: 'Was ich gebaut habe', title: 'Dreizehn Projekte.', titleEm: 'Echte Fragen.',
+      intro: 'Eins aus einer echten Fertigungslinie. Zwölf mit dem ganzen Code auf GitHub.',
       index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', tiles: ['Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
       prev: 'Vorheriges Projekt', next: 'Nächstes Projekt',
     },
     principles: {
-      label: 'Wie ich denke', aside: 'Drei Regeln',
+      label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg', usual: 'Die übliche Antwort', mine: 'Was ich stattdessen zeige',
       items: [
-        { title: 'Das Ergebnis messen.', body: 'Ein Modell zählt nur, wenn es eine Entscheidung verbessert.' },
-        { title: 'Für den Betrieb bauen.', body: 'Saubere APIs und lesbare Logs. Die langweiligen Teile schaffen Vertrauen.' },
-        { title: 'Einfach erklären.', body: 'Wenn das Team nicht folgen kann, ist es nicht fertig.' },
+        { title: 'Das Ergebnis messen.', body: 'Ein Modell zählt nur, wenn es eine Entscheidung verbessert.', usual: 'Das Modell liegt zu 93,1 % richtig.', proof: 'Mit 300 Anrufen erreicht es 67 der 207 Kunden, die gehen.', slug: 'powerco-churn' },
+        { title: 'Für den Betrieb bauen.', body: 'Saubere APIs und lesbare Logs. Die langweiligen Teile schaffen Vertrauen.', usual: 'Im Notebook läuft es.', proof: 'Eine API, versionierte Modelle und ein Audit Log, das ein Bediener prüfen kann.', slug: 'jumo-laser-trimming' },
+        { title: 'Einfach erklären.', body: 'Wenn das Team nicht folgen kann, ist es nicht fertig.', usual: 'Ein ROC AUC von 0,798.', proof: 'Im besten Zehntel wird dreimal so oft gebucht wie im Schnitt.', slug: 'airline-analytics' },
       ],
     },
     experience: {

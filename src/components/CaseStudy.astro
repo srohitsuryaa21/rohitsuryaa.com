@@ -11,6 +11,8 @@ import StoryDefi from './stories/StoryDefi.astro';
 import StoryAviation from './stories/StoryAviation.astro';
 import StoryAttrition from './stories/StoryAttrition.astro';
 import StoryAirline from './stories/StoryAirline.astro';
+import StoryPowerco from './stories/StoryPowerco.astro';
+import StoryChatbot from './stories/StoryChatbot.astro';
 import StoryMcp from './stories/StoryMcp.astro';
 import StoryJumo from './stories/StoryJumo.astro';
 import AttritionDemo from './AttritionDemo.astro';
@@ -31,7 +33,7 @@ const [first, ...rest] = project.name.split(' ');
 const Story = ({
   'windmill-pitch-prediction': StoryWindmill, 'supply-chain-intelligence': StorySupply, 'luxury-concierge': StoryConcierge,
   'finguard-payops': StoryFinGuard, 'defi-farmer-platform': StoryDefi, 'aviation-delay-ontology': StoryAviation,
-  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp, 'airline-analytics': StoryAirline,
+  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp, 'airline-analytics': StoryAirline, 'powerco-churn': StoryPowerco, 'financial-chatbot': StoryChatbot,
 } as Record<string, any>)[project.slug];
 const path = `/work/${project.slug}/`;
 const pageUrl = `${origin}${localePath(lang, path)}`;
