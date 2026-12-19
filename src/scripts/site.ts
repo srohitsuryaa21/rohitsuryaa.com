@@ -158,6 +158,95 @@ function setupStory() {
   show(steps[0]);
 }
 
+// Work preview: the project in front plays its story (question, problem, chart, what I built, chart, play).
+// It runs while the preview is on screen; tapping the outer thirds steps, press and hold pauses.
+const TILE_MS = 3200;
+function setupShotStories() {
+  const screen = $('.proj-screen');
+  const shots = $$('.proj-screen .shot');
+  if (!screen || !shots.length || reduced) return;
+  type Play = { k: number; timer: number; start: number; left: number };
+  let visible = false;
+  const playing = new Map<HTMLElement, Play>();
+  const tiles = (shot: HTMLElement) => $$('.panel-tiles .tile', shot);
+  const run = (shot: HTMLElement, st: Play, ms: number) => {
+    clearTimeout(st.timer);
+    st.start = performance.now();
+    st.left = ms;
+    st.timer = window.setTimeout(() => show(shot, st.k + 1), ms);
+  };
+  const show = (shot: HTMLElement, idx: number) => {
+    const n = tiles(shot).length + 1;
+    const k = ((idx % n) + n) % n;
+    const st = playing.get(shot) ?? { k, timer: 0, start: 0, left: TILE_MS };
+    st.k = k;
+    playing.set(shot, st);
+    shot.dataset.tile = String(k);
+    shot.classList.remove('is-held');
+    tiles(shot).forEach((t, i) => t.classList.toggle('is-on', i === k - 1));
+    // chart tiles stay up longer than the text tiles
+    const ms = Number(tiles(shot)[k - 1]?.dataset.ms ?? TILE_MS);
+    shot.style.setProperty('--tile-ms', `${ms}ms`);
+    $$('.panel-reel i', shot).forEach((g, i) => {
+      g.className = '';
+      if (i === k) { void g.offsetWidth; g.className = 'now'; } else if (i < k) g.className = 'done';
+    });
+    run(shot, st, ms);
+  };
+  const stop = (shot: HTMLElement) => {
+    clearTimeout(playing.get(shot)?.timer);
+    playing.delete(shot);
+    delete shot.dataset.tile;
+    shot.classList.remove('is-held');
+    tiles(shot).forEach((t) => t.classList.remove('is-on'));
+    $$('.panel-reel i', shot).forEach((g) => (g.className = ''));
+  };
+  // only the shot in front plays, and only while the preview is on screen; a new project starts from its question
+  const sync = () => shots.forEach((shot) => {
+    const on = visible && shot.classList.contains('is-on') && !document.hidden;
+    if (on && !playing.has(shot)) show(shot, 1);
+    else if (!on && playing.has(shot)) stop(shot);
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(screen);
+  const mo = new MutationObserver(sync);
+  shots.forEach((s) => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
+  document.addEventListener('visibilitychange', sync);
+
+  shots.forEach((shot) => {
+    const media = $('.shot-art', shot);
+    if (!media) return;
+    let hold = 0, held = false;
+    const release = () => {
+      clearTimeout(hold);
+      const st = playing.get(shot);
+      if (!shot.classList.contains('is-held') || !st) return;
+      shot.classList.remove('is-held');
+      run(shot, st, st.left);
+    };
+    media.addEventListener('pointerdown', (e) => {
+      const st = playing.get(shot);
+      if (!st || e.button > 0) return;
+      held = false;
+      hold = window.setTimeout(() => {
+        held = true;
+        clearTimeout(st.timer);
+        st.left = Math.max(0, st.left - (performance.now() - st.start));
+        shot.classList.add('is-held');
+      }, 240);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => media.addEventListener(t, release));
+    media.addEventListener('click', (e) => {
+      const st = playing.get(shot);
+      if (!st) return;
+      if (held) { e.preventDefault(); held = false; return; }
+      const zone = (e.target as Element).closest<HTMLElement>('[data-step]');
+      if (!zone) return;
+      e.preventDefault();
+      show(shot, st.k + Number(zone.dataset.step));
+    });
+  });
+}
+
 setupCopy();
 setupTheme();
 setupHeader();
@@ -165,6 +254,7 @@ setupReadingLines();
 setupClock();
 setupNumberNotes();
 setupStory();
+setupShotStories();
 
 if (reduced) {
   root.classList.add('reduced', 'loader-done');
