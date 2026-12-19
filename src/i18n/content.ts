@@ -52,7 +52,7 @@ export const home = {
     work: {
       label: 'What I built', title: 'Thirteen projects.', titleEm: 'Real questions.',
       intro: 'One from a real factory line. Twelve with all the code on GitHub.',
-      index: 'Project index', cursor: 'Play ▶', play: 'Play the story', featured: 'Start with these four', rest: 'And nine more', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
+      index: 'Project index', cursor: 'Play ▶', play: 'Play the story', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
     },
     principles: {
       label: 'How I think', aside: 'Three rules, with proof', usual: 'The usual answer', mine: 'What I show instead',
@@ -133,7 +133,7 @@ export const home = {
     work: {
       label: 'Was ich gebaut habe', title: 'Dreizehn Projekte.', titleEm: 'Echte Fragen.',
       intro: 'Eins aus einer echten Fertigungslinie. Zwölf mit dem ganzen Code auf GitHub.',
-      index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', featured: 'Diese vier zuerst', rest: 'Und neun weitere', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
+      index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
     },
     principles: {
       label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg', usual: 'Die übliche Antwort', mine: 'Was ich stattdessen zeige',

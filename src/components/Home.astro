@@ -19,10 +19,6 @@ const other: Lang = lang === 'en' ? 'de' : 'en';
 const list = projects.map((p) => localize(p, lang));
 const pad = (n: number) => String(n).padStart(2, '0');
 const work = (slug: string) => localePath(lang, `/work/${slug}/`);
-// four projects are told large; the rest are listed in the order of the data file
-const FEATURED = ['jumo-laser-trimming', 'luxury-concierge', 'powerco-churn', 'airline-analytics'];
-const featured = FEATURED.map((s) => list.find((p) => p.slug === s)!);
-const rest = list.filter((p) => !FEATURED.includes(p.slug));
 ---
 <Layout lang={lang} title={t.htmlTitle} description={t.description} path="/" imageAlt={t.hero.sr}
   schema={[person(lang), website(lang), profilePage(`${origin}${localePath(lang, '/')}`, t.htmlTitle, t.description, lang)]}>
@@ -110,53 +106,47 @@ const rest = list.filter((p) => !FEATURED.includes(p.slug));
     </ul>
   </section>
 
-  <!-- 04 WORK: four projects told large, then the rest as an index -->
+  <!-- 04 WORK: every project in one list; on desktops a sticky screen beside it shows the one you are on -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work-head">
       <div class="section-label mono"><span>{t.work.label}</span></div>
       <h2 id="work-title" data-split>{t.work.title} <em>{t.work.titleEm}</em></h2>
       <p>{t.work.intro}</p>
     </div>
-    <p class="work-sub mono">{t.work.featured}</p>
-    {/* the four lie in a stack: each one slides up over the last */}
-    <ol class="feat-stack">
-      {featured.map((p, i) => (
-        <li class="feat" style={`--c:${p.color};--i:${i}`}>
-          <a class="feat-art" href={work(p.slug)} data-cursor={t.work.cursor} aria-label={`${p.short}, ${t.work.caseStudy}`}>
-            <div class="feat-art-in"><Exhibit kind={p.art} /></div>
-            <span class="panel-metric"><b>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
-          </a>
-          <div class="feat-text">
-            <p class="feat-top mono"><span>{pad(i + 1)} / {pad(featured.length)}</span><span>{p.category}</span></p>
-            <h3><a href={work(p.slug)}>{p.short}</a></h3>
-            <p class="feat-name">{p.name}</p>
-            <p class="feat-hook">{p.hook}</p>
-            <p class="feat-year mono">{p.year}</p>
-            <div class="feat-links">
-              <a class="feat-play" href={work(p.slug)}><b aria-hidden="true">▶</b> {t.work.play} <small class="mono">{p.scenes} {t.work.scenes}</small></a>
-              {p.repo && <a href={`${site.github}/${p.repo}`} target="_blank" rel="noopener">{t.work.source} <span>↗</span></a>}
+    <div class="work-body">
+      <ol class="proj-list" aria-label={t.work.index}>
+        {list.map((p, i) => (
+          <li class="proj" style={`--c:${p.color}`} data-i={i}>
+            <a href={work(p.slug)}>
+              <span class="proj-n mono">{pad(i + 1)}</span>
+              <span class="proj-main">
+                <b class="proj-name">{p.short}</b>
+                <span class="proj-meta mono">{p.category} · {p.year}</span>
+              </span>
+              <span class="proj-metric"><b>{p.metric}</b></span>
+            </a>
+            <p class="proj-hook">{p.hook}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="proj-screen" aria-hidden="true">
+        {list.map((p, i) => (
+          <div class={i === 0 ? 'shot is-on' : 'shot'} style={`--c:${p.color}`}>
+            <a class="shot-art" href={work(p.slug)} tabindex="-1" data-cursor={t.work.cursor}>
+              <Exhibit kind={p.art} />
+              <span class="panel-metric"><b>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
+            </a>
+            <div class="shot-text">
+              <p class="shot-name">{p.name}</p>
+              <p class="shot-hook">{p.hook}</p>
+              <div class="shot-links">
+                <a class="shot-play" href={work(p.slug)} tabindex="-1"><b>▶</b> {t.work.play} <small class="mono">{p.scenes} {t.work.scenes}</small></a>
+                {p.repo && <a href={`${site.github}/${p.repo}`} target="_blank" rel="noopener" tabindex="-1">{t.work.source} <span>↗</span></a>}
+              </div>
             </div>
           </div>
-        </li>
-      ))}
-    </ol>
-    <p class="work-sub mono">{t.work.rest}</p>
-    {/* the rest: one line each; on a desktop the project's artwork follows the cursor */}
-    <ol class="proj-index" aria-label={t.work.index}>
-      {rest.map((p, i) => (
-        <li style={`--c:${p.color}`}>
-          <a href={work(p.slug)}>
-            <span class="pi-n mono">{pad(featured.length + i + 1)}</span>
-            <b class="pi-name">{p.short}</b>
-            <span class="pi-cat mono">{p.category}</span>
-            <span class="pi-metric"><b>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
-            <span class="pi-go" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-    <div class="pi-peek" aria-hidden="true">
-      {rest.map((p) => <div class="pi-peek-art" style={`--c:${p.color}`}><Exhibit kind={p.art} /></div>)}
+        ))}
+      </div>
     </div>
     <a class="work-outro" href={site.github} target="_blank" rel="noopener" data-cursor="GitHub">
       <span class="mono">{t.work.more}</span>
@@ -234,7 +224,7 @@ const rest = list.filter((p) => !FEATURED.includes(p.slug));
   <!-- CERTIFICATES (a shelf of columns) -->
   <Certificates lang={lang} />
 
-  <!-- 07 TOOLKIT (a network you travel down) -->
+  <!-- 07 TOOLKIT (one pipeline from raw data to results) -->
   <Network lang={lang} />
 </main>
 

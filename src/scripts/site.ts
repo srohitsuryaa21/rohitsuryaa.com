@@ -56,31 +56,6 @@ function setupNumberNotes() {
   });
 }
 
-/* Project index: on a desktop the hovered project's artwork follows the cursor */
-function setupIndexPeek() {
-  const peek = $('.pi-peek');
-  const rows = $$('.proj-index li');
-  if (!peek || !rows.length || !finePointer) return;
-  const arts = $$('.pi-peek-art', peek);
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = -1;
-  const step = () => {
-    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-    peek.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${((tx - x) * 0.04).toFixed(2)}deg)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
-  };
-  const move = (e: PointerEvent) => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); };
-  rows.forEach((row, i) => {
-    row.addEventListener('pointerenter', (e) => {
-      if (on < 0) { x = tx = e.clientX; y = ty = e.clientY; }
-      on = i;
-      arts.forEach((a, k) => a.classList.toggle('is-on', k === i));
-      peek.classList.add('is-on');
-    });
-    row.addEventListener('pointermove', move);
-  });
-  $('.proj-index')!.addEventListener('pointerleave', () => { on = -1; peek.classList.remove('is-on'); });
-}
-
 /* White mode: remembered per visitor; the new theme opens as a circle from the switch */
 function setupTheme() {
   const btns = $$<HTMLButtonElement>('[data-theme-toggle]');
@@ -190,7 +165,6 @@ setupReadingLines();
 setupClock();
 setupNumberNotes();
 setupStory();
-setupIndexPeek();
 
 if (reduced) {
   root.classList.add('reduced', 'loader-done');
@@ -254,7 +228,7 @@ function initMotion() {
     const steps: [string, () => void][] = [
       ['hero', () => buildHero(field)],
       ['reveals', buildReveals],
-      ['work', buildFeatured],
+      ['work', buildWorkList],
       ['principles', buildPrinciples],
       ['journey', buildJourney],
       ['headerHide', buildHeaderHide],
@@ -431,28 +405,29 @@ function buildReveals() {
   gsap.to('.scroll-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 }
 
-// Work: the four featured projects lie in a stack. Each one slides up over the last, which sinks back a little.
-function buildFeatured() {
-  const cards = $$('.feat');
-  if (cards.length < 2) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (min-height: 600px)', () => {
-    const stack = $('.feat-stack')!;
-    stack.classList.add('is-stacked');
-    const tweens = cards.slice(0, -1).map((card, i) => gsap.to(card, {
-      scale: 0.92, '--dim': 0.6, ease: 'none',
-      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true },
-    }));
-    return () => {
-      stack.classList.remove('is-stacked');
-      tweens.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
-      gsap.set(cards, { clearProps: 'transform,--dim' });
-    };
-  });
-  // everywhere: the artwork drifts slowly inside its frame as the card passes
-  $$('.feat-art-in').forEach((art) => gsap.fromTo(art, { yPercent: -4 }, {
-    yPercent: 4, ease: 'none', scrollTrigger: { trigger: art.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-  }));
+// Work: the line nearest the middle of the screen (or the one under the cursor) is shown on the sticky screen.
+// Only a class changes, so scrolling stays smooth.
+function buildWorkList() {
+  const rows = $$('.proj');
+  const shots = $$('.proj-screen .shot');
+  if (!rows.length || rows.length !== shots.length) return;
+  let cur = -1, hovering = false;
+  const show = (i: number) => {
+    if (i === cur) return;
+    cur = i;
+    rows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    shots.forEach((s, k) => s.classList.toggle('is-on', k === i));
+  };
+  show(0);
+  const io = new IntersectionObserver((entries) => {
+    if (hovering) return;
+    entries.forEach((e) => { if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.i)); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  rows.forEach((r) => io.observe(r));
+  if (finePointer) {
+    rows.forEach((r) => r.addEventListener('pointerenter', () => { hovering = true; show(Number(r.dataset.i)); }));
+    $('.proj-list')!.addEventListener('pointerleave', () => { hovering = false; });
+  }
 }
 
 // How I think, "the edit": the usual answer is struck out with a red pen, then the proof is written in word by word.
@@ -642,58 +617,11 @@ function buildCerts(lenis: Lenis) {
   });
 }
 
-// The toolkit network: pin the section and move a camera down through the layers.
-// Edges between two layers draw in as the signal passes; the copy on the left follows the current layer.
+// The toolkit pipeline: draws itself in once, the first time it comes into view.
 function buildNetwork() {
-  const section = $('.network');
-  const svg = $<SVGSVGElement>('.net-svg');
-  if (!section || !svg) return;
-  const view = $('.net-view')!;
-  const count = $('.net-count b')!;
-  const copy = $$('.net-layer');
-  const layerGroups = $$('.net-nodes', svg);
-  const edgeGroups = $$('.net-edges', svg).map((g) => $$<SVGPathElement>('.edge-lit', g));
-  const n = layerGroups.length;
-  const top = Number(svg.dataset.top), gap = Number(svg.dataset.gap), vbW = Number(svg.dataset.w);
-
-  root.classList.add('motion-net');
-  let current = -1;
-  const show = (idx: number) => {
-    if (idx === current) return;
-    const prev = copy[current];
-    current = idx;
-    count.textContent = String(idx + 1).padStart(2, '0');
-    // the old layer text is gone before the new one arrives, so they never overlap
-    copy.forEach((c) => { if (c !== prev && c !== copy[idx]) gsap.set(c, { autoAlpha: 0 }); });
-    if (prev) gsap.to(prev, { autoAlpha: 0, y: -20, duration: 0.18, ease: 'power2.in', overwrite: true });
-    gsap.fromTo(copy[idx], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'expo.out', delay: prev ? 0.2 : 0, overwrite: true });
-  };
-
-  const render = (f: number) => {
-    // camera: keep the travelling layer at the vertical centre of the view
-    const scale = svg.clientWidth / vbW;
-    const y = view.clientHeight / 2 - (top + f * gap) * scale;
-    gsap.set(svg, { y });
-    edgeGroups.forEach((paths, i) => {
-      const t = gsap.utils.clamp(0, 1, f - i);
-      for (const path of paths) path.style.strokeDashoffset = String(1 - t);
-    });
-    const idx = Math.round(f);
-    layerGroups.forEach((g, i) => {
-      g.classList.toggle('is-on', i <= f + 0.05);
-      g.classList.toggle('is-current', i === idx);
-    });
-    show(idx);
-  };
-
-  const st = ScrollTrigger.create({
-    trigger: section, start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.75}`,
-    pin: '.net-pin', scrub: true, invalidateOnRefresh: true,
-    snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.1, ease: 'power2.inOut' },
-    onUpdate: (self) => render(self.progress * (n - 1)),
-    onRefresh: (self) => render(self.progress * (n - 1)),
-  });
-  render(st.progress * (n - 1));
+  const pipe = $('.pipe');
+  if (!pipe) return;
+  ScrollTrigger.create({ trigger: pipe, start: 'top 75%', once: true, onEnter: () => pipe.classList.add('is-in') });
 }
 
 function buildCursor() {
