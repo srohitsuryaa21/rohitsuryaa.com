@@ -240,6 +240,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .tile>span:not(.cc){font:500 clamp(17px,1.7vw,24px)/1.3 var(--display);letter-spacing:-.015em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
 .tile q{font:400 clamp(28px,3.2vw,46px)/1.08 var(--serif);font-style:italic;letter-spacing:-.02em;quotes:'“' '”'}
 :lang(de) .tile q{quotes:'„' '“'}
+/* the opening scene says plainly what the project is, so it gets more lines than the others */
+.tile-about>span:not(.cc){-webkit-line-clamp:7}
 .tile-end{justify-content:center;align-items:center;text-align:center}
 .tile-end i{display:grid;place-items:center;width:clamp(56px,6vw,76px);aspect-ratio:1;border-radius:50%;background:var(--c);color:#0d0d0c;font-style:normal;font-size:18px;padding-left:4px;box-sizing:border-box}
 .tile-end.is-on i{animation:play-ring-pop 1.6s var(--ease) infinite}

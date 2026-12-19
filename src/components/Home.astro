@@ -124,14 +124,15 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
           <div class={i === 0 ? 'shot is-on' : 'shot'} style={`--c:${p.color}`}>
             <a class="shot-art" href={work(p.slug)} tabindex="-1" data-cursor={t.work.cursor}>
               <Exhibit kind={p.art} />
-              <span class="panel-reel" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(() => <i></i>)}</span>
+              <span class="panel-reel" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</span>
               <span class="panel-tiles" aria-hidden="true">
-                <span class="tile"><small class="mono">{t.work.tiles[0]}</small><q>{p.hook}</q></span>
-                <span class="tile"><small class="mono">{t.work.tiles[1]}</small><span>{lead(p.challenge)}</span></span>
-                <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[2]}</small><b>{charts[p.slug][0].h}</b><CardChart chart={charts[p.slug][0]} /><em class="mono">{charts[p.slug][0].note}</em></span>
-                <span class="tile"><small class="mono">{t.work.tiles[3]}</small><span>{lead(p.approach)}</span></span>
-                <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[4]}</small><b>{charts[p.slug][1].h}</b><CardChart chart={charts[p.slug][1]} /><em class="mono">{charts[p.slug][1].note}</em></span>
-                <span class="tile tile-end"><i>▶</i><span>{t.work.tiles[5]}</span><small class="mono">{p.scenes} {t.work.scenes}</small></span>
+                <span class="tile tile-about" data-ms="5200"><small class="mono">{t.work.tiles[0]}</small><span>{p.description}</span></span>
+                <span class="tile"><small class="mono">{t.work.tiles[1]}</small><q>{p.hook}</q></span>
+                <span class="tile"><small class="mono">{t.work.tiles[2]}</small><span>{lead(p.challenge)}</span></span>
+                <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[3]}</small><b>{charts[p.slug][0].h}</b><CardChart chart={charts[p.slug][0]} /><em class="mono">{charts[p.slug][0].note}</em></span>
+                <span class="tile"><small class="mono">{t.work.tiles[4]}</small><span>{lead(p.approach)}</span></span>
+                <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[5]}</small><b>{charts[p.slug][1].h}</b><CardChart chart={charts[p.slug][1]} /><em class="mono">{charts[p.slug][1].note}</em></span>
+                <span class="tile tile-end"><i>▶</i><span>{t.work.tiles[6]}</span><small class="mono">{p.scenes} {t.work.scenes}</small></span>
               </span>
               <span class="tile-zone" data-step="-1" data-cursor={t.work.tilePrev}></span>
               <span class="tile-zone" data-step="1" data-cursor={t.work.tileNext}></span>
