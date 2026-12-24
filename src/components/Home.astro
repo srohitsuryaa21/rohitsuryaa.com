@@ -109,6 +109,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
           <li class="proj" data-i={i}>
             <a href={work(p.slug)}>
               <span class="proj-n mono">{pad(i + 1)}</span>
+              <img class="app-logo" src={`/images/logos/${p.slug}.svg`} alt="" width="54" height="54" loading="lazy" />
               <span class="proj-main">
                 <b class="proj-name">{p.short}</b>
                 <span class="proj-meta mono">{p.category} · {p.year}</span>
@@ -139,7 +140,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
               <span class="panel-metric"><b>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
             </a>
             <div class="shot-text">
-              <p class="shot-name">{p.name}</p>
+              <p class="shot-name"><img class="app-logo" src={`/images/logos/${p.slug}.svg`} alt="" width="54" height="54" loading="lazy" />{p.name}</p>
               <p class="shot-hook">{p.hook}</p>
               <div class="shot-links">
                 <a class="shot-play" href={work(p.slug)} tabindex="-1"><b>▶</b> {t.work.play} <small class="mono">{p.scenes} {t.work.scenes}</small></a>

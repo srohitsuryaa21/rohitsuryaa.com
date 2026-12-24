@@ -57,6 +57,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
   <section class="case-hero">
     <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
     <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
+    <img class="app-logo case-logo" src={`/images/logos/${project.slug}.svg`} alt="" width="84" height="84" />
     <h1>{first} <em>{rest.join(' ')}</em></h1>
     <div class="case-sum">
       <div>
@@ -86,7 +87,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
   </section>}
   <a class="next-case" href={localePath(lang, `/work/${next.slug}/`)}>
     <span class="mono">{t.next}</span>
-    <b>{next.short}<span>↗</span></b>
+    <b><img class="app-logo" src={`/images/logos/${next.slug}.svg`} alt="" width="112" height="112" loading="lazy" />{next.short}<span>↗</span></b>
     <em class="next-hook">{q(next.hook)}</em>
   </a>
 </main>
