@@ -11,7 +11,7 @@ const n = (en: string, d: string) => (de ? d : en);
 const papers = [
   { slug: 'windmill-pitch-prediction', conf: 'IEEE ICEMCE', year: '2023', value: n('+21%', '+21 %'), label: n('modelled turbine output', 'modellierte Leistung der Turbine') },
   { slug: 'defi-farmer-platform', conf: 'IEEE ICSCSS', year: '2024', value: n('≈80%', '≈80 %'), label: n('modelled use of digital records, up from under 50%', 'modellierte Nutzung digitaler Nachweise, vorher unter 50 %') },
-].map((p, i) => { const pr = projects.find((x) => x.slug === p.slug)!; return { ...p, title: t.papers[i], doi: pr.doi!, color: pr.color }; });
+].map((p, i) => { const pr = projects.find((x) => x.slug === p.slug)!; return { ...p, title: t.papers[i], doi: pr.doi! }; });
 const blocks = de ? ['Kredit', 'Zahlung', 'Versicherung', 'Lieferkette'] : ['Loan', 'Payment', 'Insurance', 'Supply chain'];
 const kwh = [{ l: n('Before', 'Vorher'), v: 841.54, d: n('841.54', '841,54') }, { l: n('After', 'Nachher'), v: 1019.41, d: n('1,019.41', '1.019,41') }];
 ---
@@ -19,7 +19,7 @@ const kwh = [{ l: n('Before', 'Vorher'), v: 841.54, d: n('841.54', '841,54') }, 
   <h2 class="papers-title" id="papers-title">{t.papersTitle} <em>{t.papersEm}</em></h2>
   <div class="papers-desk">
     {papers.map((p, i) => (
-      <article class="paper" style={`--pc:${p.color}`}>
+      <article class="paper">
         <p class="paper-top mono"><span>{p.conf}</span><span>{p.year}</span></p>
         <h4>{p.title}</h4>
         <figure>

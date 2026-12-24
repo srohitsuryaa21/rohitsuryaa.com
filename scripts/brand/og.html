@@ -69,7 +69,6 @@
       }
     }
   } else {
-    card.style.setProperty('--c', d.color);
     card.innerHTML = `<div class="reel">${Array.from({ length: d.scenes }, () => '<span></span>').join('')}</div>
       <div class="top">${mark}<p class="mono"><b>${esc(d.index)}</b> / ${esc(d.total)} · ${esc(d.category)}</p></div>
       <div class="main"><h1>${esc(d.short)}</h1><p class="hook">${esc(d.hook)}</p></div>

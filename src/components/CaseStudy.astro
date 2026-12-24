@@ -53,7 +53,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
     <a class="lang-switch mono" href={localePath(other, path)} hreflang={other} lang={other} aria-label={home[lang].nav.switchLabel}>{home[lang].nav.switchText}</a>
   </nav>
 </header>
-<main id="main" style={`--c:${project.color}`}>
+<main id="main">
   <section class="case-hero">
     <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
     <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
@@ -84,7 +84,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
       {project.doi && <a class="pill-link ghost" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener">{t.paper} <span>↗</span></a>}
     </div>
   </section>}
-  <a class="next-case" href={localePath(lang, `/work/${next.slug}/`)} style={`--c:${next.color}`}>
+  <a class="next-case" href={localePath(lang, `/work/${next.slug}/`)}>
     <span class="mono">{t.next}</span>
     <b>{next.short}<span>↗</span></b>
     <em class="next-hook">{q(next.hook)}</em>

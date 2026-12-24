@@ -1,0 +1,25 @@
+---
+// The introduction as one painted view that travels while you scroll: sunrise in Chennai to dusk in Fulda.
+// Without motion it is a still of Chennai with all three lines. Artwork: scripts/stories/horizons.py
+import type { Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const layers = [['sky', 2700, 900], ['far', 3500, 900], ['near', 6900, 1350]] as const;
+const lines = [
+  [n('Where I started', 'Wo es anfing'), n('Grew up in Chennai, on the Bay of Bengal.', 'Aufgewachsen in Chennai, am Golf von Bengalen.')],
+  [n('Along the way', 'Unterwegs'), n('Engineer by training. Built enterprise software for a US cybersecurity startup.', 'Von Haus aus Informatiker. Unternehmenssoftware für ein Startup aus den USA im Bereich Cybersecurity gebaut.')],
+  [n('Where I am', 'Wo ich jetzt bin'), n('Researcher by habit. Now an MSc in Data Science in Fulda.', 'Aus Gewohnheit Forscher. Jetzt im Master Data Science in Fulda.')],
+];
+const places = [n('Chennai, India', 'Chennai, Indien'), n('On the way', 'Unterwegs'), n('Fulda, Germany', 'Fulda, Deutschland')];
+---
+<section class="hz" id="about" aria-labelledby="about-title" data-places={JSON.stringify(places)}>
+  <div class="hz-view">
+    {layers.map(([k, w, h]) => <img class="hz-layer" src={`/images/horizons/${k}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" />)}
+    <div class="hz-top">
+      <h2 class="hz-name" id="about-title"><em>{n('I’m', 'Ich bin')}</em> Rohit Suryaa.</h2>
+      <p class="hz-lat mono" aria-hidden="true"><b>{n('13.08° N', '13,08° N')}</b><span>{places[0]}</span></p>
+    </div>
+    <div class="hz-lines">{lines.map(([k, text]) => <p class="hz-line"><small class="mono">{k}</small>{text}</p>)}</div>
+  </div>
+</section>

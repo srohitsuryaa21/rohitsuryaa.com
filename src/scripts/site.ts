@@ -97,9 +97,10 @@ function setupHeader() {
     entries.forEach((e) => under.set(e.target, e.isIntersecting));
     const hit = [...under].filter(([, on]) => on).map(([el]) => el);
     root.classList.toggle('on-accent', hit.some((el) => el.classList.contains('contact')));
+    root.classList.toggle('on-scene', hit.some((el) => el.classList.contains('hz')));
     root.classList.toggle('on-light', hit.some((el) => el.classList.contains('light')));
   }, { rootMargin: '-3% 0px -94% 0px' });
-  $$('.light, .contact').forEach((el) => io.observe(el));
+  $$('.light, .contact, .hz').forEach((el) => io.observe(el));
 }
 
 /* Reading line: each section name's rule fills from 0 to 1 while that section passes the middle of the screen */
@@ -317,6 +318,7 @@ function initMotion() {
     // Each section is isolated: a failure in one must never leave the page half-built.
     const steps: [string, () => void][] = [
       ['hero', () => buildHero(field)],
+      ['horizons', buildHorizons],
       ['reveals', buildReveals],
       ['work', buildWorkList],
       ['principles', buildPrinciples],
@@ -439,6 +441,43 @@ function buildRotator() {
   document.addEventListener('visibilitychange', () => {
     clearInterval(timer);
     if (!document.hidden) timer = setInterval(show, 2600);
+  });
+}
+
+// The introduction: the painted view slides from Chennai to Fulda while it is pinned (CSS sticky),
+// the latitude counts along and the three lines take turns.
+function buildHorizons() {
+  const scene = $('.hz');
+  if (!scene) return;
+  const layers = $$('.hz-layer', scene);
+  const lines = $$('.hz-line', scene);
+  const lat = $('.hz-lat b', scene)!;
+  const place = $('.hz-lat span', scene)!;
+  const places: string[] = JSON.parse(scene.dataset.places ?? '[]');
+  const fmt = new Intl.NumberFormat(root.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const glide = gsap.parseEase('sine.inOut');
+  // eased progress of p between a and b
+  const seg = (p: number, a: number, b: number) => glide(gsap.utils.clamp(0, 1, (p - a) / (b - a)));
+  const turns = [[-1, 0, 0.24, 0.32], [0.34, 0.42, 0.58, 0.66], [0.7, 0.8, 2, 3]];
+  scene.classList.add('is-live');
+  let spare = layers.map(() => 0);
+  const measure = () => { spare = layers.map((l) => Math.max(0, l.offsetWidth - scene.offsetWidth)); };
+  const render = (p: number) => {
+    const e = seg(p, 0.02, 0.94);
+    layers.forEach((l, i) => { l.style.transform = `translate3d(${(-spare[i] * e).toFixed(1)}px,0,0)`; });
+    lat.textContent = `${fmt.format(13.08 + (50.55 - 13.08) * e)}° N`;
+    place.textContent = places[e < 0.3 ? 0 : e < 0.72 ? 1 : 2] ?? '';
+    turns.forEach(([a, b, c, d], i) => {
+      if (!lines[i]) return;
+      const o = seg(p, a, b) * (1 - seg(p, c, d));
+      lines[i].style.opacity = o.toFixed(3);
+      lines[i].style.transform = `translateY(${((1 - o) * 18).toFixed(1)}px)`;
+    });
+  };
+  ScrollTrigger.create({
+    trigger: scene, start: 'top top', end: 'bottom bottom',
+    onUpdate: (self) => render(self.progress),
+    onRefresh: (self) => { measure(); render(self.progress); },
   });
 }
 

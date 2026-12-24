@@ -2,29 +2,29 @@
 import type { Lang } from '../i18n/content';
 
 export interface Cert {
-  name: string; by: string; /** big word on the poster */ mark: string; color: string;
+  name: string; by: string; /** big word on the poster */ mark: string;
   date?: string; url?: string; /** case study built from it */ project?: string; body: Record<Lang, string>;
 }
 
 const claude = (id: string) => `https://academy.claude.com/verify/${id}`;
 
 export const certs: Cert[] = [
-  { name: 'BCG GenAI Job Simulation', by: 'Forage', mark: 'CHAT', color: '#ff9fc6', date: '2026-12-19', url: '/certificates/bcg-genai-job-simulation.pdf',
+  { name: 'BCG GenAI Job Simulation', by: 'Forage', mark: 'CHAT', date: '2026-12-19', url: '/certificates/bcg-genai-job-simulation.pdf',
     body: { en: 'A financial chatbot in Python that answers questions about the annual and quarterly reports of companies. An online simulation, not a job at BCG.', de: 'Ein Finanz Chatbot in Python, der Fragen zu Geschäftsberichten von Unternehmen beantwortet. Eine Online Simulation, keine Anstellung bei BCG.' } },
-  { name: 'BCG Data Science Job Simulation', by: 'Forage', mark: 'BCG', color: '#5fe3b0', date: '2026-12-19', url: '/certificates/bcg-data-science-job-simulation.pdf',
+  { name: 'BCG Data Science Job Simulation', by: 'Forage', mark: 'BCG', date: '2026-12-19', url: '/certificates/bcg-data-science-job-simulation.pdf',
     body: { en: 'Customer churn in Python: framing the business problem, cleaning and exploring the data, building features and a random forest that flags customers likely to leave. An online simulation, not a job at BCG.', de: 'Kundenabwanderung in Python: das Geschäftsproblem eingeordnet, die Daten bereinigt und untersucht, Merkmale gebaut und ein Random Forest, der abwanderungsgefährdete Kunden erkennt. Eine Online Simulation, keine Anstellung bei BCG.' } },
-  { name: 'British Airways Data Science Job Simulation', by: 'Forage', mark: 'BA', color: '#ffc24d', date: '2026-12-17', url: '/certificates/british-airways-data-science-job-simulation.pdf', project: 'airline-analytics',
+  { name: 'British Airways Data Science Job Simulation', by: 'Forage', mark: 'BA', date: '2026-12-17', url: '/certificates/british-airways-data-science-job-simulation.pdf', project: 'airline-analytics',
     body: { en: 'Modelling lounge eligibility at Heathrow Terminal 3 and predicting customer buying behaviour. An online simulation, not a job at the airline.', de: 'Anspruch auf Lounge Zugang am Terminal 3 in Heathrow modelliert und das Kaufverhalten von Kunden vorhergesagt. Eine Online Simulation, keine Anstellung bei der Airline.' } },
-  { name: 'Model Context Protocol: Advanced topics', by: 'Claude Academy', mark: 'MCP+', color: '#f0a488', date: '2026-12-15', url: claude('bb732a16d4142776a2b9644abcf6f004'), project: 'mcp-document-chat',
+  { name: 'Model Context Protocol: Advanced topics', by: 'Claude Academy', mark: 'MCP+', date: '2026-12-15', url: claude('bb732a16d4142776a2b9644abcf6f004'), project: 'mcp-document-chat',
     body: { en: 'Sampling, notifications, roots and HTTP transport.', de: 'Sampling, Notifications, Roots und Transport über HTTP.' } },
-  { name: 'Introduction to Model Context Protocol', by: 'Claude Academy', mark: 'MCP', color: '#f0a488', date: '2026-12-15', url: claude('443a036c830c594c6829f8144a8dbaa6'), project: 'mcp-document-chat',
+  { name: 'Introduction to Model Context Protocol', by: 'Claude Academy', mark: 'MCP', date: '2026-12-15', url: claude('443a036c830c594c6829f8144a8dbaa6'), project: 'mcp-document-chat',
     body: { en: 'Building MCP servers and clients in Python.', de: 'MCP Server und Clients in Python bauen.' } },
-  { name: 'Introduction to generative AI and agents', by: 'Microsoft Learn', mark: 'GenAI', color: '#7fd0ee', date: '2026-12-15', url: '/certificates/microsoft-generative-ai-and-agents.pdf',
+  { name: 'Introduction to generative AI and agents', by: 'Microsoft Learn', mark: 'GenAI', date: '2026-12-15', url: '/certificates/microsoft-generative-ai-and-agents.pdf',
     body: { en: 'How language models, prompts and AI agents work.', de: 'Wie Sprachmodelle, Prompts und KI Agenten funktionieren.' } },
-  { name: 'AI Foundations', by: 'OpenAI Academy', mark: 'LLM', color: '#9db0ff', date: '2026-12-14', url: 'https://www.credential.net/a2da5c6f-281a-4ea5-97a9-4e125786750c',
+  { name: 'AI Foundations', by: 'OpenAI Academy', mark: 'LLM', date: '2026-12-14', url: 'https://www.credential.net/a2da5c6f-281a-4ea5-97a9-4e125786750c',
     body: { en: 'Clear instructions, useful context and checking the output.', de: 'Klare Anweisungen, guter Kontext und geprüfte Ergebnisse.' } },
-  { name: 'AI Fluency: Framework and foundations', by: 'Claude Academy', mark: 'AI', color: '#f0a488', date: '2026-12-14', url: claude('9d468663612bbefa93a01664cdad0e3d'),
+  { name: 'AI Fluency: Framework and foundations', by: 'Claude Academy', mark: 'AI', date: '2026-12-14', url: claude('9d468663612bbefa93a01664cdad0e3d'),
     body: { en: 'Working with AI effectively and responsibly.', de: 'Wirksam und verantwortungsvoll mit KI arbeiten.' } },
-  { name: 'IBM Data Science Professional', by: 'IBM, Coursera', mark: 'DATA', color: '#c8f169',
+  { name: 'IBM Data Science Professional', by: 'IBM, Coursera', mark: 'DATA',
     body: { en: 'Python, SQL, data analysis and machine learning.', de: 'Python, SQL, Datenanalyse und Machine Learning.' } },
 ];

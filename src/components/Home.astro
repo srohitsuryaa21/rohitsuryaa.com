@@ -1,6 +1,6 @@
 ---
 import Layout from './Layout.astro';
-import BoardingPass from './BoardingPass.astro';
+import Horizons from './Horizons.astro';
 import { person, website, profilePage, origin } from '../data/seo';
 import Exhibit from './Exhibit.astro';
 import CardChart from './CardChart.astro';
@@ -74,9 +74,9 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
   </section>
 
   <!-- 02 ABOUT -->
-  <section class="manifesto light" id="about" aria-labelledby="about-title">
-    <!-- the introduction: the name the hero used to carry, on a boarding pass from Chennai to Fulda -->
-    <BoardingPass lang={lang} />
+  <!-- the introduction: the name the hero used to carry, over a painted view from Chennai to Fulda -->
+  <Horizons lang={lang} />
+  <section class="manifesto light" aria-label={t.nav.about}>
     <p class="manifesto-text" data-fill>{t.about.manifesto}</p>
     <div class="about-grid">
       <figure class="about-portrait" data-cursor={t.about.cursor}>
@@ -106,7 +106,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     <div class="work-body">
       <ol class="proj-list" aria-label={t.work.index}>
         {list.map((p, i) => (
-          <li class="proj" style={`--c:${p.color}`} data-i={i}>
+          <li class="proj" data-i={i}>
             <a href={work(p.slug)}>
               <span class="proj-n mono">{pad(i + 1)}</span>
               <span class="proj-main">
@@ -121,7 +121,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
       </ol>
       <div class="proj-screen" aria-hidden="true">
         {list.map((p, i) => (
-          <div class={i === 0 ? 'shot is-on' : 'shot'} style={`--c:${p.color}`}>
+          <div class={i === 0 ? 'shot is-on' : 'shot'}>
             <a class="shot-art" href={work(p.slug)} tabindex="-1" data-cursor={t.work.cursor}>
               <Exhibit kind={p.art} />
               <span class="panel-reel" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</span>

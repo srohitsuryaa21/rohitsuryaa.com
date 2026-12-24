@@ -38,7 +38,6 @@ export const home = {
       cursor: 'Hallo!', caption: 'Chennai 13.08° N → Fulda 50.55° N',
       lead: 'I like the moment a hard problem starts to make sense.',
       body: [
-        'Grew up in Chennai. Built enterprise software for a US cybersecurity startup. Now an MSc in Data Science in Fulda.',
         'Half backend and .NET, half forecasting, ML and AI agents. My favourite problems need both.',
       ],
       facts: [['Based', 'Fulda, Germany'], ['From', 'Chennai, India'], ['Languages', 'English · Deutsch'], ['Looking for', 'Software, backend, data and ML roles']],
@@ -119,7 +118,6 @@ export const home = {
       cursor: 'Hallo!', caption: 'Chennai 13,08° N → Fulda 50,55° N',
       lead: 'Ich mag den Moment, in dem ein schweres Problem plötzlich Sinn ergibt.',
       body: [
-        'Aufgewachsen in Chennai. Unternehmenssoftware für ein US Startup in der Cybersecurity. Jetzt M.Sc. Data Science in Fulda.',
         'Halb Backend und .NET, halb Prognosen, ML und KI Agenten. Die besten Probleme brauchen beides.',
       ],
       facts: [['Wohnort', 'Fulda, Deutschland'], ['Herkunft', 'Chennai, Indien'], ['Sprachen', 'Englisch · Deutsch'], ['Gesucht', 'Stellen in Software, Backend, Data und ML']],
