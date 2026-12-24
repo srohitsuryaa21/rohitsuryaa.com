@@ -35,6 +35,7 @@ const Story = ({
   'finguard-payops': StoryFinGuard, 'defi-farmer-platform': StoryDefi, 'aviation-delay-ontology': StoryAviation,
   'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp, 'airline-analytics': StoryAirline, 'powerco-churn': StoryPowerco, 'financial-chatbot': StoryChatbot,
 } as Record<string, any>)[project.slug];
+const demo = project.repo && `${site.demos}/${project.repo}/`;
 const path = `/work/${project.slug}/`;
 const pageUrl = `${origin}${localePath(lang, path)}`;
 ---
@@ -58,7 +59,10 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
     <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
     <h1>{first} <em>{rest.join(' ')}</em></h1>
     <div class="case-sum">
-      <p>{project.description}</p>
+      <div>
+        <p>{project.description}</p>
+        {demo && <a class="pill-link accent case-demo" href={demo} target="_blank" rel="noopener">{t.demo} <span>↗</span></a>}
+      </div>
       <ul class="tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
     </div>
     {Story && <a class="case-play" href="#story">
@@ -75,7 +79,8 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
   {project.slug === 'employee-attrition' && <AttritionDemo lang={lang} />}
   {(project.repo || project.doi) && <section class="case-body light" aria-label={project.short}>
     <div class="case-links">
-      {project.repo && <a class="pill-link" href={`${site.github}/${project.repo}`} target="_blank" rel="noopener">{t.code} <span>↗</span></a>}
+      {demo && <a class="pill-link" href={demo} target="_blank" rel="noopener">{t.demo} <span>↗</span></a>}
+      {project.repo && <a class="pill-link ghost" href={`${site.github}/${project.repo}`} target="_blank" rel="noopener">{t.code} <span>↗</span></a>}
       {project.doi && <a class="pill-link ghost" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener">{t.paper} <span>↗</span></a>}
     </div>
   </section>}

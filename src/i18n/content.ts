@@ -6,6 +6,8 @@ export const site = {
   email: 'Rohitsuryaas21@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rohitsuryaa/',
   github: 'https://github.com/srohitsuryaa21',
+  /** every public project repo publishes a browser demo at this address plus its name */
+  demos: 'https://srohitsuryaa21.github.io',
   cvEn: '/resumes/Rohit-Suryaa-Saravanan-CV-EN.pdf',
   cvDe: '/resumes/Rohit-Suryaa-Saravanan-CV-DE.pdf',
 };
@@ -52,7 +54,7 @@ export const home = {
     work: {
       label: 'What I built', title: 'Thirteen projects.', titleEm: 'Real questions.',
       intro: 'One from a real factory line. Twelve with all the code on GitHub.',
-      index: 'Project index', cursor: 'Play ▶', play: 'Play the story', tiles: ['The project', 'The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
+      index: 'Project index', cursor: 'Play ▶', play: 'Play the story', demo: 'Live demo', tiles: ['The project', 'The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
     },
     principles: {
       label: 'How I think', aside: 'Three rules, with proof', usual: 'The usual answer', mine: 'What I show instead',
@@ -133,7 +135,7 @@ export const home = {
     work: {
       label: 'Was ich gebaut habe', title: 'Dreizehn Projekte.', titleEm: 'Echte Fragen.',
       intro: 'Eins aus einer echten Fertigungslinie. Zwölf mit dem ganzen Code auf GitHub.',
-      index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', tiles: ['Das Projekt', 'Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
+      index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', demo: 'Live Demo', tiles: ['Das Projekt', 'Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
     },
     principles: {
       label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg', usual: 'Die übliche Antwort', mine: 'Was ich stattdessen zeige',
@@ -179,6 +181,6 @@ export const home = {
 };
 
 export const caseCopy = {
-  en: { studies: 'Case study', back: '← Back to selected work', all: 'All work', contact: 'Contact', problem: '01 The problem', built: '02 What I built', outcome: '03 What came out of it', code: 'View the code', paper: 'Read the IEEE paper', next: 'Next story', play: 'Press play', scroll: 'scroll to watch it unfold', scenes: 'scenes', metaTitle: 'Case study by Rohit Suryaa' },
-  de: { studies: 'Fallstudie', back: '← Zurück zu den Projekten', all: 'Alle Projekte', contact: 'Kontakt', problem: '01 Das Problem', built: '02 Was ich gebaut habe', outcome: '03 Was dabei herauskam', code: 'Code ansehen', paper: 'Veröffentlichung lesen', next: 'Nächste Story', play: 'Auf Play drücken', scroll: 'scrollen und zusehen', scenes: 'Szenen', metaTitle: 'Fallstudie von Rohit Suryaa' },
+  en: { studies: 'Case study', back: '← Back to selected work', all: 'All work', contact: 'Contact', problem: '01 The problem', built: '02 What I built', outcome: '03 What came out of it', demo: 'Try the live demo', code: 'View the code', paper: 'Read the IEEE paper', next: 'Next story', play: 'Press play', scroll: 'scroll to watch it unfold', scenes: 'scenes', metaTitle: 'Case study by Rohit Suryaa' },
+  de: { studies: 'Fallstudie', back: '← Zurück zu den Projekten', all: 'Alle Projekte', contact: 'Kontakt', problem: '01 Das Problem', built: '02 Was ich gebaut habe', outcome: '03 Was dabei herauskam', demo: 'Live Demo ausprobieren', code: 'Code ansehen', paper: 'Veröffentlichung lesen', next: 'Nächste Story', play: 'Auf Play drücken', scroll: 'scrollen und zusehen', scenes: 'Szenen', metaTitle: 'Fallstudie von Rohit Suryaa' },
 };

@@ -649,6 +649,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .case-sum{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
 .case-sum p{font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:var(--fg-2);max-width:46ch}
 .case-sum .tags{justify-content:flex-end}
+.case-demo{margin-top:26px}
 .case-art{position:relative;margin:clamp(40px,6vw,80px) var(--gutter) 0;height:min(78svh,760px);border-radius:22px;overflow:hidden;color:var(--c)}
 .case-art .exhibit-art{inset:-8%}
 .case-art .panel-metric{left:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px)}
