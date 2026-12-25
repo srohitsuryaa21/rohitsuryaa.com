@@ -55,6 +55,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
 </header>
 <main id="main">
   <section class="case-hero">
+    <canvas class="light-field" data-light="page" data-seed={index + 3} aria-hidden="true"></canvas>
     <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
     <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
     <img class="app-logo case-logo" src={`/images/logos/${project.slug}.svg`} alt="" width="84" height="84" />

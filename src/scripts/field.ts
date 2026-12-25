@@ -59,10 +59,14 @@ export function createField(canvas: HTMLCanvasElement, { animate }: FieldOptions
         hot.push([x, y, k, m, 0.8 + k * 1.8 + m * 1.2]);
       }
     }
+    // raw data is blue; it turns orange as the answer appears
+    const light = document.documentElement.dataset.theme === 'light';
+    const mix = Math.min(1, progress * 1.4);
+    const signal = [light ? 47 : 126, light ? 79 : 162, light ? 224 : 255].map((v, i) => Math.round(v + ([255, 77, 31][i] - v) * mix)).join(',');
     for (const [x, y, k, m, r] of hot) {
-      // signal dots are vermilion, pointer-lit dots are bone
+      // pointer-lit dots are bone
       const a = Math.min(0.9, k * 0.8 + m * 0.35);
-      ctx.fillStyle = k >= m ? `rgba(255,77,31,${a})` : `rgba(${ink},${a})`;
+      ctx.fillStyle = k >= m ? `rgba(${signal},${a})` : `rgba(${ink},${a})`;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();

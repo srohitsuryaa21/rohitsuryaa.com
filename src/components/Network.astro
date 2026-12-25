@@ -15,7 +15,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <span class="pipe-line" aria-hidden="true"><i class="pipe-lit"></i><i class="pipe-pulse"></i></span>
     <ol class="pipe-stages">
     {t.layers.map((l, i) => (
-      <li class="stage" style={`--k:${i}`}>
+      <li class="stage" style={`--k:${i};--s:var(--ramp-${i + 1})`}>
         <span class="stage-dot" aria-hidden="true"></span>
         <p class="stage-n mono">{pad(i + 1)} · {l.name}</p>
         <h3>{l.title}</h3>

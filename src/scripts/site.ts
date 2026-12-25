@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { createField } from './field';
+import { setupLights } from './lights';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -252,6 +253,7 @@ setupCopy();
 setupTheme();
 setupHeader();
 setupReadingLines();
+setupLights();
 setupClock();
 setupNumberNotes();
 setupStory();
@@ -275,7 +277,7 @@ function initLite() {
   gsap.ticker.lagSmoothing(0);
   if (finePointer) { buildCursor(); buildMagnetic(); }
   buildHeaderHide();
-  gsap.from('.case-hero > *', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 });
+  gsap.from('.case-hero > :not(canvas)', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 });
   gsap.from('.case-art', { clipPath: 'inset(12% 8% 0% 8% round 22px)', duration: 1.4, ease: 'expo.out', delay: 0.2 });
   gsap.fromTo('.case-art .exhibit-art', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.case-art', start: 'top bottom', end: 'bottom top', scrub: true } });
   $$('.case-body article, .case-links').forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));

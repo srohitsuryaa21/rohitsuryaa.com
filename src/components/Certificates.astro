@@ -20,7 +20,7 @@ const short = (slug: string) => projects.find((p) => p.slug === slug)!.short;
   <div class="shelf-wrap" data-reveal>
     <ul class="shelf" style={`--n:${certs.length}`}>
       {certs.map((c, i) => (
-        <li class="spine">
+        <li class="spine" style={`--hl:var(--ramp-${1 + Math.round((5 * i) / (certs.length - 1))})`}>
           <details name="certs" open={i === 0}>
             <summary><span class="spine-no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="spine-name">{c.name}</span></summary>
             <div class="poster">
