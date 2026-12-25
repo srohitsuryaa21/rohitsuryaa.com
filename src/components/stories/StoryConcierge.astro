@@ -28,7 +28,7 @@ const n = (en: string, d: string) => (de ? d : en);
 const catalogue = de
   ? [['4', 'Modelle'], ['20', 'Lackierungen'], ['14', 'Leder'], ['10', 'Hölzer'], ['8', 'Räder'], ['57', 'Optionen']]
   : [['4', 'models'], ['20', 'paints'], ['14', 'leathers'], ['10', 'veneers'], ['8', 'wheels'], ['57', 'options']];
-const llm = de ? ['Versteht den Wunsch', 'Wählt aus dem Katalog', 'Schreibt die Zusammenfassung'] : ['Understands the brief', 'Picks from the catalogue', 'Writes the summary'];
+const llm = de ? ['Versteht den Wunsch', 'Wählt aus dem Katalog', 'Fasst alles zusammen'] : ['Understands the brief', 'Picks from the catalogue', 'Writes the summary'];
 const py = de ? ['Preis', 'Lieferzeit', 'Budget', 'Neuer Versuch?'] : ['Price', 'Lead time', 'Budget fit', 'Retry or not'];
 const flow = de ? ['Wunsch', 'Wissen', 'Vorschlag', 'Werkzeuge', 'Antwort'] : ['Brief', 'Retrieve', 'Propose', 'Tools', 'Respond'];
 // budget scene: bars scaled so 100,000 = 330 px
@@ -89,11 +89,11 @@ const by = (v: number) => 410 - (v / 100000) * 330;
     <rect x="40" y="90" width="240" height="260" rx="16" class="box pop" />
     <text x="160" y="210" class="t-huge mid t-bad">$1</text>
     <text x="160" y="260" class="t-lbl mid">Chevrolet Tahoe</text>
-    <text x="160" y="290" class="t-cap mid">{n('Dealer chatbot, Dec 2023', 'Chatbot eines Händlers, Dez. 2023')}</text>
+    <text x="160" y="290" class="t-cap mid">{n('Dealer chatbot, Dec 2023', 'Autohaus, Dez. 2023')}</text>
     <rect x="320" y="90" width="240" height="260" rx="16" class="box pop" style="--i:1" />
     <text x="440" y="200" class="t-big mid t-bad">{n('C$812', '812 C$')}</text>
     <text x="440" y="260" class="t-lbl mid">Air Canada</text>
-    <text x="440" y="290" class="t-cap mid">{n('Liable for its chatbot, 2024', 'Haftbar für den Chatbot, 2024')}</text>
+    <text x="440" y="290" class="t-cap mid">{n('Held liable, 2024', 'Haftbar, 2024')}</text>
     <text x="300" y="410" class="t-lbl mid t-dim">{n('A company owns what its bot says.', 'Eine Firma haftet für ihren Bot.')}</text>
   </g>
 </ScrollStory>

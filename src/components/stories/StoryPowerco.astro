@@ -93,7 +93,7 @@ const plans = [{ c: 150, k: 45 }, { c: 300, k: 67 }, { c: 600, k: 105 }];
       return (
         <g class="pop" style={`--i:${i + 2}`}>
           <circle cx={cx(at)} cy={cy(p.k / 207)} r="7" class="dot hl" />
-          <text x={cx(at) + 12} y={cy(p.k / 207) + 22} class="t-lbl">{p.c} {n('calls', 'Anrufe')} · {p.k}</text>
+          <text x={cx(at) + 12} y={cy(p.k / 207) + 22} class="t-lbl" style="paint-order:stroke;stroke:var(--ink);stroke-width:9;stroke-linejoin:round">{p.c} {n('calls', 'Anrufe')} · {p.k}</text>
         </g>
       );
     })}

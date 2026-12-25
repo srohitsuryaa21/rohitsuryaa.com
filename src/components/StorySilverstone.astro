@@ -127,8 +127,8 @@ const copy = de ? {
         <line {...lineS} pathLength="1" class="fit by s" />
         <line {...lineR} pathLength="1" class="fit by r" />
         <g class="r-read">
-          <text x={W - R - 8} y={T + 34} class="big end" data-r={data.r}>r = {rAll}</text>
-          <text x={W - R - 8} y={T + 60} class="cap end">{data.stintCount} stints</text>
+          <text x={sx(240.5)} y={T + 50} class="big end" data-r={data.r}>r = {rAll}</text>
+          <text x={sx(240.5)} y={T + 76} class="cap end">{data.stintCount} stints</text>
         </g>
         <g class="split-read">
           <text x={W - R - 8} y={T + 30} class="lbl end s-S-t">{copy.sessions.S}: r = {rS}</text>

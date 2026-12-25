@@ -30,17 +30,17 @@ const lg = (s: number) => (Math.log10(s) + 1) / (Math.log10(604800) + 1) * 440;
 ---
 <ScrollStory steps={steps} label={de ? 'Die Geschichte' : 'The story'} sources={de ? 'Quellen' : 'Sources'}>
   <g data-show="q">
-    <line x1="300" y1="140" x2="140" y2="300" class="ln draw" pathLength="1" style="stroke-dasharray:1" />
-    <line x1="300" y1="140" x2="460" y2="300" class="ln draw" pathLength="1" />
-    <line x1="160" y1="330" x2="440" y2="330" class="ln draw" pathLength="1" />
+    <line x1="264" y1="156" x2="166" y2="284" class="ln draw" pathLength="1" style="stroke-dasharray:1" />
+    <line x1="336" y1="156" x2="434" y2="284" class="ln draw" pathLength="1" />
+    <line x1="188" y1="330" x2="412" y2="330" class="ln draw" pathLength="1" />
     {people.map((p, i) => (
       <g class="pop" style={`--i:${i}`}>
-        <circle cx={p.x} cy={p.y} r="46" class={i === 0 ? 'box hl' : 'box'} />
+        <circle cx={p.x} cy={p.y} r="58" class={i === 0 ? 'box hl' : 'box'} />
         <text x={p.x} y={p.y + 6} class="t-lbl mid">{p.t}</text>
       </g>
     ))}
-    <text x="205" y="230" class="t-mid mid t-hl">?</text>
-    <text x="395" y="230" class="t-mid mid t-hl">?</text>
+    <text x="186" y="222" class="t-mid mid t-hl">?</text>
+    <text x="414" y="222" class="t-mid mid t-hl">?</text>
     <text x="300" y="370" class="t-mid mid t-hl">?</text>
   </g>
 

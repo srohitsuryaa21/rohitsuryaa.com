@@ -28,6 +28,12 @@ const n = (en: string, d: string) => (de ? d : en);
 // donut helper: a share of a circle as a stroke on pathLength 100
 const ring = (cx: number, cy: number, r: number) => `M${cx} ${cy - r} a${r} ${r} 0 1 1 0 ${2 * r} a${r} ${r} 0 1 1 0 ${-2 * r}`;
 const flights = Array.from({ length: 14 }, (_, i) => ({ x: 60 + (i % 7) * 80, y: i < 7 ? 90 : 370, to: i % 3 === 0 ? 'ORD' : 'ATL' }));
+// a link runs from the edge of the flight's box to the edge of the airport's circle, clear of both labels
+const link = (f: { x: number; y: number; to: string }) => {
+  const dx = (f.to === 'ORD' ? 420 : 180) - f.x, dy = 230 - f.y;
+  const a = Math.min(14 / Math.abs(dy), 24 / Math.abs(dx || 1)), b = 1 - 46 / Math.hypot(dx, dy);
+  return { x1: f.x + dx * a, y1: f.y + dy * a, x2: f.x + dx * b, y2: f.y + dy * b };
+};
 ---
 <ScrollStory steps={steps} label={de ? 'Die Geschichte' : 'The story'} sources={de ? 'Quellen' : 'Sources'}>
   <g data-show="q">
@@ -41,7 +47,7 @@ const flights = Array.from({ length: 14 }, (_, i) => ({ x: 60 + (i % 7) * 80, y:
   <g data-show="insight">
     {flights.map((f, i) => (
       <g>
-        <line x1={f.x} y1={f.y} x2={f.to === 'ORD' ? 420 : 180} y2="230" class="ln draw" pathLength="1" style={`--i:${i % 5}`} />
+        <line {...link(f)} class="ln draw" pathLength="1" style={`--i:${i % 5}`} />
         <rect x={f.x - 24} y={f.y - 14} width="48" height="28" rx="6" class="box pop" style={`--i:${i % 7}`} />
         <text x={f.x} y={f.y + 5} class="t-cap mid" style="font-size:10px">{n('flight', 'Flug')}</text>
       </g>
@@ -52,10 +58,10 @@ const flights = Array.from({ length: 14 }, (_, i) => ({ x: 60 + (i % 7) * 80, y:
 
   <g data-show="result">
     <text x="40" y="70" class="t-cap">{n('Average arrival delay, minutes', 'Durchschnittliche Ankunftsverspätung, Minuten')}</text>
-    <rect x="140" y={420 - 13.6 * 14} width="120" height={13.6 * 14} rx="10" class="bar grow-y" />
-    <rect x="340" y={420 - 21.1 * 14} width="120" height={21.1 * 14} rx="10" class="bar bad grow-y" style="--i:2" />
-    <text x="200" y={404 - 13.6 * 14} class="t-big mid">{n('13.6', '13,6')}</text>
-    <text x="400" y={404 - 21.1 * 14} class="t-big mid t-bad">{n('21.1', '21,1')}</text>
+    <rect x="140" y={420 - 13.6 * 12.5} width="120" height={13.6 * 12.5} rx="10" class="bar grow-y" />
+    <rect x="340" y={420 - 21.1 * 12.5} width="120" height={21.1 * 12.5} rx="10" class="bar bad grow-y" style="--i:2" />
+    <text x="200" y={404 - 13.6 * 12.5} class="t-big mid">{n('13.6', '13,6')}</text>
+    <text x="400" y={404 - 21.1 * 12.5} class="t-big mid t-bad">{n('21.1', '21,1')}</text>
     <text x="200" y="448" class="t-cap mid">Atlanta</text>
     <text x="400" y="448" class="t-cap mid">O'Hare</text>
   </g>

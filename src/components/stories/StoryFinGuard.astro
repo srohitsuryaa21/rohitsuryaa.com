@@ -63,7 +63,7 @@ const arch = [
   </g>
 
   <g data-show="example">
-    <text x="60" y="110" class="t-cap">{n('Risk score, 0 to 100', 'Risikoscore, 0 bis 100')}</text>
+    <text x="60" y="80" class="t-cap">{n('Risk score, 0 to 100', 'Risikoscore, 0 bis 100')}</text>
     <rect x="60" y="150" width="480" height="56" rx="10" class="bar" />
     {parts.map((p, i) => {
       const x0 = 60 + sx(parts.slice(0, i).reduce((a, q) => a + q.v, 0));
@@ -75,10 +75,10 @@ const arch = [
         </g>
       );
     })}
-    <line x1={60 + sx(70)} x2={60 + sx(70)} y1="130" y2="290" class="ln bad" />
-    <text x={60 + sx(70)} y="312" class="t-cap mid">70 · {n('review', 'Prüfung')}</text>
-    <line x1={60 + sx(90)} x2={60 + sx(90)} y1="130" y2="290" class="ln bad" />
-    <text x={60 + sx(90)} y="336" class="t-cap mid">90 · {n('block', 'Sperre')}</text>
+    <line x1={60 + sx(70)} x2={60 + sx(70)} y1="124" y2="149" class="ln bad" />
+    <text x={64 + sx(70)} y="116" class="t-cap end">70 · {n('review', 'Prüfung')}</text>
+    <line x1={60 + sx(90)} x2={60 + sx(90)} y1="124" y2="149" class="ln bad" />
+    <text x={60 + sx(90)} y="116" class="t-cap mid">90 · {n('block', 'Sperre')}</text>
     <text x="60" y="420" class="t-big t-hl">85</text>
     <text x="160" y="420" class="t-lbl">→ {n('to an analyst, with 3 reasons', 'an einen Analysten, mit 3 Gründen')}</text>
   </g>
