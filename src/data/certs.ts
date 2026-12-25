@@ -9,6 +9,8 @@ export interface Cert {
 const claude = (id: string) => `https://academy.claude.com/verify/${id}`;
 
 export const certs: Cert[] = [
+  { name: 'IBM Data Science Professional Certificate', by: 'IBM, Coursera', mark: 'DATA', date: '2026-12-25', url: 'https://coursera.org/verify/professional-cert/F1YLH4B5XP6V',
+    body: { en: 'Twelve courses from Python, SQL and data analysis to visualisation, machine learning and generative AI, with a capstone project at the end.', de: 'Zwölf Kurse von Python, SQL und Datenanalyse bis Visualisierung, Machine Learning und generativer KI, mit einem Abschlussprojekt.' } },
   { name: 'BCG GenAI Job Simulation', by: 'Forage', mark: 'CHAT', date: '2026-12-19', url: '/certificates/bcg-genai-job-simulation.pdf',
     body: { en: 'A financial chatbot in Python that answers questions about the annual and quarterly reports of companies. An online simulation, not a job at BCG.', de: 'Ein Finanz Chatbot in Python, der Fragen zu Geschäftsberichten von Unternehmen beantwortet. Eine Online Simulation, keine Anstellung bei BCG.' } },
   { name: 'BCG Data Science Job Simulation', by: 'Forage', mark: 'BCG', date: '2026-12-19', url: '/certificates/bcg-data-science-job-simulation.pdf',
@@ -25,6 +27,4 @@ export const certs: Cert[] = [
     body: { en: 'Clear instructions, useful context and checking the output.', de: 'Klare Anweisungen, guter Kontext und geprüfte Ergebnisse.' } },
   { name: 'AI Fluency: Framework and foundations', by: 'Claude Academy', mark: 'AI', date: '2026-12-14', url: claude('9d468663612bbefa93a01664cdad0e3d'),
     body: { en: 'Working with AI effectively and responsibly.', de: 'Wirksam und verantwortungsvoll mit KI arbeiten.' } },
-  { name: 'IBM Data Science Professional', by: 'IBM, Coursera', mark: 'DATA',
-    body: { en: 'Python, SQL, data analysis and machine learning.', de: 'Python, SQL, Datenanalyse und Machine Learning.' } },
 ];
