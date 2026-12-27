@@ -1,0 +1,6 @@
+---
+// A project's app icon: a black tile in dark mode, a white one in white mode. The hidden one is never loaded.
+interface Props { slug: string; size?: number; class?: string }
+const { slug, size = 54, class: extra } = Astro.props;
+---
+<img class:list={['app-logo on-black', extra]} src={`/images/logos/${slug}.svg`} alt="" width={size} height={size} loading="lazy" /><img class:list={['app-logo on-white', extra]} src={`/images/logos/white/${slug}.svg`} alt="" width={size} height={size} loading="lazy" />

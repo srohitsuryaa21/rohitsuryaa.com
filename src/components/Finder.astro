@@ -1,0 +1,48 @@
+---
+// The finder: "where did you use Python?" answered with real entries. Opens from the header, with Ctrl K or /,
+// and from every tool logo on the site. A native <dialog>, filled at build time, so there is nothing to load.
+import Logo from './Logo.astro';
+import { entries, hits, pattern, toolIcon } from '../data/find';
+import { home, type Lang } from '../i18n/content';
+interface Props { lang: Lang; base?: string }
+const { lang, base = '' } = Astro.props;
+const t = home[lang].finder;
+const list = entries(lang);
+const tools = ['Python', 'XGBoost', 'scikit-learn', 'pandas', 'PySpark', 'SQL', 'C# / .NET', 'Java', 'FastAPI', 'React', 'Azure', 'PostgreSQL', 'LangGraph', 'Claude API', 'MCP', 'Power BI']
+  .map((tool) => ({ tool, icon: toolIcon(tool), n: hits(tool) })).filter((x) => x.n > 0);
+// links to a section of the home page need the way back from a project page
+const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
+---
+<dialog class="finder" id="finder" closedby="any" aria-labelledby="finder-title" data-lenis-prevent>
+  <div class="finder-box">
+    <div class="finder-top">
+      <h2 class="sr-only" id="finder-title">{t.title}</h2>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.500 15.500l5 5" /></svg>
+      <input type="text" id="finder-input" placeholder={t.placeholder} aria-label={t.title} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      <button class="finder-close mono" type="button" aria-label={t.close}>Esc</button>
+    </div>
+    <div class="finder-tools" role="group" aria-label={t.tools}>
+      {tools.map(({ tool, icon, n }) => <button type="button" data-tool={tool} data-re={pattern(tool)} aria-pressed="false">{icon && <img src={`/images/brands/${icon}.svg`} alt="" width="18" height="18" loading="lazy" />}{tool}<small>{n}</small></button>)}
+    </div>
+    <p class="finder-count mono" role="status" data-one={t.one} data-many={t.many} data-all={t.all}></p>
+    <div class="finder-list">
+      {t.groups.map((name, g) => (
+        <section data-group>
+          <h3 class="mono">{name}</h3>
+          <ul>
+            {list.filter((e) => e.group === g).map((e) => (
+              <li data-text={e.text} style={e.color && `--c:${e.color}`}>
+                <a href={to(e.href)} target={e.out ? '_blank' : undefined} rel={e.out ? 'noopener' : undefined}>
+                  <span class="finder-logo">{e.app ? <Logo slug={e.app} size={44} /> : <img class="finder-brand" src={`/images/brands/${e.brand}`} alt="" width="44" height="44" loading="lazy" />}</span>
+                  <span class="finder-text"><b>{e.title}</b><span>{e.line}</span></span>
+                  <span class="finder-side">{e.side}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="finder-none" hidden>{t.none} <a href={`${base}#contact`}>{t.ask}</a></p>
+    </div>
+  </div>
+</dialog>

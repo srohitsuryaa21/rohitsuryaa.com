@@ -1,5 +1,5 @@
 ---
-// Certificates as a shelf of columns. One is open as a poster in its issuer's colour, the others are spines.
+// Certificates as a shelf of columns. One is open as a poster with the company's logo standing on it in 3D, the others are spines.
 // Built on <details name>, so it opens and closes without JavaScript; on a wide screen buildCerts (scripts/site.ts)
 // pins the section and opens them one by one while you scroll. The script below opens them on hover when it is not pinned.
 import { certs } from '../data/certs';
@@ -10,6 +10,7 @@ const { lang } = Astro.props;
 const t = home[lang].certificates;
 const month = new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const short = (slug: string) => projects.find((p) => p.slug === slug)!.short;
+const file = (name: string) => `/images/brands/${name}${['ba', 'bcgx', 'forage'].includes(name) ? '.webp' : '.svg'}`;
 ---
 <section class="certs" id="certificates" aria-labelledby="certs-title">
   <div class="section-label mono"><span>{t.label}</span></div>
@@ -20,18 +21,18 @@ const short = (slug: string) => projects.find((p) => p.slug === slug)!.short;
   <div class="shelf-wrap" data-reveal>
     <ul class="shelf" style={`--n:${certs.length}`}>
       {certs.map((c, i) => (
-        <li class="spine" style={`--hl:var(--ramp-${1 + Math.round((5 * i) / (certs.length - 1))})`}>
+        <li class="spine" style={`--c:${c.color}`}>
           <details name="certs" open={i === 0}>
-            <summary><span class="spine-no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="spine-name">{c.name}</span></summary>
+            <summary><span class="spine-no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="spine-name">{c.name}</span><span class="spine-logo" aria-hidden="true"><img src={file(c.logo === 'ba' ? 'ba-mark' : c.logo)} alt="" width="40" height="40" loading="lazy" /></span></summary>
             <div class="poster">
-              <p class="poster-top mono"><span>{c.by}</span>{c.date && <time datetime={c.date}>{month.format(new Date(c.date))}</time>}</p>
+              <p class="poster-top mono"><span class="poster-by">{c.via && <img src={file(c.via)} alt="" width="60" height="18" loading="lazy" />}{c.via === 'coursera' ? '' : c.by}{c.via === 'coursera' && <span class="sr-only">{c.by}</span>}</span>{c.date && <time datetime={c.date}>{month.format(new Date(c.date))}</time>}</p>
               <h3>{c.name}</h3>
               <p class="poster-body">{c.body[lang]}</p>
               {(c.url || c.project) && <p class="poster-links">
                 {c.url && <a class="poster-check" href={c.url} target="_blank" rel="noopener">{t.check} <span aria-hidden="true">↗</span><span class="sr-only">: {c.name}</span></a>}
                 {c.project && <a class="poster-project" href={localePath(lang, `/work/${c.project}/`)}>{t.built} {short(c.project)} →</a>}
               </p>}
-              <span class="poster-mark" aria-hidden="true" style={`--len:${c.mark.length}`}>{c.mark}</span>
+              <div class="poster-3d" data-logo={c.logo} aria-hidden="true"><img src={file(c.logo)} alt="" loading="lazy" /></div>
             </div>
           </details>
         </li>

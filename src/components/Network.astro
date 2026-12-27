@@ -1,28 +1,75 @@
 ---
 import { home, type Lang } from '../i18n/content';
-// The toolkit as one pipeline across a single screen: six stages from raw data to results,
-// each with the tools I use there. A signal runs along the line once it comes into view.
+import Tags from './Tags.astro';
+import { hits, pattern } from '../data/find';
+// A layered network you travel down while scrolling. Each layer is one stage of how I work,
+// and its nodes are the tools I use at that stage, shown with their own logos. Positions are computed here, at build time.
 const { lang = 'en' } = Astro.props as { lang?: Lang };
 const t = home[lang].network;
+const layers = t.layers;
+
+const W = 800, TOP = 90, GAP = 250;
+const H = TOP * 2 + GAP * (layers.length - 1);
+// what stands in each node, layer by layer: a logo file, or a small drawing for things that have no logo
+const marks = [
+  ['~M3 12c2.5-7 4.5-7 6 0s3.500 7 6 0 3.500-7 6 0', '~M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M4 17a8.500 8.500 0 1 1 16 0M12 15l4.500-6', '~M5 6h14M5 10.500h14M5 15h9M5 19.500h6'],
+  ['python', 'pandas', '~M4 6.500c0-4 16-4 16 0v11c0 4-16 4-16 0zM4 6.500c0 4 16 4 16 0M4 12c0 4 16 4 16 0', 'spark'],
+  ['sklearn', '~M12 4v5M12 9l-6 5M12 9l6 5M6 14v5M18 14v5M9.500 4h5M3.500 19.500h5M15.500 19.500h5', 'tensorflow', '~M3 18l5-6 4 3 5-9 4 4M3 21.500h18', '~M2.500 19c5 0 5.500-14 9.500-14s4.500 14 9.500 14'],
+  ['csharp', 'java', 'fastapi', 'langgraph', '~M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500l5 5M8 10.500h5'],
+  ['azure', 'docker', 'githubactions', 'postgresql', 'git'],
+  ['~M13.500 2.500L5 14h6l-1 7.500L19 10h-6.500z', '~M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6'],
+];
+const pos = layers.map((l, i) => l.nodes.map((label, j) => {
+  const n = l.nodes.length;
+  const span = Math.min(620, 150 * (n - 1));
+  return { label, mark: marks[i][j], x: W / 2 - span / 2 + (n > 1 ? (span * j) / (n - 1) : 0), y: TOP + i * GAP };
+}));
+const edges = pos.slice(0, -1).map((layer, i) => layer.flatMap((a) => pos[i + 1].map((b) => {
+  const my = (a.y + b.y) / 2;
+  return `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+})));
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="network" id="toolkit" aria-labelledby="net-title">
-  <div class="net-head">
-    <div class="section-label mono"><span id="net-title">{t.label}</span></div>
-    <h2 class="net-heading" data-split>{t.title} <em>{t.titleEm}</em></h2>
-  </div>
-  <div class="pipe" style={`--n:${t.layers.length}`}>
-    <span class="pipe-line" aria-hidden="true"><i class="pipe-lit"></i><i class="pipe-pulse"></i></span>
-    <ol class="pipe-stages">
-    {t.layers.map((l, i) => (
-      <li class="stage" style={`--k:${i};--s:var(--ramp-${i + 1})`}>
-        <span class="stage-dot" aria-hidden="true"></span>
-        <p class="stage-n mono">{pad(i + 1)} · {l.name}</p>
-        <h3>{l.title}</h3>
-        <p class="stage-body">{l.body}</p>
-        <ul class="stage-tools">{l.nodes.map((n) => <li>{n}</li>)}</ul>
-      </li>
-    ))}
-    </ol>
+  <div class="net-pin">
+    <div class="net-copy">
+      <div class="section-label mono"><span id="net-title">{t.label}</span><span class="net-count"><b>01</b> / {pad(layers.length)}</span></div>
+      <h2 class="net-heading">{t.title} <em>{t.titleEm}</em></h2>
+      <ol class="net-layers">
+        {layers.map((l, i) => (
+          <li class="net-layer" data-layer={i}>
+            <p class="mono">{t.layerWord} {pad(i + 1)} · {l.name}</p>
+            <h3>{l.title}</h3>
+            <p class="net-body">{l.body}</p>
+            <Tags tags={l.nodes} lang={lang} />
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="net-view" aria-hidden="true">
+      <svg class="net-svg" viewBox={`0 0 ${W} ${H}`} data-top={TOP} data-gap={GAP} data-w={W}>
+        {edges.map((group, i) => (
+          <g class="net-edges" data-gap={i}>
+            {group.map((d) => <path class="edge-base" d={d} />)}
+            {group.map((d) => <path class="edge-lit" d={d} pathLength="1" />)}
+          </g>
+        ))}
+        {pos.map((layer, i) => (
+          <g class="net-nodes" data-layer={i}>
+            <text class="layer-name" x="14" y={layer[0].y - 48}>{pad(i + 1)} {layers[i].name.toUpperCase()}</text>
+            {layer.map((p) => (
+              <g class="node" transform={`translate(${p.x} ${p.y})`} {...(hits(p.label) ? { 'data-find': p.label, 'data-re': pattern(p.label), 'data-cursor': home[lang].finder.where } : {})}>
+                <circle class="node-ring" r="38" />
+                <rect class="node-tile" x="-28" y="-28" width="56" height="56" rx="16" />
+                {p.mark.startsWith('~')
+                  ? <path class="node-glyph" transform="translate(-16.800 -16.800) scale(1.4)" d={p.mark.slice(1)} />
+                  : <image class="node-logo" href={`/images/brands/${p.mark}.svg`} x="-18" y="-18" width="36" height="36" />}
+                <text y="54">{p.label}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+    </div>
   </div>
 </section>

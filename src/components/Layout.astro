@@ -5,12 +5,14 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/site.css';
 import { localePath, type Lang } from '../i18n/content';
-interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[] }
-const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [] } = Astro.props;
+interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; /** id that must be on the page before it is first shown, so a page transition can find it */ expect?: string }
+const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [], expect } = Astro.props;
 // raise this when the share images change: LinkedIn, WhatsApp and Slack keep their own copy per address
 const ogVersion = '?v=3';
 const url = (l: Lang) => `https://rohitsuryaa.com${localePath(l, path)}`;
 const abs = (p: string) => `https://rohitsuryaa.com${p}`;
+// project pages are prepared as soon as the cursor rests on their link, so they open at once
+const speculation = { prerender: [{ where: { or: [{ href_matches: '/work/*' }, { href_matches: '/de/work/*' }] }, eagerness: 'moderate' }] };
 ---
 <!doctype html>
 <html lang={lang} class="no-js">
@@ -47,7 +49,10 @@ const abs = (p: string) => `https://rohitsuryaa.com${p}`;
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={abs(image + ogVersion)} />
   {schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })} />}
-  <script is:inline>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f6f4ef'}}catch(e){}</script>
+  <script is:inline>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch(e){}</script>
+  {expect && <link rel="expect" href={`#${expect}`} blocking="render" />}
+  <script is:inline src="/page-transition.js"></script>
+  <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
 </head>
 <body class={bodyClass}>
   <a class="skip" href="#main">{lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}</a>

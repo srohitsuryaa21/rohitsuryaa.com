@@ -1,0 +1,17 @@
+---
+// Tool tags with the tool's own logo. A tool that shows up elsewhere on the site is a button:
+// it opens the finder (Finder.astro) with every project, paper, certificate and job that names it.
+import { hits, pattern, toolIcon } from '../data/find';
+import { home, type Lang } from '../i18n/content';
+interface Props { tags: string[]; lang: Lang }
+const { tags, lang } = Astro.props;
+const t = home[lang].finder;
+const items = tags.map((tag) => ({ tag, icon: toolIcon(tag), n: hits(tag) }));
+---
+<ul class="tags">{items.map(({ tag, icon, n }) => (
+  <li class:list={[icon && 'has-logo', n > 0 && 'is-door']}>
+    {n > 0
+      ? <button type="button" data-find={tag} data-re={pattern(tag)} aria-haspopup="dialog" aria-label={`${tag}: ${t.where}`}>{icon && <img src={`/images/brands/${icon}.svg`} alt="" width="14" height="14" loading="lazy" />}{tag}</button>
+      : <>{icon && <img src={`/images/brands/${icon}.svg`} alt="" width="14" height="14" loading="lazy" />}{tag}</>}
+  </li>
+))}</ul>

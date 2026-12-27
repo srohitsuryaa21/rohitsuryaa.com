@@ -1,6 +1,9 @@
 ---
 import Layout from './Layout.astro';
 import Exhibit from './Exhibit.astro';
+import Logo from './Logo.astro';
+import Tags from './Tags.astro';
+import Finder from './Finder.astro';
 import StorySilverstone from './StorySilverstone.astro';
 import { projects, localize } from '../data/projects';
 import StoryWindmill from './stories/StoryWindmill.astro';
@@ -39,7 +42,7 @@ const demo = project.repo && `${site.demos}/${project.repo}/`;
 const path = `/work/${project.slug}/`;
 const pageUrl = `${origin}${localePath(lang, path)}`;
 ---
-<Layout lang={lang} title={`${project.short} | ${t.metaTitle}`} description={`${project.hook} ${project.description}`} path={path} bodyClass="case-page"
+<Layout expect="case-stage" lang={lang} title={`${project.short} | ${t.metaTitle}`} description={`${project.hook} ${project.description}`} path={path} bodyClass="case-page"
   type="article" image={`/og/work/${project.slug}-${lang}.jpg`} imageAlt={`${project.short}. ${project.hook}`}
   schema={[person(lang), caseStudy({ url: pageUrl, name: project.short, headline: `${project.short}: ${project.hook}`, description: project.description, image: `${origin}/og/work/${project.slug}-${lang}.jpg`, lang, keywords: project.tags, code: project.repo && `${site.github}/${project.repo}` }),
     breadcrumbs([[home[lang].nav.home.split(',')[0], `${origin}${localePath(lang, '/')}`], [t.all, `${origin}${localePath(lang, '/')}#work`], [project.short, pageUrl]])]}>
@@ -49,34 +52,38 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
   <nav aria-label="Primary">
     <a href={`${localePath(lang, '/')}#work`}>{t.all}</a>
     <a href={`${localePath(lang, '/')}#contact`} class="nav-cta">{t.contact}</a>
+    <button class="theme-switch find-open" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" aria-label={home[lang].finder.open} title={`${home[lang].finder.open} (Ctrl K)`}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M15.500 15.500l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
     <button class="theme-switch" type="button" data-theme-toggle data-to-light={home[lang].nav.toLight} data-to-dark={home[lang].nav.toDark} aria-label={home[lang].nav.toLight}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     <a class="lang-switch mono" href={localePath(other, path)} hreflang={other} lang={other} aria-label={home[lang].nav.switchLabel}>{home[lang].nav.switchText}</a>
   </nav>
 </header>
-<main id="main">
-  <section class="case-hero">
-    <canvas class="light-field" data-light="page" data-seed={index + 3} aria-hidden="true"></canvas>
-    <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
-    <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
-    <img class="app-logo case-logo" src={`/images/logos/${project.slug}.svg`} alt="" width="84" height="84" />
-    <h1>{first} <em>{rest.join(' ')}</em></h1>
-    <div class="case-sum">
-      <div>
-        <p>{project.description}</p>
-        {demo && <a class="pill-link accent case-demo" href={demo} target="_blank" rel="noopener">{t.demo} <span>↗</span></a>}
+<Finder lang={lang} base={localePath(lang, '/')} />
+<main id="main" style={`--c:${project.color}`}>
+  {/* the home page's stage grows into this card (page transition in Layout.astro) */}
+  <section class="case-stage" id="case-stage">
+    <div class="case-art"><Exhibit kind={project.art} /></div>
+    <div class="case-hero">
+      <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
+      <Logo slug={project.slug} size={84} class="case-logo" />
+      <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
+      <h1>{first} <em>{rest.join(' ')}</em></h1>
+      <div class="case-sum">
+        <div>
+          <p>{project.description}</p>
+          {demo && <a class="pill-link accent case-demo" href={demo} target="_blank" rel="noopener">{t.demo} <span>↗</span></a>}
+        </div>
+        <div class="case-side">
+          <p class="case-metric"><b>{project.metric}</b><small class="mono">{project.metricLabel}</small></p>
+          <Tags tags={project.tags} lang={lang} />
+        </div>
       </div>
-      <ul class="tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
     </div>
-    {Story && <a class="case-play" href="#story">
-      <span class="case-play-btn" aria-hidden="true">▶</span>
-      <span class="case-play-q">{q(project.hook)}</span>
-      <span class="case-play-meta mono"><b>{t.play}</b> · {project.scenes} {t.scenes} · {t.scroll} ↓</span>
-    </a>}
   </section>
-  <div class="case-art">
-    <Exhibit kind={project.art} />
-    <span class="panel-metric"><b>{project.metric}</b><small class="mono">{project.metricLabel}</small></span>
-  </div>
+  {Story && <a class="case-play" href="#story">
+    <span class="case-play-btn" aria-hidden="true">▶</span>
+    <span class="case-play-q">{q(project.hook)}</span>
+    <span class="case-play-meta mono"><b>{t.play}</b> · {project.scenes} {t.scenes} · {t.scroll} ↓</span>
+  </a>}
   {Story && <Story lang={lang} />}
   {project.slug === 'employee-attrition' && <AttritionDemo lang={lang} />}
   {(project.repo || project.doi) && <section class="case-body light" aria-label={project.short}>
@@ -86,9 +93,9 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
       {project.doi && <a class="pill-link ghost" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener">{t.paper} <span>↗</span></a>}
     </div>
   </section>}
-  <a class="next-case" href={localePath(lang, `/work/${next.slug}/`)}>
+  <a class="next-case" href={localePath(lang, `/work/${next.slug}/`)} style={`--c:${next.color}`}>
     <span class="mono">{t.next}</span>
-    <b><img class="app-logo" src={`/images/logos/${next.slug}.svg`} alt="" width="112" height="112" loading="lazy" />{next.short}<span>↗</span></b>
+    <b><span class="next-name"><Logo slug={next.slug} size={112} />{next.short}</span><span>↗</span></b>
     <em class="next-hook">{q(next.hook)}</em>
   </a>
 </main>
