@@ -1,6 +1,8 @@
 ---
-// Luxury concierge agent. Facts: README and tests of github.com/srohitsuryaa21/luxury-concierge-agent
-// (catalogue sizes are the project's illustrative catalogue). Real world: Moffatt v. Air Canada (2024), the $1 Tahoe (2023).
+// Vehicle Concierge, version 2 of the luxury concierge agent. Facts: README, tests and demo/answers.json (the Octavia
+// answer, recorded 27 Dec 2026) of github.com/srohitsuryaa21/luxury-concierge-agent. The guessed range is what the first
+// build of version 2 returned for the same question; the rejected sentence is a case from tests/test_prices.py.
+// Real world: Moffatt v. Air Canada (2024), the $1 Tahoe (2023).
 import ScrollStory, { type Step } from '../ScrollStory.astro';
 import type { Lang } from '../../i18n/content';
 interface Props { lang: Lang }
@@ -9,75 +11,116 @@ const src = [
   { label: 'Moffatt v. Air Canada, McCarthy Tétrault', url: 'https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot' },
   { label: 'The $1 Tahoe, The Autopian', url: 'https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/' },
 ];
+const v1 = [{ label: de ? 'Version 1 ausprobieren' : 'Try version 1', url: 'https://srohitsuryaa21.github.io/luxury-concierge-agent/v1/' }];
 const steps: Step[] = de ? [
-  { k: 'q', h: 'Ein Traumauto verkaufen. Nichts erfinden.', p: 'Ein KI Concierge für Luxusautos nach Maß, gestützt auf eine Katalogdatenbank.' },
-  { k: 'first', h: 'Das Modell ignorierte das Budget.', p: 'Eine Sonderanfertigung für 95.000 blieb drin, obwohl nur noch 65.000 übrig waren.' },
-  { k: 'insight', h: 'Das Modell schlägt vor. Code entscheidet.', p: 'Preise, Termine und Budgets setzt Python durch. Nie das Modell.' },
-  { k: 'flow', h: 'Fünf Schritte, eine Schleife.', p: 'Über dem Budget? Dann wird einmal neu konfiguriert.' },
-  { k: 'result', h: '20 Tests. 1,5 Sekunden. 0 Tokens.', p: 'Jede Regel wird offline geprüft.' },
+  { k: 'q', h: 'Jedes Auto. Jedes Land. Kein erfundener Preis.', p: 'Man nennt ein Auto, gibt eine Fahrgestellnummer ein oder beschreibt einfach, was es können muss.' },
+  { k: 'first', h: 'Mit jedem Auto kam das Raten zurück.', p: 'Version 1 kannte vier Modelle, und jeder Preis stand in der Datenbank. Für alle Autos gibt es keine freie Datenbank, also schätzte das Modell.', src: v1 },
+  { k: 'insight', h: 'Das Modell zitiert. Code prüft.', p: 'Claude darf einen Preis nur von einer Webseite zitieren. Ob er zählt, entscheidet Python.' },
+  { k: 'proof', h: 'Keine Quelle, kein Satz.', p: 'Steht die Zahl nicht im zitierten Text, fällt der Preis weg. Nennt der Rat einen anderen Betrag, wird der ganze Satz gelöscht.' },
+  { k: 'flow', h: 'Vorschläge müssen sich belegen lassen.', p: 'Schlägt Claude ein Auto vor, das in keinem Register steht, fliegt es raus. Danach hat Claude noch einen Versuch.' },
+  { k: 'result', h: 'Zwei Inserate. Eines passt ins Budget.', p: 'Ein Octavia RS von 2019 in Norwegen, 250.000 Kronen. Jeder Preis führt zu seiner Seite.' },
+  { k: 'tests', h: '49 Tests. 14 Szenarien. 0 Tokens.', p: 'Bei jeder Änderung werden die Regeln geprüft, ohne ein Modell aufzurufen.' },
   { k: 'real', h: 'Chatbots kosten Firmen echtes Geld.', p: 'Ein Tahoe für 1 Dollar, 2023. Air Canada haftete 2024 für ihren Chatbot.', src },
 ] : [
-  { k: 'q', h: 'Sell a dream car. Invent nothing.', p: 'An AI concierge for bespoke luxury cars, grounded in a catalogue database.' },
-  { k: 'first', h: 'The model ignored the budget.', p: 'A 95,000 commission stayed in with only 65,000 left.' },
-  { k: 'insight', h: 'The model proposes. Code decides.', p: 'Prices, dates and budgets are enforced in Python. Never by the model.' },
-  { k: 'flow', h: 'Five steps, one loop.', p: 'Over budget? It goes back and reconfigures, once.' },
-  { k: 'result', h: '20 tests. 1.5 seconds. 0 tokens.', p: 'Every rule is checked offline.' },
+  { k: 'q', h: 'Any car. Any country. No invented price.', p: 'Name a car, paste a VIN, or just describe the life it has to fit.' },
+  { k: 'first', h: 'Opening it to every car brought the guessing back.', p: 'Version 1 knew four models, and every price sat in its database. No free database does that for every car, so the model estimated.', src: v1 },
+  { k: 'insight', h: 'The model quotes. Code checks.', p: 'Claude may only quote a price from a web page. Python decides whether it counts.' },
+  { k: 'proof', h: 'No source, no sentence.', p: 'If the figure is not in the quoted text, the price is dropped. If the advice names any other amount, the whole sentence is deleted.' },
+  { k: 'flow', h: 'Suggestions have to check out.', p: 'If Claude suggests a car that no public record knows, it is thrown out. Claude gets one more try.' },
+  { k: 'result', h: 'Two adverts. One fits the budget.', p: 'A 2019 Octavia RS in Norway, with 250,000 kroner to spend. Every price links to its page.' },
+  { k: 'tests', h: '49 tests. 14 scenarios. 0 tokens.', p: 'The rules are checked on every change, without calling a model.' },
   { k: 'real', h: 'Chatbots have cost companies.', p: 'A $1 Tahoe in 2023. Air Canada held liable for its chatbot in 2024.', src },
 ];
 const n = (en: string, d: string) => (de ? d : en);
-const catalogue = de
-  ? [['4', 'Modelle'], ['20', 'Lackierungen'], ['14', 'Leder'], ['10', 'Hölzer'], ['8', 'Räder'], ['57', 'Optionen']]
-  : [['4', 'models'], ['20', 'paints'], ['14', 'leathers'], ['10', 'veneers'], ['8', 'wheels'], ['57', 'options']];
-const llm = de ? ['Versteht den Wunsch', 'Wählt aus dem Katalog', 'Fasst alles zusammen'] : ['Understands the brief', 'Picks from the catalogue', 'Writes the summary'];
-const py = de ? ['Preis', 'Lieferzeit', 'Budget', 'Neuer Versuch?'] : ['Price', 'Lead time', 'Budget fit', 'Retry or not'];
-const flow = de ? ['Wunsch', 'Wissen', 'Vorschlag', 'Werkzeuge', 'Antwort'] : ['Brief', 'Retrieve', 'Propose', 'Tools', 'Respond'];
-// budget scene: bars scaled so 100,000 = 330 px
-const by = (v: number) => 410 - (v / 100000) * 330;
+const read = de
+  ? [['Auto', 'Škoda Octavia RS, 2019'], ['Land', 'Norwegen'], ['Budget', '250.000 NOK']]
+  : [['Car', '2019 Škoda Octavia RS'], ['Country', 'Norway'], ['Budget', 'NOK 250,000']];
+const llm = de ? ['Versteht die Frage', 'Sucht und zitiert Preise', 'Schreibt den Rat'] : ['Understands the question', 'Finds and quotes prices', 'Writes the advice'];
+const py = de ? ['Steht es im Zitat?', 'Budget umrechnen', 'Sätze ohne Quelle löschen', 'Vertippte FIN erkennen'] : ['Is it in the quote?', 'Convert the budget', 'Delete unsourced sentences', 'Catch a mistyped VIN'];
+const flow = de ? ['Frage lesen', 'Autos vorschlagen', 'In Registern suchen', 'Preise zitieren', 'Rat prüfen'] : ['Read the question', 'Suggest cars', 'Look up records', 'Quote prices', 'Check the advice'];
+// result scene: bars scaled so NOK 300,000 = 330 px
+const by = (v: number) => 410 - (v / 300000) * 330;
 ---
 <ScrollStory steps={steps} label={de ? 'Die Geschichte' : 'The story'} sources={de ? 'Quellen' : 'Sources'}>
   <g data-show="q">
-    <text x="40" y="70" class="t-cap">{n('The catalogue database', 'Die Katalogdatenbank')}</text>
-    {catalogue.map(([v, l], i) => (
-      <g class="pop" style={`--i:${i}`}>
-        <rect x={40 + (i % 3) * 180} y={100 + Math.floor(i / 3) * 170} width="160" height="150" rx="14" class={i === 5 ? 'box hl' : 'box'} />
-        <text x={120 + (i % 3) * 180} y={185 + Math.floor(i / 3) * 170} class="t-big mid">{v}</text>
-        <text x={120 + (i % 3) * 180} y={218 + Math.floor(i / 3) * 170} class="t-cap mid">{l}</text>
+    <text x="40" y="66" class="t-cap">{n('The question', 'Die Frage')}</text>
+    <rect x="40" y="84" width="520" height="104" rx="16" class="box pop" />
+    <text x="64" y="128" class="t-lbl">{n('“2019 Skoda Octavia vRS, is it a good used buy', '„Octavia RS von 2019, ist das ein guter Kauf')}</text>
+    <text x="64" y="156" class="t-lbl">{n('in Norway? I have 250 000 kr.”', 'in Norwegen? Ich habe 250 000 kr.“')}</text>
+    <text x="40" y="236" class="t-cap">{n('What it understood', 'Was verstanden wurde')}</text>
+    {read.map(([k, v], i) => (
+      <g class="pop" style={`--i:${i + 2}`}>
+        <rect x="40" y={254 + i * 62} width="520" height="50" rx="12" class="box hl" />
+        <text x="64" y={284 + i * 62} class="t-cap">{k}</text>
+        <text x="536" y={285 + i * 62} class="t-lbl" text-anchor="end">{v}</text>
       </g>
     ))}
   </g>
 
   <g data-show="first">
-    <line x1="40" x2="560" y1={by(65000)} y2={by(65000)} class="ln hl" />
-    <text x="40" y={by(65000) - 14} class="t-lbl t-hl">{n('Budget left: 65,000', 'Budget übrig: 65.000')}</text>
-    <rect x="330" y={by(95000)} width="200" height={410 - by(95000)} rx="10" class="bar grow-y" />
-    <rect x="330" y={by(95000)} width="200" height={by(65000) - by(95000)} rx="10" class="bar bad grow-y" style="--i:3" />
-    <text x="430" y={by(95000) - 16} class="t-mid mid t-bad">{n('95,000', '95.000')}</text>
-    <text x="430" y="440" class="t-cap mid">{n('Commission kept by the model', 'Vom Modell behalten')}</text>
+    <rect x="40" y="70" width="240" height="320" rx="16" class="box pop" />
+    <text x="160" y="110" class="t-cap mid">Version 1</text>
+    <text x="160" y="220" class="t-huge mid">4</text>
+    <text x="160" y="262" class="t-lbl mid">{n('models', 'Modelle')}</text>
+    <text x="160" y="346" class="t-cap mid">{n('price: database', 'Preis: Datenbank')}</text>
+    <rect x="320" y="70" width="240" height="320" rx="16" class="box pop" style="--i:1" />
+    <text x="440" y="110" class="t-cap mid">{n('Any car, first try', 'Erster Versuch')}</text>
+    <text x="440" y="186" class="t-mid mid t-bad">{n('210,000', '210.000')}</text>
+    <text x="440" y="216" class="t-cap mid">{n('to', 'bis')}</text>
+    <text x="440" y="252" class="t-mid mid t-bad">{n('300,000', '300.000')}</text>
+    <text x="440" y="282" class="t-lbl mid">{n('kroner', 'Kronen')}</text>
+    <text x="440" y="346" class="t-cap mid t-bad">{n('source: none', 'Quelle: keine')}</text>
   </g>
 
   <g data-show="insight">
-    <text x="150" y="70" class="t-cap mid">{n('The model', 'Das Modell')}</text>
+    <text x="150" y="70" class="t-cap mid">Claude</text>
     <text x="450" y="70" class="t-cap mid t-hl">Python</text>
     {llm.map((t, i) => <g class="pop" style={`--i:${i}`}><rect x="30" y={96 + i * 84} width="240" height="64" rx="12" class="box" /><text x="150" y={134 + i * 84} class="t-lbl mid">{t}</text></g>)}
     {py.map((t, i) => <g class="pop" style={`--i:${i + 3}`}><rect x="330" y={96 + i * 84} width="240" height="64" rx="12" class="box hl" /><text x="450" y={134 + i * 84} class="t-lbl mid">{t}</text></g>)}
-    <text x="450" y="452" class="t-cap mid">{n('no path from the model to a price', 'kein Weg vom Modell zum Preis')}</text>
+  </g>
+
+  <g data-show="proof">
+    <text x="40" y="46" class="t-cap">{n('Claude found', 'Claude fand')}</text>
+    <text x="40" y="84" class="t-mid">285 990 kr</text>
+    <text x="40" y="122" class="t-cap">{n('The quoted advert', 'Das zitierte Inserat')}</text>
+    <rect x="40" y="136" width="520" height="56" rx="12" class="box hl pop" />
+    <text x="64" y="170" class="t-lbl">2019 · 97 335 km · Bensin · Automat <tspan class="t-hl">285 990</tspan></text>
+    <text x="560" y="84" text-anchor="end" class="t-lbl t-hl">{n('in the quote: shown', 'im Zitat: wird gezeigt')}</text>
+    <line x1="40" x2="560" y1="232" y2="232" class="ln" />
+    <text x="40" y="276" class="t-cap">{n('A sentence from the tests', 'Ein Satz aus den Tests')}</text>
+    <rect x="40" y="290" width="520" height="56" rx="12" class="box pop" style="--i:3" />
+    <text x="64" y="324" class="t-lbl t-dim">“New ones cost 450 000 kr.”</text>
+    <line x1="58" x2="292" y1="319" y2="319" class="ln draw" pathLength="1" style="stroke:var(--bad);stroke-width:3" />
+    <text x="560" y="388" text-anchor="end" class="t-lbl t-bad">{n('in no quote: deleted', 'in keinem Zitat: gelöscht')}</text>
   </g>
 
   <g data-show="flow">
     {flow.map((t, i) => (
       <g class="pop" style={`--i:${i}`}>
-        <rect x="190" y={40 + i * 82} width="220" height="56" rx="12" class={i === 2 || i === 3 ? 'box hl' : 'box'} />
+        <rect x="180" y={40 + i * 82} width="240" height="56" rx="12" class={i === 3 || i === 4 ? 'box hl' : 'box'} />
         <text x="300" y={74 + i * 82} class="t-lbl mid">{t}</text>
         {i < 4 && <line x1="300" x2="300" y1={98 + i * 82} y2={118 + i * 82} class="arrow" />}
       </g>
     ))}
-    <path d="M410 314 C 520 314, 520 232, 412 232" class="arrow draw" pathLength="1" />
-    <text x="500" y="250" class="t-cap">{n('over budget', 'zu teuer')}</text>
-    <text x="500" y="270" class="t-cap">{n('once', 'einmal')}</text>
+    <path d="M420 232 C 510 232, 510 150, 422 150" class="arrow draw" pathLength="1" />
+    <text x="500" y="186" class="t-cap">{n('no record:', 'unbelegt:')}</text>
+    <text x="500" y="206" class="t-cap">{n('try once', 'noch mal')}</text>
   </g>
 
   <g data-show="result">
-    {[['20', n('scenario tests', 'Testszenarien')], [n('1.5 s', '1,5 s'), n('to run', 'Laufzeit')], ['0', n('tokens spent', 'Tokens verbraucht')]].map(([v, l], i) => (
+    <rect x="100" y={by(199900)} width="170" height={410 - by(199900)} rx="10" class="bar hl grow-y" />
+    <rect x="330" y={by(285990)} width="170" height={410 - by(285990)} rx="10" class="bar grow-y" style="--i:2" />
+    <line x1="40" x2="560" y1={by(250000)} y2={by(250000)} class="ln hl" />
+    <text x="40" y={by(250000) - 14} class="t-lbl t-hl">{n('Budget: 250,000', 'Budget: 250.000')}</text>
+    <text x="185" y={by(199900) + 40} class="t-mid mid" style="fill:var(--ink)">{n('199,900', '199.900')}</text>
+    <text x="415" y={by(285990) - 14} class="t-mid mid">{n('285,990', '285.990')}</text>
+    <text x="185" y="434" class="t-cap mid">{n('170,000 km', '170.000 km')}</text>
+    <text x="415" y="434" class="t-cap mid">{n('97,335 km', '97.335 km')}</text>
+    <text x="300" y="456" class="t-cap mid">{n('Asking prices in NOK, finn.no, 27 Dec 2026', 'Angebotspreise in NOK, finn.no, 27.12.2026')}</text>
+  </g>
+
+  <g data-show="tests">
+    {[['49', n('automated tests', 'automatisierte Tests')], ['14', n('whole questions, offline', 'ganze Fragen, offline')], ['0', n('tokens spent', 'Tokens verbraucht')]].map(([v, l], i) => (
       <g class="pop" style={`--i:${i}`}>
         <text x="300" y={130 + i * 130} class="t-huge mid">{v}</text>
         <text x="300" y={162 + i * 130} class="t-cap mid">{l}</text>

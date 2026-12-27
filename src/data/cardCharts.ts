@@ -59,12 +59,10 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
       ] },
     ],
     'luxury-concierge': [
-      { kind: 'cols', h: n('The model ignored the budget.', 'Das Modell ignorierte das Budget.'), note: n('A 95,000 commission stayed in with 65,000 left', 'Eine Sonderanfertigung für 95.000 blieb drin, bei 65.000 Budget'), max: 95000, rows: [
-        { l: n('Budget left', 'Budget übrig'), v: 65000, d: n('65,000', '65.000'), tone: 'hl' },
-        { l: n('Commission kept', 'Sonderanfertigung'), v: 95000, d: n('95,000', '95.000'), tone: 'bad' },
-      ] },
-      { kind: 'stats', h: n('Every rule is checked offline.', 'Jede Regel wird offline geprüft.'), note: n('Prices, dates and budgets are enforced in Python', 'Preise, Termine und Budgets setzt Python durch'), rows: [
-        { v: '20', l: n('tests', 'Tests') }, { v: n('1.5 s', '1,5 s'), l: n('to run', 'Laufzeit') }, { v: '0', l: n('tokens', 'Tokens') },
+      { kind: 'range', h: n('From memory, it guessed.', 'Aus dem Gedächtnis wurde geraten.'), note: n('A used Octavia RS in Norway, in kroner', 'Ein gebrauchter Octavia RS in Norwegen, in Kronen'), lo: n('210,000', '210.000'), hi: n('300,000', '300.000'), mid: n('no source', 'keine Quelle'), at: .5 },
+      { kind: 'cols', h: n('Now it quotes real adverts.', 'Jetzt zitiert es echte Inserate.'), note: n('Asking prices on finn.no · budget 250,000 kroner', 'Angebotspreise auf finn.no · Budget 250.000 Kronen'), max: 285990, rows: [
+        { l: n('Within budget', 'Im Budget'), v: 199900, d: n('199,900', '199.900'), tone: 'hl' },
+        { l: n('Over budget', 'Über Budget'), v: 285990, d: n('285,990', '285.990') },
       ] },
     ],
     'airline-analytics': [
