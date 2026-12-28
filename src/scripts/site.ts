@@ -474,6 +474,11 @@ function initMotion() {
       // when the page has loaded, the browser jumps to #work once more: land again right after it, unless the visitor moved on
       const show = () => requestAnimationFrame(() => { land(); root.classList.remove('returning'); });
       if (document.readyState === 'complete') show(); else addEventListener('load', () => setTimeout(show), { once: true });
+      // Safari jumps there again even later: hold the place until the visitor does something, two seconds at most
+      const hold = new AbortController(), { signal } = hold;
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => addEventListener(name, () => hold.abort(), { passive: true, signal }));
+      addEventListener('scroll', () => { const y = workPosition(back); if (y !== null && Math.abs(scrollY - y) > 2) land(); }, { passive: true, signal });
+      setTimeout(() => hold.abort(), 2000);
     }
     keepPlace(lenis);
     watchHeight();

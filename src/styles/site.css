@@ -282,7 +282,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 /* low or narrow windows: the logos alone, so the screen in front stays large */
 @media (max-height:740px),(max-width:1179px){.work-list b{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.work-list a{padding-block:4px 6px}}
 /* the button of the assistant sits at the bottom here: leave it a row of its own */
-@media (min-width:900px) and (max-width:1099px){.motion-h .work-pin{padding-bottom:74px}}
+@media (min-width:900px) and (max-width:1239px){.motion-h .work-pin{padding-bottom:74px}}
 /* ───────── Stories, not case studies ─────────
    The project in front plays its story in the preview screen: one reel segment per scene,
    the question, the problem, two charts, what came of it. Tap the sides to step, hold to pause. */
@@ -990,6 +990,7 @@ main{transition:opacity .35s var(--ease)}
 .finder-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 18px;scrollbar-width:thin;scrollbar-color:rgb(var(--wr) / .2) transparent}
 .finder-list h3{padding:14px 10px 6px;color:var(--fg-dim);font-weight:450}
 .finder-list a:not(.finder-none a){display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;padding:8px 10px;border-radius:14px;transition:background .2s}
+.finder:focus,.finder:focus-visible{outline:none}
 .finder-list li a:is(:hover,:focus-visible){background:rgb(var(--wr) / .08)}
 .finder-list [hidden]{display:none}
 .finder-logo .app-logo{width:44px;height:44px}
@@ -1021,7 +1022,7 @@ body:has(.finder[open]) .cursor{opacity:0}
 .is-scrolled~.ask-dock{top:6px}
 /* the assistant is not live yet */
 .ask-soon{position:absolute;right:16px;top:-9px;padding:3px 8px;border-radius:99px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px rgb(var(--pr) / .35);font:600 10px/1.2 var(--mono);letter-spacing:.06em}
-@media (min-width:1100px){.ask-dock .ask-soon{top:auto;bottom:-9px}}
+@media (min-width:1240px){.ask-dock .ask-soon{top:auto;bottom:-9px}}
 .ask-build{display:flex;align-items:center;gap:13px;margin:0 22px 16px;padding:11px 16px 11px 11px;border-radius:16px;background:rgb(var(--wr) / .07);color:var(--fg-2);font-size:14.5px;line-height:1.4}
 .ask-build b{color:var(--paper);font-weight:650}
 .ask-build .ask-rs{width:34px;height:34px;font-size:15px}
@@ -1030,7 +1031,7 @@ body:has(.finder[open]) .cursor{opacity:0}
 .ask-dock .ask-rs{width:34px;height:34px;font-size:15px}
 .ask-dock:hover{box-shadow:0 0 0 6px rgb(255 77 31 / .4)}
 .site-header:has(~.ask-dock) .header-role{visibility:hidden}
-@media (max-width:1099px){.ask-dock,.is-scrolled~.ask-dock{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:1239px){.ask-dock,.is-scrolled~.ask-dock{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 /* small screens: in the corner, and out of the way while you read on, like the top bar */
 @media (max-width:899px){
   .ask-dock,.ask-dock.is-on{left:auto;right:16px;transform:none}
