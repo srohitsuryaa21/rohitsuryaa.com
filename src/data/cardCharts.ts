@@ -42,9 +42,9 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
         { l: 'XGBoost', v: 1.38, d: n('1.38%', '1,38 %') },
         { l: n('XGBoost + correction', 'XGBoost + Korrektur'), v: 1.11, d: n('1.11%', '1,11 %'), tone: 'hl' },
       ] },
-      { kind: 'cols', h: n('+21% energy.', '+21 % Energie.'), note: n('kWh, sample day (paper)', 'kWh, Beispieltag (Paper)'), max: 1019.41, rows: [
-        { l: n('Before', 'Vorher'), v: 841.54, d: n('841.54', '841,54') },
-        { l: n('After', 'Nachher'), v: 1019.41, d: n('1,019.41', '1.019,41'), tone: 'hl' },
+      { kind: 'cols', h: n('8.6% → 2.3%.', '8,6 % → 2,3 %.'), note: n('Pitch error in the published paper', 'Fehler beim Blattwinkel im Paper'), max: 8.6, rows: [
+        { l: n('Before', 'Vorher'), v: 8.6, d: n('8.6%', '8,6 %') },
+        { l: n('After', 'Nachher'), v: 2.3, d: n('2.3%', '2,3 %'), tone: 'hl' },
       ] },
     ],
     'supply-chain-intelligence': [
