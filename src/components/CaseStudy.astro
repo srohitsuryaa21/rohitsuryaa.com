@@ -52,7 +52,6 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
   <nav aria-label="Primary">
     <a href={`${localePath(lang, '/')}#work`}>{t.all}</a>
     <a href={`${localePath(lang, '/')}#contact`} class="nav-cta">{t.contact}</a>
-    <button class="theme-switch find-open" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" aria-label={home[lang].finder.open} title={`${home[lang].finder.open} (Ctrl K)`}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M15.500 15.500l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
     <button class="theme-switch" type="button" data-theme-toggle data-to-light={home[lang].nav.toLight} data-to-dark={home[lang].nav.toDark} aria-label={home[lang].nav.toLight}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     <a class="lang-switch mono" href={localePath(other, path)} hreflang={other} lang={other} aria-label={home[lang].nav.switchLabel}>{home[lang].nav.switchText}</a>
   </nav>

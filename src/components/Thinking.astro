@@ -1,0 +1,26 @@
+---
+// How I think: three rules, each with its proof drawn by the same dots (scripts/thinking.ts).
+// Everything the dots show is also said in the text, so the canvas is decoration for screen readers.
+import { projects } from '../data/projects';
+import { home, localePath, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang].principles;
+const short = (slug: string) => projects.find((p) => p.slug === slug)?.short;
+---
+<section class="think light holds" aria-labelledby="principles-title">
+  <div class="hold">
+  <div class="section-label mono"><h2 id="principles-title">{t.label}</h2><span>{t.aside}</span></div>
+  <canvas aria-hidden="true" data-words={JSON.stringify(t.scenes)}></canvas>
+  <div class="rules">
+    {t.items.map((p) => (
+      <article class="rule">
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+        <p class="rule-proof">{p.proof}</p>
+        <a class="mono" href={localePath(lang, `/work/${p.slug}/`)}>{short(p.slug)} →</a>
+      </article>
+    ))}
+  </div>
+  </div>
+</section>

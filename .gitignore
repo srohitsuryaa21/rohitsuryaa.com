@@ -24,3 +24,8 @@ desktop.ini
 
 # superseded design iterations, old notes and old résumé PDFs (kept locally only)
 archive/
+
+# the assistant's key and its local index
+.dev.vars
+.wrangler/
+ask/index/local.json

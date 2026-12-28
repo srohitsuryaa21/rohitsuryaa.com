@@ -12,6 +12,11 @@ export const site = {
   cvDe: '/resumes/Rohit-Suryaa-Saravanan-CV-DE.pdf',
 };
 
+/** Address of the answer server. Until there is one the assistant says that it is still being built: the reasons and the
+    finder work, typed questions are not sent anywhere. */
+export const askUrl: string = import.meta.env.PUBLIC_ASK_URL ?? '';
+export const askSoon = !askUrl;
+
 /** Path of the same page in another language. */
 export const localePath = (lang: Lang, path = '/') => (lang === 'en' ? path : `/de${path}`);
 
@@ -21,15 +26,22 @@ export const home = {
     description: 'Software developer and data scientist in Fulda, Germany. Backends, data pipelines, machine learning and AI agents, with thirteen projects told as interactive stories.',
     role: 'Software developer & data scientist',
     loaderWords: ['Code', 'Data', 'Models', 'Systems'],
-    nav: { cv: 'CV', work: 'Work', about: 'Who am I', experience: 'Experience', contact: 'Contact', home: 'Rohit Suryaa, back to top', switchLabel: 'Deutsch', switchText: 'DE', toLight: 'Switch to white mode', toDark: 'Switch to dark mode' },
+    nav: { work: 'Work', about: 'Who am I', experience: 'Experience', contact: 'Contact', home: 'Rohit Suryaa, back to top', switchLabel: 'Deutsch', switchText: 'DE', toLight: 'Switch to white mode', toDark: 'Switch to dark mode' },
     hero: {
       sr: 'Rohit Suryaa Saravanan. I turn raw data into forecasts, AI agents, APIs, pipelines and decisions people trust.',
       before: 'I turn raw data', mid: 'into', after: 'people trust.',
-      words: ['forecasts', 'AI agents', 'APIs', 'pipelines', 'decisions'],
-      sub: 'Software developer & data scientist · Fulda, Germany',
+      // the flap board: word, the project behind it, why it exists, and two details worth knowing. All from the case studies.
+      board: [
+        { word: 'Forecasts', slug: 'supply-chain-intelligence', ask: 'Why did you build a demand forecast?', why: 'Order data sat in many tables, so nobody could see demand, delivery and seller risk in one place.', facts: ['I bet on machine learning. XGBoost lost, even to “same as last week”.', 'With only 86 weeks of history, a classic SARIMA model beat them all.'], value: '18.5%', unit: 'forecast error' },
+        { word: 'AI agents', slug: 'luxury-concierge', ask: 'Why did you build a car adviser?', why: 'Ask a chatbot what a used car costs and it may give you a confident number from memory.', facts: ['Claude may only quote a price from a web page. Python checks the quote.', 'If a figure is not in the source, the whole sentence is deleted.'], value: '49', unit: 'automated tests' },
+        { word: 'APIs', slug: 'finguard-payops', ask: 'Why did you build a payment platform?', why: 'Payment teams in the EU need systems they can audit and control, not just a list of transactions.', facts: ['Seven rules add up risk points, and each one is a reason you can read.', '€8,500 to a new recipient by an unverified customer goes to a person first.'], value: '85', unit: 'risk points for that payment' },
+        { word: 'Pipelines', slug: 'aviation-delay-ontology', ask: 'Why did you build a flight delay pipeline?', why: 'Raw flight records answer nothing. They first need a clean model that people can query.', facts: ['Every flight is linked to its airport, so every question becomes a filter.', 'O’Hare averaged 21.1 minutes of delay, Atlanta 13.6.'], value: '63,029', unit: 'flights in June 2018' },
+        { word: 'Decisions', slug: 'jumo-laser-trimming', ask: 'Why did your team build a laser model?', why: 'The laser has to be set before the steps that shift a sensor’s resistance. Someone must predict that shift.', facts: ['The first model looked brilliant, but on the wrong target. We went back.', 'Every recommendation is saved with its inputs, and the operator decides.'], value: '99.63%', unit: 'within ±0.1 tolerance' },
+      ],
+      name: 'Rohit Suryaa Saravanan', sub: 'Software developer & data scientist · Fulda, Germany',
       open: 'Open to opportunities',
       ctaWork: 'See the work', ctaContact: 'Get in touch',
-      scroll: 'Scroll ↓', found: 'Signal found.',
+      scroll: 'Scroll ↓',
     },
     about: {
       label: 'Who am I?', aside: 'Engineer by training. Researcher by habit.',
@@ -45,6 +57,22 @@ export const home = {
       cv: [{ label: 'Résumé (English)', href: site.cvEn, lang: 'en' }, { label: 'Lebenslauf (Deutsch)', href: site.cvDe, lang: 'de' }],
     },
     finder: { title: 'Find something', open: 'Find a skill or project', placeholder: 'Python, forecasting, SQL …', close: 'Close', tools: 'Tools', where: 'where I used it', one: 'place', many: 'places', all: 'Pick a tool, or type anything.', groups: ['Projects', 'Papers', 'Certificates', 'Work and study'], none: 'Nothing here names that yet.', ask: 'Ask me directly →' },
+    // the assistant (src/scripts/ask.ts)
+    ask: {
+      soon: { tag: 'Soon', title: 'My AI is still being built.', body: 'Soon you can ask it anything about my work. Until then, these answers are in my own words.', placeholder: 'Type a tool or a project …' },
+      dock: 'Ask my AI about me', openLong: 'Ask about my work, or find a project', bar: 'Ask my AI anything about me', barGo: 'Ask my AI', why: 'Ask why I built it', own: 'In my own words, taken from the case study on this site.',
+      placeholder: 'Ask a question, or type a tool …', again: 'Ask something else …', label: 'Ask the assistant', enter: 'Enter',
+      try: 'Employers often ask', examples: ['Has Rohit used SQL at work?', 'How well does Rohit speak German?', 'What was Rohit’s own part in the JUMO project?', 'Which projects use AI agents?'],
+      browse: 'Or pick a tool', back: '← All projects and tools', searching: 'Searching my site, CV and code …', reading: 'Reading {n} passages …',
+      sources: 'Where this comes from', also: 'These pages may help', kinds: { project: 'Project on this site', paper: 'IEEE paper', certificate: 'Certificate', job: 'CV', cv: 'CV', about: 'On this site', readme: 'Code on GitHub', fact: 'From Rohit' },
+      note: 'Written by an AI from my site, CV and READMEs. It can be wrong, so check the sources. Your question goes to Claude by Anthropic, and this site does not save it.',
+      states: {
+        unknown: 'My site does not say. Please ask me directly, I am happy to answer.', offtopic: 'I can only answer questions about Rohit and Rohit’s work.',
+        withdrawn: 'I could not back that answer up with a source, so I am not showing it. Please ask me directly.', busy: 'Too many questions right now. Please try again in a minute.',
+        error: 'The assistant is not answering right now.', nokey: 'The assistant is taking a break.', many: 'That was a lot of questions. Please try again later, or write to me.',
+      },
+      write: 'Write to me →',
+    },
     statsMore: 'The story',
     stats: [
       { value: 96, suffix: '%', label: 'Prediction accuracy', note: 'Windmill pitch model, IEEE 2023', why: 'Pitch error fell from 8.6% to 2.3%.' },
@@ -58,11 +86,13 @@ export const home = {
       index: 'Project index', cursor: 'Play ▶', play: 'Play the story', demo: 'Live demo', tiles: ['The project', 'The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
     },
     principles: {
-      label: 'How I think', aside: 'Three rules, with proof', usual: 'The usual answer', mine: 'What I show instead',
+      label: 'How I think', aside: 'Three rules, with proof',
+      // the words next to the dots, scene by scene (scripts/thinking.ts)
+      scenes: [['67 leaving customers reached', '300 calls in total', '140 not reached'], ['Requests', 'One API', 'Versioned model', 'Audit log'], ['Average booking rate', 'Top tenth: 3 times that']],
       items: [
-        { title: 'Measure the outcome.', body: 'A model only matters if it improves a decision.', usual: 'The model is 93.1% accurate.', proof: 'With 300 calls, it reaches 67 of the 207 customers who leave.', slug: 'powerco-churn' },
-        { title: 'Build for production.', body: 'Clean APIs and readable logs. The boring parts earn trust.', usual: 'It works in my notebook.', proof: 'An API, versioned models and an audit log an operator can check.', slug: 'jumo-laser-trimming' },
-        { title: 'Explain it simply.', body: 'If the team cannot follow it, it is not finished.', usual: 'A ROC AUC of 0.798.', proof: 'The top tenth books three times as often as the average.', slug: 'airline-analytics' },
+        { title: 'Measure the outcome.', body: 'A model only matters if it improves a decision.', proof: 'With 300 calls, it reaches 67 of the 207 customers who leave.', slug: 'powerco-churn' },
+        { title: 'Build for production.', body: 'Clean APIs and readable logs. The boring parts earn trust.', proof: 'An API, versioned models and an audit log an operator can check.', slug: 'jumo-laser-trimming' },
+        { title: 'Explain it simply.', body: 'If the team cannot follow it, it is not finished.', proof: 'The top tenth books three times as often as the average.', slug: 'airline-analytics' },
       ],
     },
     experience: {
@@ -73,12 +103,11 @@ export const home = {
         { when: '2025 to now', what: 'MSc Data Science', where: 'Hochschule Fulda · Germany', stop: 'Fulda', body: 'Statistics, ML and data engineering. Most projects here grew from it.', tags: [] as string[] },
       ],
       papersLabel: 'Research', papersTitle: 'Published twice.', papersEm: 'Both with IEEE.', papersRead: 'Read the paper', papersCase: 'See the project',
+      // the titles exactly as published, in both languages
       papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
-      more: 'More coming',
-      leg: 'Leg', years: 'Years', status: 'Status', done: 'Completed', now: 'Now', next: 'Next stop', nextVal: 'Your team',
     },
     // the certificates themselves live in src/data/certs.ts
-    certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:' },
+    certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:', count: ['certificate', 'certificates'] },
     contact: {
       label: 'Say hello', aside: 'Software, backend, data and ML roles. Germany or remote.',
       kicker: 'Have a problem worth solving?', title: 'Let’s build something', titleEm: 'worth using.',
@@ -104,15 +133,21 @@ export const home = {
     description: 'Softwareentwickler und Data Scientist in Fulda. Backends, Datenpipelines, Machine Learning und Agentensysteme, mit dreizehn Projekten als interaktive Stories.',
     role: 'Softwareentwickler & Data Scientist',
     loaderWords: ['Code', 'Daten', 'Modelle', 'Systeme'],
-    nav: { cv: 'Lebenslauf', work: 'Projekte', about: 'Wer bin ich', experience: 'Erfahrung', contact: 'Kontakt', home: 'Rohit Suryaa, nach oben', switchLabel: 'English', switchText: 'EN', toLight: 'Zum hellen Modus wechseln', toDark: 'Zum dunklen Modus wechseln' },
+    nav: { work: 'Projekte', about: 'Wer bin ich', experience: 'Erfahrung', contact: 'Kontakt', home: 'Rohit Suryaa, nach oben', switchLabel: 'English', switchText: 'EN', toLight: 'Zum hellen Modus wechseln', toDark: 'Zum dunklen Modus wechseln' },
     hero: {
-      sr: 'Rohit Suryaa Saravanan. Ich mache aus Rohdaten Prognosen, Agenten, APIs, Pipelines und Entscheidungen, denen man vertraut.',
+      sr: 'Rohit Suryaa Saravanan. Ich mache aus Rohdaten Prognosen, Agenten, APIs, Pipelines und Antworten, denen man vertraut.',
       before: 'Ich mache Rohdaten', mid: 'zu', after: 'denen man vertraut.',
-      words: ['Prognosen,', 'Agenten,', 'APIs,', 'Pipelines,', 'Entscheidungen,'],
-      sub: 'Softwareentwickler & Data Scientist · Fulda',
+      board: [
+        { word: 'Prognosen', slug: 'supply-chain-intelligence', ask: 'Warum haben Sie eine Bedarfsprognose gebaut?', why: 'Die Bestelldaten lagen in vielen Tabellen. Niemand sah Nachfrage, Lieferung und Verkäuferrisiko an einem Ort.', facts: ['Ich habe auf Machine Learning gesetzt. XGBoost verlor sogar gegen „wie letzte Woche“.', 'Bei nur 86 Wochen Daten schlug ein klassisches SARIMA Modell alle anderen.'], value: '18,5 %', unit: 'Prognosefehler' },
+        { word: 'Agenten', slug: 'luxury-concierge', ask: 'Warum haben Sie einen Autoberater gebaut?', why: 'Fragt man einen Chatbot nach dem Preis eines Gebrauchtwagens, nennt er oft überzeugt eine Zahl aus dem Gedächtnis.', facts: ['Claude darf Preise nur von Webseiten zitieren. Python prüft das Zitat.', 'Steht eine Zahl nicht in der Quelle, wird der ganze Satz gelöscht.'], value: '49', unit: 'automatische Tests' },
+        { word: 'APIs', slug: 'finguard-payops', ask: 'Warum haben Sie eine Zahlungsplattform gebaut?', why: 'Zahlungsteams in der EU brauchen Systeme, die sie prüfen und steuern können, nicht nur eine Liste von Buchungen.', facts: ['Sieben Regeln vergeben Risikopunkte, und jede ist ein lesbarer Grund.', '8.500 € an einen neuen Empfänger von einem nicht geprüften Kunden sieht zuerst ein Mensch.'], value: '85', unit: 'Risikopunkte für diese Zahlung' },
+        { word: 'Pipelines', slug: 'aviation-delay-ontology', ask: 'Warum haben Sie eine Pipeline für Flüge gebaut?', why: 'Rohe Flugdaten beantworten nichts. Zuerst brauchen sie ein sauberes Modell, das man abfragen kann.', facts: ['Jeder Flug ist mit seinem Flughafen verknüpft, so wird jede Frage zum Filter.', 'O’Hare kam im Schnitt auf 21,1 Minuten Verspätung, Atlanta auf 13,6.'], value: '63.029', unit: 'Flüge im Juni 2018' },
+        { word: 'Antworten', slug: 'jumo-laser-trimming', ask: 'Warum hat Ihr Team ein Lasermodell gebaut?', why: 'Der Laser wird eingestellt, bevor weitere Schritte den Widerstand des Sensors verschieben. Das muss man vorhersagen.', facts: ['Das erste Modell sah brillant aus, aber mit dem falschen Ziel. Wir gingen zurück.', 'Jede Empfehlung wird mit ihren Eingaben gespeichert, und der Mensch entscheidet.'], value: '99,63 %', unit: 'innerhalb der Toleranz ±0,1' },
+      ],
+      name: 'Rohit Suryaa Saravanan', sub: 'Softwareentwickler & Data Scientist · Fulda',
       open: 'Offen für neue Aufgaben',
       ctaWork: 'Projekte ansehen', ctaContact: 'Kontakt aufnehmen',
-      scroll: 'Scrollen ↓', found: 'Signal gefunden.',
+      scroll: 'Scrollen ↓',
     },
     about: {
       label: 'Wer bin ich?', aside: 'Informatiker von Haus aus. Forscher aus Gewohnheit.',
@@ -128,6 +163,21 @@ export const home = {
       cv: [{ label: 'Lebenslauf (Deutsch)', href: site.cvDe, lang: 'de' }, { label: 'Résumé (English)', href: site.cvEn, lang: 'en' }],
     },
     finder: { title: 'Etwas finden', open: 'Skill oder Projekt finden', placeholder: 'Python, Prognose, SQL …', close: 'Schließen', tools: 'Tools', where: 'wo ich es benutzt habe', one: 'Treffer', many: 'Treffer', all: 'Wähle ein Tool oder tippe etwas ein.', groups: ['Projekte', 'Veröffentlichungen', 'Zertifikate', 'Beruf und Studium'], none: 'Dazu steht hier noch nichts.', ask: 'Frag mich direkt →' },
+    ask: {
+      soon: { tag: 'Bald', title: 'Meine KI ist noch in Arbeit.', body: 'Bald können Sie ihr jede Frage zu meiner Arbeit stellen. Bis dahin stehen hier Antworten in meinen eigenen Worten.', placeholder: 'Tool oder Projekt eintippen …' },
+      dock: 'Fragen Sie meine KI', openLong: 'Etwas fragen oder ein Projekt finden', bar: 'Fragen Sie meine KI alles über mich', barGo: 'KI fragen', why: 'Fragen, warum ich es gebaut habe', own: 'In meinen eigenen Worten, aus der Fallstudie auf dieser Seite.',
+      placeholder: 'Frage stellen oder Tool eintippen …', again: 'Noch eine Frage …', label: 'Den Assistenten fragen', enter: 'Enter',
+      try: 'Das fragen Arbeitgeber oft', examples: ['Hat Rohit im Beruf mit SQL gearbeitet?', 'Wie gut spricht Rohit Deutsch?', 'Was war Rohits eigener Teil im Projekt mit JUMO?', 'Welche Projekte nutzen KI Agenten?'],
+      browse: 'Oder ein Tool wählen', back: '← Alle Projekte und Tools', searching: 'Suche in Website, Lebenslauf und Code …', reading: 'Lese {n} Textstellen …',
+      sources: 'Woher das kommt', also: 'Diese Seiten könnten helfen', kinds: { project: 'Projekt auf dieser Seite', paper: 'IEEE Paper', certificate: 'Zertifikat', job: 'Lebenslauf', cv: 'Lebenslauf', about: 'Auf dieser Seite', readme: 'Code auf GitHub', fact: 'Von Rohit' },
+      note: 'Von einer KI aus Website, Lebenslauf und READMEs geschrieben. Sie kann sich irren, also bitte die Quellen prüfen. Ihre Frage geht an Claude von Anthropic, diese Seite speichert sie nicht.',
+      states: {
+        unknown: 'Das steht nicht auf meiner Seite. Fragen Sie mich gern direkt.', offtopic: 'Ich beantworte nur Fragen zu Rohit und Rohits Arbeit.',
+        withdrawn: 'Für diese Antwort fand sich kein Beleg, deshalb zeige ich sie nicht. Fragen Sie mich gern direkt.', busy: 'Gerade kommen zu viele Fragen. Bitte in einer Minute noch einmal versuchen.',
+        error: 'Der Assistent antwortet gerade nicht.', nokey: 'Der Assistent macht gerade Pause.', many: 'Das waren viele Fragen. Bitte später noch einmal versuchen oder mir schreiben.',
+      },
+      write: 'Mir schreiben →',
+    },
     statsMore: 'Hintergrund',
     stats: [
       { value: 96, suffix: ' %', label: 'Vorhersagegenauigkeit', note: 'Pitchmodell für Windkraftanlagen, IEEE 2023', why: 'Der Fehler beim Blattwinkel sank von 8,6 % auf 2,3 %.' },
@@ -141,11 +191,12 @@ export const home = {
       index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', demo: 'Live Demo', tiles: ['Das Projekt', 'Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
     },
     principles: {
-      label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg', usual: 'Die übliche Antwort', mine: 'Was ich stattdessen zeige',
+      label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg',
+      scenes: [['67 Abgänge erreicht', '300 Anrufe insgesamt', '140 nicht erreicht'], ['Anfragen', 'Eine API', 'Versioniertes Modell', 'Audit Log'], ['Buchungsrate im Schnitt', 'Bestes Zehntel: 3 mal so hoch']],
       items: [
-        { title: 'Das Ergebnis messen.', body: 'Ein Modell zählt nur, wenn es eine Entscheidung verbessert.', usual: 'Das Modell liegt zu 93,1 % richtig.', proof: 'Mit 300 Anrufen erreicht es 67 der 207 Kunden, die gehen.', slug: 'powerco-churn' },
-        { title: 'Für den Betrieb bauen.', body: 'Saubere APIs und lesbare Logs. Die langweiligen Teile schaffen Vertrauen.', usual: 'Im Notebook läuft es.', proof: 'Eine API, versionierte Modelle und ein Audit Log, das ein Bediener prüfen kann.', slug: 'jumo-laser-trimming' },
-        { title: 'Einfach erklären.', body: 'Wenn das Team nicht folgen kann, ist es nicht fertig.', usual: 'Ein ROC AUC von 0,798.', proof: 'Im besten Zehntel wird dreimal so oft gebucht wie im Schnitt.', slug: 'airline-analytics' },
+        { title: 'Das Ergebnis messen.', body: 'Ein Modell zählt nur, wenn es eine Entscheidung verbessert.', proof: 'Mit 300 Anrufen erreicht es 67 der 207 Kunden, die gehen.', slug: 'powerco-churn' },
+        { title: 'Für den Betrieb bauen.', body: 'Saubere APIs und lesbare Logs. Die langweiligen Teile schaffen Vertrauen.', proof: 'Eine API, versionierte Modelle und ein Audit Log, das ein Bediener prüfen kann.', slug: 'jumo-laser-trimming' },
+        { title: 'Einfach erklären.', body: 'Wenn das Team nicht folgen kann, ist es nicht fertig.', proof: 'Im besten Zehntel wird dreimal so oft gebucht wie im Schnitt.', slug: 'airline-analytics' },
       ],
     },
     experience: {
@@ -157,10 +208,8 @@ export const home = {
       ],
       papersLabel: 'Forschung', papersTitle: 'Zweimal veröffentlicht.', papersEm: 'Beide bei IEEE.', papersRead: 'Paper lesen', papersCase: 'Zum Projekt',
       papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
-      more: 'Fortsetzung folgt',
-      leg: 'Etappe', years: 'Jahre', status: 'Status', done: 'Abgeschlossen', now: 'Jetzt', next: 'Nächster Halt', nextVal: 'Ihr Team',
     },
-    certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:' },
+    certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:', count: ['Zertifikat', 'Zertifikate'] },
     contact: {
       label: 'Sag hallo', aside: 'Stellen in Software, Backend, Data und ML. Deutschland oder remote.',
       kicker: 'Ein Problem, das sich zu lösen lohnt?', title: 'Bauen wir etwas,', titleEm: 'das man gern benutzt.',

@@ -32,9 +32,12 @@
     }
   }
   function clear() { named.forEach(function (el) { el.style.viewTransitionName = ''; }); named = []; }
+  // the browser may leave the transition out: then the page simply changes
+  function skipped() {}
   addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation || !e.activation.entry) return;
     mark(e.activation.entry.url, true);
+    e.viewTransition.ready.catch(skipped);
     e.viewTransition.finished.then(clear, clear);
   });
   addEventListener('pagereveal', function (e) {
@@ -42,12 +45,18 @@
     var from = window.navigation && navigation.activation && navigation.activation.from;
     root.classList.add('arrived');
     mark(from && from.url, false);
+    e.viewTransition.ready.catch(skipped);
     e.viewTransition.finished.then(clear, clear);
   });
 
   // Coming back from a project: go straight to that project's place, without the opening
   try {
-    if (here) { sessionStorage.setItem('rs-back', here); return; }
+    if (here) {
+      var keep = function () { sessionStorage.setItem('rs-back', here); };
+      // the browser may prepare this page before it is opened, and forgets what was stored until then
+      if (document.prerendering) document.addEventListener('prerenderingchange', keep, { once: true }); else keep();
+      return;
+    }
     var nav = performance.getEntriesByType('navigation')[0];
     if (sessionStorage.getItem('rs-back') && (location.hash === '#work' || (nav && nav.type === 'back_forward' && !location.hash))) {
       root.classList.add('returning');

@@ -1,16 +1,11 @@
 ---
+// What I use, as the way data takes: six steps from raw data to results, each with its tools. The lines between them
+// and the data running along are drawn by scripts/flow.ts. A tool that shows up elsewhere on the site opens the finder.
 import { home, type Lang } from '../i18n/content';
-import Tags from './Tags.astro';
 import { hits, pattern } from '../data/find';
-// A layered network you travel down while scrolling. Each layer is one stage of how I work,
-// and its nodes are the tools I use at that stage, shown with their own logos. Positions are computed here, at build time.
 const { lang = 'en' } = Astro.props as { lang?: Lang };
 const t = home[lang].network;
-const layers = t.layers;
-
-const W = 800, TOP = 90, GAP = 250;
-const H = TOP * 2 + GAP * (layers.length - 1);
-// what stands in each node, layer by layer: a logo file, or a small drawing for things that have no logo
+// what stands in each node, step by step: a logo file, or a small drawing for things that have no logo
 const marks = [
   ['~M3 12c2.5-7 4.5-7 6 0s3.500 7 6 0 3.500-7 6 0', '~M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M4 17a8.500 8.500 0 1 1 16 0M12 15l4.500-6', '~M5 6h14M5 10.500h14M5 15h9M5 19.500h6'],
   ['python', 'pandas', '~M4 6.500c0-4 16-4 16 0v11c0 4-16 4-16 0zM4 6.500c0 4 16 4 16 0M4 12c0 4 16 4 16 0', 'spark'],
@@ -19,57 +14,38 @@ const marks = [
   ['azure', 'docker', 'githubactions', 'postgresql', 'git'],
   ['~M13.500 2.500L5 14h6l-1 7.500L19 10h-6.500z', '~M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6'],
 ];
-const pos = layers.map((l, i) => l.nodes.map((label, j) => {
-  const n = l.nodes.length;
-  const span = Math.min(620, 150 * (n - 1));
-  return { label, mark: marks[i][j], x: W / 2 - span / 2 + (n > 1 ? (span * j) / (n - 1) : 0), y: TOP + i * GAP };
-}));
-const edges = pos.slice(0, -1).map((layer, i) => layer.flatMap((a) => pos[i + 1].map((b) => {
-  const my = (a.y + b.y) / 2;
-  return `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
-})));
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<section class="network" id="toolkit" aria-labelledby="net-title">
-  <div class="net-pin">
-    <div class="net-copy">
-      <div class="section-label mono"><span id="net-title">{t.label}</span><span class="net-count"><b>01</b> / {pad(layers.length)}</span></div>
-      <h2 class="net-heading">{t.title} <em>{t.titleEm}</em></h2>
-      <ol class="net-layers">
-        {layers.map((l, i) => (
-          <li class="net-layer" data-layer={i}>
-            <p class="mono">{t.layerWord} {pad(i + 1)} · {l.name}</p>
+<section class="network holds" id="toolkit" aria-labelledby="net-title">
+  <div class="hold">
+  <div class="section-label mono"><span>{t.label}</span></div>
+  <h2 id="net-title">{t.title} <em>{t.titleEm}</em></h2>
+  <div class="net-flow">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="net-steps">
+      {t.layers.map((l, i) => (
+        <li class="net-step">
+          <p class="mono net-name">{pad(i + 1)} {l.name}</p>
+          <ul class="net-nodes">
+            {l.nodes.map((label, j) => {
+              const door = hits(label) > 0, Tag = door ? 'button' : 'span', mark = marks[i][j];
+              return (
+                <li><Tag class="net-node" {...(door ? { type: 'button', 'data-find': label, 'data-re': pattern(label), 'aria-haspopup': 'dialog', 'aria-label': `${label}: ${home[lang].finder.where}` } : {})}>
+                  <span class="net-tile">{mark.startsWith('~')
+                    ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark.slice(1)} /></svg>
+                    : <img src={`/images/brands/${mark}.svg`} alt="" width="26" height="26" loading="lazy" />}</span>
+                  <span class="net-word mono">{label}</span>
+                </Tag></li>
+              );
+            })}
+          </ul>
+          <div class="net-text" data-name={`${pad(i + 1)} ${l.name}`}>
             <h3>{l.title}</h3>
             <p class="net-body">{l.body}</p>
-            <Tags tags={l.nodes} lang={lang} />
-          </li>
-        ))}
-      </ol>
-    </div>
-    <div class="net-view" aria-hidden="true">
-      <svg class="net-svg" viewBox={`0 0 ${W} ${H}`} data-top={TOP} data-gap={GAP} data-w={W}>
-        {edges.map((group, i) => (
-          <g class="net-edges" data-gap={i}>
-            {group.map((d) => <path class="edge-base" d={d} />)}
-            {group.map((d) => <path class="edge-lit" d={d} pathLength="1" />)}
-          </g>
-        ))}
-        {pos.map((layer, i) => (
-          <g class="net-nodes" data-layer={i}>
-            <text class="layer-name" x="14" y={layer[0].y - 48}>{pad(i + 1)} {layers[i].name.toUpperCase()}</text>
-            {layer.map((p) => (
-              <g class="node" transform={`translate(${p.x} ${p.y})`} {...(hits(p.label) ? { 'data-find': p.label, 'data-re': pattern(p.label), 'data-cursor': home[lang].finder.where } : {})}>
-                <circle class="node-ring" r="38" />
-                <rect class="node-tile" x="-28" y="-28" width="56" height="56" rx="16" />
-                {p.mark.startsWith('~')
-                  ? <path class="node-glyph" transform="translate(-16.800 -16.800) scale(1.4)" d={p.mark.slice(1)} />
-                  : <image class="node-logo" href={`/images/brands/${p.mark}.svg`} x="-18" y="-18" width="36" height="36" />}
-                <text y="54">{p.label}</text>
-              </g>
-            ))}
-          </g>
-        ))}
-      </svg>
-    </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
   </div>
 </section>

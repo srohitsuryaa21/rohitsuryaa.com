@@ -174,6 +174,7 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
   return {
     setProgress(p: number) { settle = Math.min(1, Math.max(0, p)); if (!running) draw(); },
     /** the hills grow out of the plain */
-    enter() { riseTo = 1; },
+    // measured again once the text has settled, so the dots keep clear of where it really is
+    enter() { riseTo = 1; setTimeout(size, 1700); },
   };
 }

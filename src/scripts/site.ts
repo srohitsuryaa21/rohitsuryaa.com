@@ -2,8 +2,16 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { setupAsk } from './ask';
+import { createBoard } from './board';
 import { createField } from './field';
 import { createLandscape } from './landscape';
+import { setupFlow } from './flow';
+import { setupGlobe } from './globe';
+import { setupMedals } from './medals';
+import { upright, wide } from './passage';
+import { buildStage } from './work';
+import { setupThinking } from './thinking';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -39,87 +47,6 @@ function setupClock() {
   const tick = () => (el.textContent = fmt.format(new Date()));
   tick();
   setInterval(tick, 30_000);
-}
-
-/* Experience: on wide screens the entries alternate sides of one flowing S shaped line.
-   A faint copy of the line runs through every dot; the orange line and a glowing point travel along it as you scroll. */
-const zig = { total: 0, cum: [] as number[], lit: null as SVGPathElement | null, base: null as SVGPathElement | null, head: null as SVGPathElement | null };
-function zigAt(len: number) {
-  if (!zig.base || !zig.lit || !zig.head || !zig.total) return;
-  zig.lit.style.strokeDashoffset = String(zig.total - len);
-  // the arrow sits at the tip of the drawn line and turns to follow the curve
-  const pt = zig.base.getPointAtLength(len);
-  const a = zig.base.getPointAtLength(Math.max(0, len - 2)), b = zig.base.getPointAtLength(Math.min(zig.total, Math.max(len, 2)));
-  const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-  zig.head.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${angle})`);
-}
-function setupZigzag() {
-  const tl = $('.timeline');
-  const items = $$('.timeline > li');
-  if (!tl || items.length < 2) return;
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('class', 'timeline-zig');
-  svg.setAttribute('aria-hidden', 'true');
-  zig.base = document.createElementNS(ns, 'path');
-  zig.base.setAttribute('class', 'zig-base');
-  zig.lit = document.createElementNS(ns, 'path');
-  zig.lit.setAttribute('class', 'zig-lit');
-  zig.head = document.createElementNS(ns, 'path');
-  zig.head.setAttribute('class', 'zig-head');
-  zig.head.setAttribute('d', 'M-8 -8 L9 0 L-8 8 L-4 0 Z');
-  svg.append(zig.base, zig.lit, zig.head);
-  tl.prepend(svg);
-  // the line runs on past the last entry: the story isn't finished
-  const more = document.createElement('span');
-  more.className = 'zig-more mono';
-  more.textContent = tl.dataset.more ?? '';
-  more.setAttribute('aria-hidden', 'true');
-  tl.append(more);
-  tl.classList.add('zig-ready');
-  const draw = () => {
-    if (!matchMedia('(min-width: 900px)').matches) return;
-    svg.setAttribute('viewBox', `0 0 ${tl.clientWidth} ${tl.clientHeight}`);
-    // each entry's dot: on the left edge of entries 1 and 3, on the right edge of entry 2 (its text sits on the other side)
-    const pts = items.map((li, i) => [i % 2 ? li.offsetLeft + li.offsetWidth - 6.5 : li.offsetLeft + 6.5, li.offsetTop + 12.5]);
-    // where each entry's content ends (the space below it is the gap to the next one)
-    const ends = items.map((li) => li.offsetTop + li.offsetHeight - parseFloat(getComputedStyle(li).paddingBottom));
-    // run straight down beside the text, swing across the gap in an S bend, then drop onto the next dot
-    const step = (i: number) => {
-      const [x0] = pts[i], [x1, y1] = pts[i + 1];
-      const ya = ends[i] + 10, yb = y1 - 14, ym = (ya + yb) / 2;
-      return `L${x0} ${ya} C${x0} ${ym} ${x1} ${ym} ${x1} ${yb} L${x1} ${y1}`;
-    };
-    const last = pts[pts.length - 1], tailY = tl.clientHeight - 36;
-    const tail = `L${last[0]} ${tailY}`;
-    more.style.left = `${last[0] + 22}px`;
-    more.style.top = `${tailY - 6}px`;
-    const d = `M${pts[0].join(' ')} ` + pts.slice(1).map((_, i) => step(i)).join(' ') + ' ' + tail;
-    zig.base!.setAttribute('d', d);
-    zig.lit!.setAttribute('d', d);
-    // path length at each dot, so the scroll can move the point from one entry to the next
-    const probe = document.createElementNS(ns, 'path');
-    zig.cum = [0];
-    for (let i = 0; i < items.length - 1; i++) {
-      probe.setAttribute('d', `M${pts[0].join(' ')} ` + pts.slice(1, i + 2).map((_, k) => step(k)).join(' '));
-      zig.cum.push(probe.getTotalLength());
-    }
-    zig.total = zig.base!.getTotalLength();
-    zig.cum.push(zig.total);
-    zig.lit!.style.strokeDasharray = String(zig.total);
-    // without scroll motion the whole line is drawn and the point rests on the last entry
-    zigAt(reduced ? zig.total : zigPos());
-  };
-  draw();
-  addEventListener('resize', draw);
-  document.fonts.ready.then(draw);
-}
-// scroll position along the line, set by buildTimeline (segment index + fraction)
-let zigT = 0;
-function zigPos() {
-  const k = Math.min(Math.floor(zigT), zig.cum.length - 2);
-  if (k < 0) return 0;
-  return zig.cum[k] + (zig.cum[k + 1] - zig.cum[k]) * (zigT - k);
 }
 
 /* Numbers: on touch screens (no cursor to carry the note) a tap opens the story behind a number */
@@ -284,11 +211,14 @@ function setupShotStories() {
     $$('.panel-reel i', shot).forEach((g) => (g.className = ''));
   };
   // only the shot in front plays, and only while the preview is on screen; a new project opens on its artwork, then tells its story
-  const sync = () => shots.forEach((shot) => {
-    const on = visible && shot.classList.contains('is-on') && !document.hidden;
-    if (on && !playing.has(shot)) show(shot, 0);
-    else if (!on && playing.has(shot)) stop(shot);
-  });
+  // the story waits until the project has come to rest, so projects that are only scrolled past do not start theirs
+  let rest = 0;
+  const wanted = (shot: HTMLElement) => visible && shot.classList.contains('is-on') && !document.hidden;
+  const sync = () => {
+    shots.forEach((shot) => { if (!wanted(shot) && playing.has(shot)) stop(shot); });
+    clearTimeout(rest);
+    rest = window.setTimeout(() => shots.forEach((shot) => { if (wanted(shot) && !playing.has(shot)) show(shot, 0); }), 260);
+  };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(screen);
   const mo = new MutationObserver(sync);
   shots.forEach((s) => mo.observe(s, { attributes: true, attributeFilter: ['class'] }));
@@ -335,10 +265,14 @@ setupHeader();
 setupReadingLines();
 setupClock();
 setupNumberNotes();
-setupZigzag();
+setupThinking();
+setupGlobe();
+setupMedals();
+setupFlow();
 setupStory();
 setupShotStories();
 setupFinder();
+const board = createBoard(!reduced);
 setupDepth();
 
 if (reduced) {
@@ -430,23 +364,25 @@ function setupFinder() {
     if (known) return tool(known.dataset.tool!, known.dataset.re!);
     show(input.value.trim(), words.length ? (text) => words.every((w) => found(text, w)) : null);
   };
-  const open = (label = '', source = '') => {
+  const open = (label = '', source = '', answer = false) => {
+    asking?.leave();
     if (label) tool(label, source); else { input.value = ''; show('', null); }
     if (!dlg.open) dlg.showModal();
     document.dispatchEvent(new CustomEvent('finder', { detail: true }));
     // with a tool chosen the answers matter, not the keyboard
-    if (!label) input.focus();
+    if (!label && !(answer && !finePointer)) input.focus(); else if (!finePointer) dlg.focus();
   };
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement | SVGElement>('[data-find]');
-    if (el) { e.preventDefault(); open(el.dataset.find, el.dataset.re); }
+    if (el) { e.preventDefault(); open(el.dataset.find, el.dataset.re, !!el.dataset.why || el.classList.contains('ask-dock')); if (el.dataset.why) asking?.tell(el.dataset.why); }
   });
   addEventListener('keydown', (e) => {
     const typing = (e.target as Element).closest?.('input, textarea, [contenteditable]');
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !dlg.open)) { e.preventDefault(); if (dlg.open) dlg.close(); else open(); }
   });
   tools.forEach((b) => b.addEventListener('click', () => (b.getAttribute('aria-pressed') === 'true' ? open() : tool(b.dataset.tool!, b.dataset.re!))));
-  input.addEventListener('input', typed);
+  input.addEventListener('input', () => { typed(); asking?.typed(); });
+  const asking = setupAsk(dlg, input, () => { input.value = ''; show('', null); });
   $('.finder-close', dlg)!.addEventListener('click', () => dlg.close());
   // a click beside the box closes it, also where the browser does not know closedby yet
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
@@ -501,13 +437,13 @@ function initMotion() {
   });
 
   const field = openingField($<HTMLCanvasElement>('.hero-field')!, true);
-  const heroChars = new SplitText('.hero-name', { type: 'chars', charsClass: 'char' }).chars;
 
   runLoader(() => {
     root.classList.add('loader-done');
     lenis.start();
     field.enter();
-  }, heroChars, !!back);
+    board?.start();
+  }, !!back);
 
   const start = () => {
     // Each section is isolated: a failure in one must never leave the page half-built.
@@ -515,12 +451,8 @@ function initMotion() {
       ['hero', () => buildHero(field)],
       ['reveals', buildReveals],
       ['work', () => buildWork(lenis)],
-      ['cards', buildCards],
-      ['timeline', buildTimeline],
       ['headerHide', buildHeaderHide],
       ['papers', buildPapers],
-      ['certs', () => buildCerts(lenis)],
-      ['network', buildNetwork],
     ];
     if (finePointer) steps.push(['cursor', buildCursor], ['magnetic', buildMagnetic]);
     for (const [name, fn] of steps) {
@@ -530,11 +462,20 @@ function initMotion() {
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
     if (back) {
-      const y = workPosition(back);
-      if (y !== null) lenis.scrollTo(y, { immediate: true, force: true }); else back.scrollIntoView({ block: 'center' });
-      ScrollTrigger.update();
-      requestAnimationFrame(() => root.classList.remove('returning'));
+      const land = () => {
+        const y = workPosition(back);
+        if (y !== null) lenis.scrollTo(y, { immediate: true, force: true });
+        // Lenis does nothing when it believes it is there already
+        if (y !== null && Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' });
+        if (y === null) back.scrollIntoView({ block: 'center' });
+        ScrollTrigger.update();
+      };
+      land();
+      // when the page has loaded, the browser jumps to #work once more: land again right after it, unless the visitor moved on
+      const show = () => requestAnimationFrame(() => { land(); root.classList.remove('returning'); });
+      if (document.readyState === 'complete') show(); else addEventListener('load', () => setTimeout(show), { once: true });
     }
+    keepPlace(lenis);
     watchHeight();
   };
   // Late fonts, images or opened notes can change the page height after the pins were measured.
@@ -553,12 +494,10 @@ function initMotion() {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 
-function runLoader(done: () => void, heroChars: Element[] = [], skip = false) {
+function runLoader(done: () => void, skip = false) {
   const loader = skip ? null : $('.loader');
   if (skip) $('.loader')?.remove();
-  gsap.set(heroChars, { yPercent: 105 });
-  const reveal = () => gsap.to(heroChars, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.035 });
-  if (!loader) { reveal(); done(); return; }
+  if (!loader) { done(); return; }
 
   let seen = false;
   try { seen = sessionStorage.getItem('rs-seen') === '1'; sessionStorage.setItem('rs-seen', '1'); } catch { /* storage unavailable */ }
@@ -579,131 +518,15 @@ function runLoader(done: () => void, heroChars: Element[] = [], skip = false) {
       if (i < words.length - 1) tl.to(w, { yPercent: -100, opacity: 0, duration: 0.2, ease: 'power2.in' }, (i + 1) * step - 0.2);
     });
   }
-  tl.to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '+=0.1')
-    .add(reveal, '-=0.45');
+  tl.to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '+=0.1');
 }
 
 function buildHero(field: { setProgress: (p: number) => void }) {
   // Intro: headline and sub line rise in after the loader
   gsap.from('.hero-title > [aria-hidden]', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.15 });
-  gsap.from('.hero-sub, .hero-legend', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.4 });
-  buildRotator();
-
-  const name = $('.hero-name')!;
-  const chars = $$('.char', name);
-  const logo = $('.site-header .logo')!;
-  const logoRs = $('.logo-rs', logo) ?? logo;
-  // "ROHIT SURYAA" split into chars: keep the R (0) and the S (5), fold the rest away mid flight
-  const folding = chars.filter((_, i) => i !== 0 && i !== 5);
-  const hero = $('.hero')!;
-
-  // Scroll, desktop: the curve settles first, then the big name shrinks and flies into the header logo.
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (min-height: 600px)', () => {
-    // geometry of the untransformed name inside the (pinned) hero, and of the logo it lands on
-    const geo = () => {
-      // offsetLeft/Top are layout values (unaffected by the running transform), relative to offsetParent
-      const op = (name.offsetParent as HTMLElement).getBoundingClientRect();
-      const hr = hero.getBoundingClientRect();
-      const left = op.left - hr.left + name.offsetLeft;
-      const top = op.top - hr.top + name.offsetTop;
-      const height = name.offsetHeight;
-      const lr = logoRs.getBoundingClientRect();
-      // match the letter size of the mark, then centre on it vertically
-      const scale = (parseFloat(getComputedStyle(logoRs).fontSize) * 1.05) / parseFloat(getComputedStyle(name).fontSize);
-      return { x: lr.left - left, y: lr.top + lr.height / 2 - (top + (height * scale) / 2), scale };
-    };
-    gsap.set(logo, { autoAlpha: 0 });
-    // the menu waits too: it comes in with the logo, once the name has landed
-    root.classList.add('hero-flight');
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: hero, start: 'top top', end: '+=110%', pin: true, scrub: 0.6, invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          field.setProgress(self.progress / 0.5);
-          root.classList.toggle('signal-found', self.progress > 0.38);
-          root.classList.toggle('hero-landed', self.progress > 0.9);
-        },
-      },
-    })
-      .to({}, { duration: 0.5 }, 0)
-      .to('.hero-legend', { autoAlpha: 0, duration: 0.1 }, 0.45)
-      // clear the headline out of the flight path
-      .to('.hero-main', { autoAlpha: 0, y: -50, duration: 0.18, ease: 'power2.in' }, 0.5)
-      .to(chars, { scaleY: 0.45, transformOrigin: '50% 100%', stagger: { each: 0.012, from: 'center' }, duration: 0.18, ease: 'power2.in' }, 0.48)
-      .to(name, {
-        x: () => geo().x, y: () => geo().y, scale: () => geo().scale,
-        transformOrigin: '0% 0%', duration: 0.42, ease: 'power3.inOut',
-      }, 0.52)
-      .to(chars, { scaleY: 1, stagger: { each: 0.01, from: 'edges' }, duration: 0.22, ease: 'back.out(2)' }, 0.66)
-      // max-width (not width) so letters keep their natural size until they fold, even while the hover changes their weight
-      .fromTo(name, { wordSpacing: '0em' }, { wordSpacing: '-0.3em', duration: 0.2, ease: 'power2.inOut', immediateRender: false }, 0.62)
-      .fromTo(folding, { maxWidth: '1.2em', opacity: 1 }, { maxWidth: '0em', opacity: 0, stagger: { each: 0.012, from: 'end' }, duration: 0.2, ease: 'power2.inOut', immediateRender: false }, 0.6)
-      .to(name, { autoAlpha: 0, duration: 0.06 }, 0.94)
-      .to(logo, { autoAlpha: 1, duration: 0.06 }, 0.94);
-    return () => root.classList.remove('hero-flight', 'hero-landed');
-  });
-
-  // Scroll, phones and short screens: no pin, so the letters squash flat one by one as the hero leaves.
-  mm.add('(max-width: 899px), (max-height: 599px)', () => {
-    ScrollTrigger.create({
-      trigger: hero, start: 'top top', end: 'bottom top',
-      onUpdate: (self) => {
-        field.setProgress(self.progress * 2.2);
-        root.classList.toggle('signal-found', self.progress > 0.35);
-      },
-    });
-    gsap.to(chars, {
-      scaleY: 0.15, transformOrigin: '50% 100%', ease: 'none',
-      stagger: { each: 0.05, from: 'edges' },
-      scrollTrigger: { trigger: name, start: 'top 85%', end: 'bottom top', scrub: true },
-    });
-  });
-
-  // Hover, fine pointers: letters near the cursor thin out, the rest stay heavy.
-  if (finePointer) {
-    let px = -9999, py = -9999, raf = 0;
-    const update = () => {
-      raf = 0;
-      for (const c of chars) {
-        const r = c.getBoundingClientRect();
-        const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py;
-        const k = Math.exp(-(dx * dx + dy * dy) / (2 * 250 * 250));
-        gsap.to(c, { '--w': 800 - 600 * k, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-      }
-    };
-    hero.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(update); });
-    hero.addEventListener('pointerleave', () => { px = py = -9999; if (!raf) raf = requestAnimationFrame(update); });
-  }
-}
-
-// Cycles the accent word in the headline; the box width follows each word.
-function buildRotator() {
-  const rot = $('.rotator');
-  if (!rot) return;
-  const words = $$('.rot-word', rot);
-  let i = 0;
-  gsap.set(words, { yPercent: 0, opacity: 0 });
-  gsap.set(words[0], { opacity: 1 });
-  const fit = () => gsap.set(rot, { width: words[i].offsetWidth });
-  fit();
-  document.fonts?.ready.then(fit);
-  const next = () => {
-    const cur = words[i];
-    i = (i + 1) % words.length;
-    const nxt = words[i];
-    gsap.timeline()
-      .to(cur, { yPercent: -100, opacity: 0, duration: 0.45, ease: 'power3.in' }, 0)
-      .fromTo(nxt, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 0.35)
-      .to(rot, { width: nxt.offsetWidth, duration: 0.7, ease: 'expo.inOut' }, 0.15);
-  };
-  let timer = setInterval(next, 2200);
-  document.addEventListener('visibilitychange', () => {
-    clearInterval(timer);
-    if (!document.hidden) timer = setInterval(next, 2200);
-  });
-  addEventListener('resize', fit);
+  gsap.from('.hero-sub, .why-scroll', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.4 });
+  // the dots settle into hills as the first screen leaves
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (self) => field.setProgress(self.progress * 2) });
 }
 
 function buildReveals() {
@@ -727,7 +550,9 @@ function buildReveals() {
   });
 
   // Masked line reveals on headings
-  $$('[data-split], .work-intro h2, .contact-title, .principles .card h3').forEach((el) => {
+  // the stage keeps the work title on one line, so it is only split where the projects are a plain list
+  const staged = roomy();
+  $$(`[data-split], .contact-title${staged ? '' : ', .work-intro h2'}`).forEach((el) => {
     const split = new SplitText(el, { type: 'lines', linesClass: 'split-line', mask: 'lines' });
     gsap.from(split.lines, {
       yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.08,
@@ -769,101 +594,60 @@ function buildReveals() {
   gsap.to('.scroll-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 }
 
-// Work: the section pins, the index stays on the left and the scroll walks through the projects.
-// A new project wipes up over the last one. The wipe runs on its own clock instead of being tied to the wheel,
-// so it is always smooth and the stage never rests half way between two projects.
+// Work: one cloud of dots that becomes every project (scripts/work.ts). Only a very small window gets a plain list.
 let workPosition: (panel: HTMLElement) => number | null = () => null;
+const roomy = () => upright() || (wide() && innerHeight >= 300);
 function buildWork(lenis: Lenis) {
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px) and (min-height: 600px)', () => {
-    root.classList.add('motion-h');
-    const panels = $$('.work-stage .panel');
-    const items = $$('.work-list li');
-    const links = $$<HTMLAnchorElement>('.work-list a');
-    const count = $('.work-count')!;
-    const rail = $('.work-rail i')!;
-    const n = panels.length;
-    const FULL = 'inset(0% 0% 0% 0% round 18px)';
-    let cur = -1, z = 1;
-    const part = (p: HTMLElement, s: string) => $(s, p)!;
-    // only the project in front (and the one it covers) is painted
-    const settle = () => panels.forEach((p, k) => {
-      if (k === cur) return;
-      gsap.set(p, { autoAlpha: 0 });
-      gsap.set(part(p, '.panel-media'), { scale: 1, opacity: 1 });
-    });
-    const go = (i: number) => {
-      if (i === cur) return;
-      const prev = panels[cur], next = panels[i], up = i > cur;
-      cur = i;
-      items.forEach((li, k) => li.classList.toggle('is-active', k === i));
-      panels.forEach((p, k) => { p.inert = k !== i; p.classList.toggle('is-on', k === i); });
-      count.textContent = String(i + 1).padStart(2, '0');
-      const media = part(next, '.panel-media'), info = part(next, '.panel-info');
-      gsap.killTweensOf(panels.flatMap((p) => [p, part(p, '.panel-media'), part(p, '.panel-info'), part(p, '.panel-art')]));
-      gsap.set(next, { autoAlpha: 1, zIndex: ++z });
-      gsap.set(media, { scale: 1, opacity: 1 });
-      if (!prev) { gsap.set(media, { clipPath: FULL }); settle(); return; }
-      panels.forEach((p) => { if (p !== next && p !== prev) gsap.set(p, { autoAlpha: 0 }); });
-      gsap.set(prev, { autoAlpha: 1 });
-      gsap.set(part(prev, '.panel-media'), { clipPath: FULL });
-      gsap.to(part(prev, '.panel-media'), { scale: 0.93, opacity: 0.25, duration: 0.9, ease: 'power3.inOut' });
-      gsap.to(part(prev, '.panel-info'), { y: up ? -24 : 24, opacity: 0, duration: 0.25, ease: 'power2.in' });
-      gsap.fromTo(media, { clipPath: up ? 'inset(100% 0% 0% 0% round 18px)' : 'inset(0% 0% 100% 0% round 18px)' }, { clipPath: FULL, duration: 0.9, ease: 'power3.inOut', onComplete: settle });
-      gsap.fromTo(part(next, '.panel-art'), { scale: 1.3, yPercent: up ? 12 : -12 }, { scale: 1, yPercent: 0, duration: 1.2, ease: 'power3.out' });
-      gsap.fromTo(info, { y: up ? 36 : -36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.32, ease: 'expo.out' });
-    };
-    go(0);
-    const at = (p: number) => Math.min(n - 1, Math.floor(p * n));
-    const st = ScrollTrigger.create({
-      trigger: '.work-pin', start: 'top top', end: () => `+=${n * innerHeight * 0.55}`,
-      pin: true, invalidateOnRefresh: true,
-      onUpdate: (self) => { rail.style.transform = `scaleX(${self.progress.toFixed(4)})`; go(at(self.progress)); },
-      onRefresh: (self) => go(at(self.progress)),
-    });
-    // where to scroll to so that this project stands on the stage
-    workPosition = (panel) => st.start + (st.end - st.start) * ((panels.indexOf(panel) + 0.5) / n);
-    // index links jump to their project
-    const onClick = (e: MouseEvent) => {
-      e.preventDefault();
-      const i = Number((e.currentTarget as HTMLElement).dataset.index);
-      lenis.scrollTo(st.start + (st.end - st.start) * ((i + 0.5) / n), { duration: 1.1 });
-    };
-    links.forEach((l) => l.addEventListener('click', onClick));
-    return () => {
-      st.kill();
-      workPosition = () => null;
-      root.classList.remove('motion-h');
-      links.forEach((l) => l.removeEventListener('click', onClick));
-      panels.forEach((p) => {
-        p.inert = false;
-        gsap.killTweensOf([p, part(p, '.panel-media'), part(p, '.panel-info'), part(p, '.panel-art')]);
-        gsap.set([p, part(p, '.panel-media'), part(p, '.panel-info'), part(p, '.panel-art')], { clearProps: 'all' });
-      });
-    };
-  });
-
-  mm.add('(max-width: 899px), (max-height: 599px)', () => {
-    $$('.panel').forEach((panel) => {
-      gsap.from($('.panel-media', panel), { clipPath: 'inset(30% 8% 0% 8% round 18px)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 90%', once: true } });
-      gsap.from($('.panel-info', panel), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 75%', once: true } });
-    });
-  });
+  let undo: (() => void) | null = null, on: boolean | null = null;
+  const set = () => {
+    if (roomy() === on) return;
+    on = roomy();
+    undo?.();
+    if (on) {
+      const stage = buildStage(lenis);
+      workPosition = stage.place;
+      undo = () => { workPosition = () => null; stage.stop(); };
+    } else {
+      const ctx = gsap.context(() => $$('.panel').forEach((panel) => {
+        gsap.from($('.panel-media', panel), { clipPath: 'inset(30% 8% 0% 8% round 18px)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 90%', once: true } });
+        gsap.from($('.panel-info', panel), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 75%', once: true } });
+      }));
+      undo = () => ctx.revert();
+    }
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  };
+  set();
+  addEventListener('layoutchange', set);
 }
 
-function buildCards() {
-  const cards = $$('.card');
-  cards.forEach((card, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    const st = { trigger: next, start: 'top 85%', end: 'top 35%', scrub: true };
-    gsap.to(card, { scale: 0.92 + i * 0.03, rotationX: -6, transformPerspective: 1400, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: st });
-    // covered cards drop their content so only a clean edge peeks out behind the next card
-    gsap.to(card.children, { opacity: 0, ease: 'none', scrollTrigger: st });
-  });
-  cards.forEach((card) => {
-    const glyph = $('.card-glyph', card);
-    if (glyph) gsap.from(glyph.children, { opacity: 0, scale: 0.6, transformOrigin: '50% 50%', stagger: 0.05, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: card, start: 'top 70%', once: true } });
+// Turning a phone or tablet changes the height of every section. Remember what stood in the middle of the screen,
+// and go back to it: the same project, or the same part of the same section.
+function keepPlace(lenis: Lenis) {
+  let middle: Element | null = null, at: { el: Element; part: number } | null = null, width = innerWidth, turning = 0;
+  const note = () => {
+    if (turning || !middle || innerWidth !== width) return;
+    const r = middle.getBoundingClientRect();
+    at = { el: middle, part: (innerHeight / 2 - r.top) / r.height };
+  };
+  const io = new IntersectionObserver((all) => { all.forEach((e) => { if (e.isIntersecting) middle = e.target; }); note(); }, { rootMargin: '-50% 0px' });
+  $$('main > section, .contact').forEach((el) => io.observe(el));
+  addEventListener('scroll', note, { passive: true });
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    const from = at, panel = from?.el.matches('.work') ? $('.panel.is-on') : null;
+    if (!from || from.el.matches('.hero')) return;
+    const land = () => {
+      const r = from.el.getBoundingClientRect(), y = (panel && workPosition(panel)) ?? scrollY + r.top + r.height * from.part - innerHeight / 2;
+      lenis.resize();
+      lenis.scrollTo(y, { immediate: true, force: true });
+      if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' });
+    };
+    clearTimeout(turning);
+    requestAnimationFrame(land);
+    // once more when everything has been measured again
+    turning = window.setTimeout(() => { ScrollTrigger.refresh(); land(); at = from; turning = 0; }, 320);
   });
 }
 
@@ -881,28 +665,6 @@ function buildHeaderHide() {
   });
 }
 
-
-function buildTimeline() {
-  // S line: the point glides from one entry's dot to the next between the moments they light up.
-  // A heavy scrub makes it trail the scroll a little, so it moves slowly and smoothly.
-  const items = $$('.timeline > li');
-  // one part per bend, plus the tail after the last entry
-  const parts = items.map(() => ({ f: 0 }));
-  parts.forEach((part, i) => {
-    gsap.to(part, {
-      f: 1, ease: 'none',
-      scrollTrigger: { trigger: items[i], start: 'top 66%', endTrigger: items[i + 1] ?? '.timeline', end: items[i + 1] ? 'top 66%' : 'bottom 70%', scrub: 1.6 },
-      onUpdate: () => { zigT = parts.reduce((sum, q) => sum + q.f, 0); zigAt(zigPos()); },
-    });
-  });
-  gsap.to('.timeline-line i', {
-    scaleY: 1, ease: 'none',
-    scrollTrigger: { trigger: '.timeline', start: 'top 65%', end: 'bottom 65%', scrub: true },
-  });
-  $$('.timeline > li').forEach((li) => {
-    ScrollTrigger.create({ trigger: li, start: 'top 66%', toggleClass: 'is-active' , end: 'max' });
-  });
-}
 
 // The two papers lie across each other, then slide apart and straighten while their figures draw themselves.
 function buildPapers() {
@@ -927,117 +689,6 @@ function buildPapers() {
     });
     return () => sheets.forEach((s) => s.style.removeProperty('--p'));
   });
-}
-
-// The certificate shelf: pinned, one column opens after the other. A click or Enter on a column scrolls to its place.
-// The company's logo stands on the open poster as a solid 3D object (scripts/logo3d.ts, loaded shortly before it is needed).
-function buildCerts(lenis: Lenis) {
-  const section = $('.certs'), shelf = $('.shelf');
-  if (!section || !shelf) return;
-  const cols = $$<HTMLDetailsElement>('details', shelf);
-  const n = cols.length;
-
-  let stage: { show: (slot: HTMLElement, logo: string) => void; drift: (v: number) => void } | null = null;
-  const showOpen = () => {
-    const open = cols.find((d) => d.open), slot = open && $('.poster-3d', open);
-    if (stage && slot) stage.show(slot, slot.dataset.logo!);
-  };
-  new IntersectionObserver((entries, io) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    io.disconnect();
-    import('./logo3d').then(({ createLogoStage }) => { stage = createLogoStage(section); showOpen(); }).catch(() => { /* the flat logos stay */ });
-  }, { rootMargin: '120% 0px' }).observe(section);
-  cols.forEach((d) => d.addEventListener('toggle', () => { if (d.open) showOpen(); }));
-
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1000px) and (min-height: 640px)', () => {
-    section.classList.add('is-pinned');
-    shelf.dataset.pinned = '1';
-    let at = -1, jumping = false;
-    const open = (i: number) => { if (i !== at) { at = i; cols[i].open = true; } };
-    const render = (progress: number) => {
-      if (jumping) return;
-      const pos = progress * (n - 1);
-      open(Math.round(pos));
-      stage?.drift(pos - at);
-    };
-    const st = ScrollTrigger.create({
-      trigger: section, start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.42}`,
-      pin: true, invalidateOnRefresh: true,
-      onUpdate: (self) => render(self.progress), onRefresh: (self) => render(self.progress),
-    });
-    const onClick = (e: MouseEvent) => {
-      const i = cols.findIndex((d) => d.contains(e.target as Node) && (e.target as Element).closest('summary'));
-      if (i < 0) return;
-      e.preventDefault();
-      open(i);
-      jumping = true;
-      stage?.drift(0);
-      lenis.scrollTo(st.start + (st.end - st.start) * (i / (n - 1)), { duration: 0.9, force: true, onComplete: () => { jumping = false; } });
-    };
-    // scrolling by hand during a jump takes over again
-    const release = () => { jumping = false; };
-    shelf.addEventListener('click', onClick);
-    addEventListener('wheel', release, { passive: true });
-    return () => {
-      st.kill(); shelf.removeEventListener('click', onClick); removeEventListener('wheel', release);
-      section.classList.remove('is-pinned'); delete shelf.dataset.pinned;
-    };
-  });
-}
-
-// The toolkit network: pin the section and move a camera down through the layers.
-// Edges between two layers draw in as the signal passes; the copy on the left follows the current layer.
-function buildNetwork() {
-  const section = $('.network');
-  const svg = $<SVGSVGElement>('.net-svg');
-  if (!section || !svg) return;
-  const view = $('.net-view')!;
-  const count = $('.net-count b')!;
-  const copy = $$('.net-layer');
-  const layerGroups = $$('.net-nodes', svg);
-  const edgeGroups = $$('.net-edges', svg).map((g) => $$<SVGPathElement>('.edge-lit', g));
-  const n = layerGroups.length;
-  const top = Number(svg.dataset.top), gap = Number(svg.dataset.gap), vbW = Number(svg.dataset.w);
-
-  root.classList.add('motion-net');
-  let current = -1;
-  const show = (idx: number) => {
-    if (idx === current) return;
-    const prev = copy[current];
-    current = idx;
-    count.textContent = String(idx + 1).padStart(2, '0');
-    // the old layer text is gone before the new one arrives, so they never overlap
-    copy.forEach((c) => { if (c !== prev && c !== copy[idx]) gsap.set(c, { autoAlpha: 0 }); });
-    if (prev) gsap.to(prev, { autoAlpha: 0, y: -20, duration: 0.18, ease: 'power2.in', overwrite: true });
-    gsap.fromTo(copy[idx], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'expo.out', delay: prev ? 0.2 : 0, overwrite: true });
-  };
-
-  const render = (f: number) => {
-    // camera: keep the travelling layer at the vertical centre of the view
-    const scale = svg.clientWidth / vbW;
-    const y = view.clientHeight / 2 - (top + f * gap) * scale;
-    gsap.set(svg, { y });
-    edgeGroups.forEach((paths, i) => {
-      const t = gsap.utils.clamp(0, 1, f - i);
-      for (const path of paths) path.style.strokeDashoffset = String(1 - t);
-    });
-    const idx = Math.round(f);
-    layerGroups.forEach((g, i) => {
-      g.classList.toggle('is-on', i <= f + 0.05);
-      g.classList.toggle('is-current', i === idx);
-    });
-    show(idx);
-  };
-
-  const st = ScrollTrigger.create({
-    trigger: section, start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.75}`,
-    pin: '.net-pin', scrub: true, invalidateOnRefresh: true,
-    snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.1, ease: 'power2.inOut' },
-    onUpdate: (self) => render(self.progress * (n - 1)),
-    onRefresh: (self) => render(self.progress * (n - 1)),
-  });
-  render(st.progress * (n - 1));
 }
 
 function buildCursor() {

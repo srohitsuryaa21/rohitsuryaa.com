@@ -1,0 +1,32 @@
+---
+// Where I have been: three places on a globe that turns while you scroll past (scripts/globe.ts).
+import Tags from './Tags.astro';
+import { home, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang].experience;
+const logos = [['srm.webp', 445, 150], ['eigensecure.webp', 133, 160], ['fulda.svg', 1586, 414]] as const;
+---
+<section class="journey holds" id="experience" aria-labelledby="exp-title">
+  <div class="hold">
+  <div class="journey-copy">
+    <div class="section-label mono"><span>{t.label}</span></div>
+    <h2 id="exp-title" data-split>{t.title} <em>{t.titleEm}</em></h2>
+    <ol class="stops">
+      {t.timeline.map((e) => (
+        <li class="stop">
+          <span class="mono">{e.when}</span>
+          <h3>{e.what}</h3>
+          <p class="stop-where">{e.where}</p>
+          <p class="stop-body">{e.body}</p>
+          {e.tags.length > 0 && <Tags tags={e.tags} lang={lang} />}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="globe" aria-hidden="true">
+    <canvas></canvas>
+    {t.timeline.map((e, i) => <span class="pin"><img src={`/images/brands/${logos[i][0]}`} alt="" width={logos[i][1]} height={logos[i][2]} loading="lazy" /><span class="mono">{e.stop}</span></span>)}
+  </div>
+  </div>
+</section>

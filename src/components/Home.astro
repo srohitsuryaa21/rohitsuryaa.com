@@ -10,19 +10,17 @@ import { cardCharts } from '../data/cardCharts';
 import Network from './Network.astro';
 import Certificates from './Certificates.astro';
 import Publications from './Publications.astro';
-import OnMyDesk from './OnMyDesk.astro';
+import Thinking from './Thinking.astro';
+import Journey from './Journey.astro';
 import { projects, localize } from '../data/projects';
-import { home, site, localePath, type Lang } from '../i18n/content';
+import { askSoon, home, site, localePath, type Lang } from '../i18n/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = home[lang];
-const glyphs = [0, 1, 2];
-// where each stop of the timeline was, with its logo (public/images/brands)
-const places = ['srm.webp', 'eigensecure.webp', 'fulda.svg'];
 // the organisations in the introduction: a logo, plus the name where the logo is only a symbol
 const orgs: Record<string, { file: string; alt: string; name?: string; w: number; h: number }> = {
-  srm: { file: 'srm.webp', alt: 'SRM Institute of Science and Technology', w: 445, h: 150 }, eigensecure: { file: 'eigensecure.webp', alt: '', name: 'EigenSecure', w: 133, h: 160 },
+  srm: { file: 'srm-short.webp', alt: 'SRM Institute of Science and Technology', w: 446, h: 133 }, eigensecure: { file: 'eigensecure.webp', alt: '', name: 'EigenSecure', w: 133, h: 160 },
   ieee: { file: 'ieee.svg', alt: 'IEEE', w: 512, h: 150 }, fulda: { file: 'fulda.svg', alt: 'Hochschule Fulda', w: 1586, h: 414 },
 };
 const manifesto = t.about.manifesto.split(/(\{\w+\}[.,]?)/).map((part) => { const m = part.match(/^\{(\w+)\}([.,]?)$/); return m ? { org: orgs[m[1]], end: m[2] } : { text: part }; });
@@ -32,6 +30,10 @@ const charts = cardCharts(lang);
 // a story tile shows the first sentence of each part of the case study
 const lead = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
 const pad = (n: number) => String(n).padStart(2, '0');
+// the board has as many tiles as its longest word; in German a comma follows, because the sentence goes on
+const flaps = (word: string) => word.toUpperCase() + (lang === 'de' ? ',' : '');
+const width = Math.max(...t.hero.board.map((b) => flaps(b.word).length));
+const cells = [...flaps(t.hero.board[0].word).padEnd(width)];
 const work = (slug: string) => localePath(lang, `/work/${slug}/`);
 ---
 <Layout lang={lang} title={t.htmlTitle} description={t.description} path="/" imageAlt={t.hero.sr}
@@ -53,9 +55,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     <a href="#work" class="hide-sm">{t.nav.work}</a>
     <a href="#about" class="hide-sm">{t.nav.about}</a>
     <a href="#experience" class="hide-sm">{t.nav.experience}</a>
-    <a class="nav-cv" href={lang === 'de' ? site.cvDe : site.cvEn} target="_blank" rel="noopener">{t.nav.cv} <span aria-hidden="true">↓</span></a>
     <a href="#contact" class="nav-cta">{t.nav.contact}</a>
-    <button class="theme-switch find-open" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" aria-label={t.finder.open} title={`${t.finder.open} (Ctrl K)`}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M15.500 15.500l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
     <button class="theme-switch" type="button" data-theme-toggle data-to-light={t.nav.toLight} data-to-dark={t.nav.toDark} aria-label={t.nav.toLight}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
     <a class="lang-switch mono" href={localePath(other, '/')} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchText}</a>
   </nav>
@@ -70,20 +70,18 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     <div class="hero-main">
       <h1 class="hero-title">
         <span class="sr-only">{t.hero.sr}</span>
-        <span aria-hidden="true">{t.hero.before}<br/> {t.hero.mid} <span class="rotator">{t.hero.words.map((w) => <span class="rot-word">{w}</span>)}</span><br/> {t.hero.after}</span>
+        <span aria-hidden="true">{t.hero.before}<br/> {t.hero.mid} <span class="board" data-words={JSON.stringify(t.hero.board.map((b) => ({ word: flaps(b.word), slug: b.slug, ask: b.ask })))}>{cells.map((c) => <span class="flap" data-c={c}><span><i>{c}</i></span><span><i>{c}</i></span><span><i></i></span></span>)}</span><br/> {t.hero.after}</span>
       </h1>
-      <div class="hero-sub">
-        <p class="mono">{t.hero.sub} · <span class="open"><i class="pulse"></i>{t.hero.open}</span></p>
+      <div class="hero-sub has-ask">
+        <p class="mono"><b>{t.hero.name}</b> · {t.hero.sub} · <span class="open"><i class="pulse"></i>{t.hero.open}</span></p>
+        <button class="ask-bar" type="button" data-find="" data-why={t.hero.board[0].slug} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><i class="ask-rs" aria-hidden="true">rs</i><span>{t.hero.board[0].ask}</span><b>{t.ask.barGo}</b>{askSoon && <em class="ask-soon mono">{t.ask.soon.tag}</em>}</button>
         <div class="hero-ctas">
-          <a class="pill-link accent" href="#work" data-magnetic>{t.hero.ctaWork} <span>↓</span></a>
+          <a class="pill-link ghost-d" href="#work" data-magnetic>{t.hero.ctaWork} <span>↓</span></a>
           <a class="pill-link ghost-d" href="#contact" data-magnetic>{t.hero.ctaContact} <span>↗</span></a>
         </div>
       </div>
     </div>
-    <div class="hero-bottom">
-      <p class="hero-legend mono" aria-hidden="true"><b class="legend-noise">{t.hero.scroll}</b><b class="legend-signal">{t.hero.found}</b></p>
-      <p class="hero-name" aria-hidden="true">Rohit Suryaa</p>
-    </div>
+    <p class="why-scroll mono" aria-hidden="true">{t.hero.scroll}</p>
   </section>
 
   <!-- 02 ABOUT -->
@@ -124,9 +122,9 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     </ul>
   </section>
 
-  <!-- 04 WORK (pinned showcase on desktop, stacked list elsewhere) -->
+  <!-- 04 WORK (a cloud of dots that becomes every project; a stacked list without scripts) -->
   <section class="work" id="work" aria-labelledby="work-title">
-    <div class="work-pin">
+    <div class="work-track"><div class="work-pin">
       <div class="work-side">
         <div class="work-intro">
           <div class="section-label mono"><span>{t.work.label}</span><span class="work-count-wrap"><b class="work-count">01</b> / {pad(list.length)}</span></div>
@@ -135,7 +133,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
         </div>
         <ol class="work-list" aria-label={t.work.index}>
           {list.map((p, i) => (
-            <li style={`--c:${p.color}`}><a href={work(p.slug)} data-index={i}><span class="mono">{pad(i + 1)}</span><b>{p.short}</b><small class="mono">{p.category}</small></a></li>
+            <li style={`--c:${p.color}`}><a href={work(p.slug)}><Logo slug={p.slug} size={44} /><b>{p.short}</b></a></li>
           ))}
         </ol>
         <div class="work-rail" aria-hidden="true"><i></i></div>
@@ -178,60 +176,18 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
           </article>
         ))}
       </div>
-    </div>
+    </div></div>
     <a class="work-outro" href={site.github} target="_blank" rel="noopener" data-cursor="GitHub">
       <span class="mono">{t.work.more}</span>
       <b>@srohitsuryaa21 <span>↗</span></b>
     </a>
   </section>
 
-  <!-- 03 ON MY DESK (up next) -->
-  <OnMyDesk lang={lang} />
+  <!-- HOW I THINK (one set of dots, three proofs) -->
+  <Thinking lang={lang} />
 
-  <!-- 05 PRINCIPLES (stacking cards) -->
-  <section class="principles light" aria-labelledby="principles-title">
-    <div class="section-label mono"><span id="principles-title">{t.principles.label}</span><span>{t.principles.aside}</span></div>
-    <div class="stack">
-      {t.principles.items.map((p, i) => (
-        <article class={`card card-${i}`}>
-          <span class="card-n">{pad(i + 1)}</span>
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-            <p class="card-proof"><em>{p.proof}</em> <a class="mono" href={work(p.slug)}>{projects.find((x) => x.slug === p.slug)?.short} →</a></p>
-          </div>
-          <svg class="card-glyph" viewBox="0 0 200 200" aria-hidden="true">
-            {glyphs[i] === 0 && Array.from({ length: 9 }, (_, k) => <rect x={20 + k * 18} y={180 - (k + 1) * 17} width="12" height={(k + 1) * 17} fill="currentColor" opacity={0.25 + k * 0.08} />)}
-            {glyphs[i] === 1 && Array.from({ length: 6 }, (_, k) => <rect x={30 + k * 6} y={30 + k * 22} width={140 - k * 12} height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2" />)}
-            {glyphs[i] === 2 && Array.from({ length: 14 }, (_, k) => <circle cx="100" cy="100" r={8 + k * 6.4} fill="none" stroke="currentColor" stroke-width="1.4" opacity={1 - k * 0.06} />)}
-          </svg>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- 06 EXPERIENCE (an S line with a travelling point) -->
-  <section class="experience" id="experience" aria-labelledby="exp-title">
-    <div class="exp-grid">
-      <div class="exp-head">
-        <div class="section-label mono"><span>{t.experience.label}</span></div>
-        <h2 id="exp-title" data-split>{t.experience.title} <em>{t.experience.titleEm}</em></h2>
-      </div>
-      <ol class="timeline" data-more={t.experience.more}>
-        <span class="timeline-line" aria-hidden="true"><i></i></span>
-        {t.experience.timeline.map((e, i) => (
-          <li data-reveal>
-            <span class="t-logo" aria-hidden="true"><img src={`/images/brands/${places[i]}`} alt="" loading="lazy" /></span>
-            <span class="t-when mono">{e.when}</span>
-            <h3>{e.what}</h3>
-            <p class="t-where">{e.where}</p>
-            <p class="t-body">{e.body}</p>
-            {e.tags.length > 0 && <Tags tags={e.tags} lang={lang} />}
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <!-- WHERE I HAVE BEEN (a globe that turns as you scroll) -->
+  <Journey lang={lang} />
 
   <!-- PAPERS (two IEEE papers on a desk) -->
   <section class="papers-sec" id="papers" aria-labelledby="papers-title">
@@ -239,10 +195,10 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
     <Publications lang={lang} />
   </section>
 
-  <!-- CERTIFICATES (a shelf of columns) -->
+  <!-- CERTIFICATES (medals made of the company logos) -->
   <Certificates lang={lang} />
 
-  <!-- 07 TOOLKIT (a network you travel down) -->
+  <!-- 07 TOOLKIT (data running from left to right) -->
   <Network lang={lang} />
 </main>
 

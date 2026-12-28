@@ -3,24 +3,44 @@
 // and from every tool logo on the site. A native <dialog>, filled at build time, so there is nothing to load.
 import Logo from './Logo.astro';
 import { entries, hits, pattern, toolIcon } from '../data/find';
-import { home, type Lang } from '../i18n/content';
+import { projects } from '../data/projects';
+import { askSoon, askUrl, home, localePath, type Lang } from '../i18n/content';
 interface Props { lang: Lang; base?: string }
 const { lang, base = '' } = Astro.props;
-const t = home[lang].finder;
+const t = home[lang].finder, ask = home[lang].ask;
 const list = entries(lang);
+const reasons = home[lang].hero.board.map((b) => ({ slug: b.slug, ask: b.ask, why: b.why, facts: b.facts, value: b.value, unit: b.unit, title: projects.find((p) => p.slug === b.slug)!.short, url: `${localePath(lang, '/')}work/${b.slug}/` }));
 const tools = ['Python', 'XGBoost', 'scikit-learn', 'pandas', 'PySpark', 'SQL', 'C# / .NET', 'Java', 'FastAPI', 'React', 'Azure', 'PostgreSQL', 'LangGraph', 'Claude API', 'MCP', 'Power BI']
   .map((tool) => ({ tool, icon: toolIcon(tool), n: hits(tool) })).filter((x) => x.n > 0);
 // links to a section of the home page need the way back from a project page
 const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
 ---
-<dialog class="finder" id="finder" closedby="any" aria-labelledby="finder-title" data-lenis-prevent>
+{/* follows the reader down every page; on the home page only once the bar on the first screen is gone */}
+<button class="ask-dock" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" title={`${ask.openLong} (Ctrl K)`}><i class="ask-rs" aria-hidden="true">rs</i><span class="ask-long">{ask.dock}</span><span class="ask-short" aria-hidden="true">{ask.barGo}</span>{askSoon && <em class="ask-soon mono">{ask.soon.tag}</em>}</button>
+<dialog class="finder" id="finder" closedby="any" aria-labelledby="finder-title" data-lenis-prevent data-ask={askUrl}>
   <div class="finder-box">
     <div class="finder-top">
-      <h2 class="sr-only" id="finder-title">{t.title}</h2>
+      <h2 class="sr-only" id="finder-title">{askSoon ? t.title : ask.openLong}</h2>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.500 15.500l5 5" /></svg>
-      <input type="text" id="finder-input" placeholder={t.placeholder} aria-label={t.title} autocomplete="off" spellcheck="false" enterkeyhint="search" />
-      <button class="finder-close mono" type="button" aria-label={t.close}>Esc</button>
+      <input type="text" id="finder-input" placeholder={askSoon ? ask.soon.placeholder : ask.placeholder} aria-label={askSoon ? t.title : ask.openLong} maxlength="300" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+      <button class="finder-close mono" type="button" aria-label={t.close}><span>Esc</span></button>
     </div>
+        {askSoon && <p class="ask-build"><i class="ask-rs" aria-hidden="true">rs</i><span><b>{ask.soon.title}</b> {ask.soon.body}</span></p>}
+        {/* what was typed, as a question: Enter sends it */}
+        <button class="ask-go" type="button" hidden><span class="mono">{ask.barGo}</span><b></b><kbd class="mono">{ask.enter} ↵</kbd></button>
+        <div class="ask-why"><p class="mono">{ask.why}</p>{reasons.map((r) => <button type="button" data-find="" data-why={r.slug} aria-pressed="false"><Logo slug={r.slug} size={26} />{r.title}</button>)}</div>
+        {!askSoon && <div class="ask-try"><p class="mono">{ask.try}</p>{ask.examples.slice(0, 2).map((q) => <button type="button" data-question={q}>{q}</button>)}</div>}
+        <section class="ask-answer" aria-label={ask.label} hidden>
+          <button class="ask-back mono" type="button">{ask.back}</button>
+          <h3 class="ask-question"></h3>
+          <p class="ask-wait mono" role="status"></p>
+          <div class="ask-text" aria-live="polite"></div>
+          <a class="ask-write" href={`${base}#contact`} hidden>{ask.write}</a>
+          <div class="ask-sources" hidden><h4 class="mono"></h4><ol></ol></div>
+          <p class="ask-note">{ask.note}</p>
+        </section>
+        <script is:inline type="application/json" class="ask-words" set:html={JSON.stringify({ lang, base, reasons, own: ask.own, note: ask.note, again: askSoon ? ask.soon.placeholder : ask.again, first: askSoon ? ask.soon.placeholder : ask.placeholder, searching: ask.searching, reading: ask.reading, sources: ask.sources, also: ask.also, kinds: ask.kinds, states: ask.states }).replace(/</g, '\\u003c')} />
+        <p class="ask-browse mono">{ask.browse}</p>
     <div class="finder-tools" role="group" aria-label={t.tools}>
       {tools.map(({ tool, icon, n }) => <button type="button" data-tool={tool} data-re={pattern(tool)} aria-pressed="false">{icon && <img src={`/images/brands/${icon}.svg`} alt="" width="18" height="18" loading="lazy" />}{tool}<small>{n}</small></button>)}
     </div>
