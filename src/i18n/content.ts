@@ -68,12 +68,12 @@ export const home = {
     experience: {
       label: 'Where I have been', title: 'Built across', titleEm: 'the stack.',
       timeline: [
-        { when: '2020 to 2024', what: 'BTech, Big Data Computer Science', where: 'SRM University · Chennai, India', stop: 'Chennai', body: 'Distributed data and algorithms. Both IEEE papers came from here.', tags: [] as string[] },
+        { when: '2020 to 2024', what: 'BTech Computer Science and Engineering', where: 'SRM Institute of Science and Technology · Chennai, India', stop: 'Chennai', body: 'Specialization in Big Data Analytics, First Class with Distinction. Both IEEE papers came from here.', tags: [] as string[] },
         { when: '2024 to 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', stop: 'Remote · USA', body: 'Backend APIs, access control and compliance workflows for a cybersecurity startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
         { when: '2025 to now', what: 'MSc Data Science', where: 'Hochschule Fulda · Germany', stop: 'Fulda', body: 'Statistics, ML and data engineering. Most projects here grew from it.', tags: [] as string[] },
       ],
       papersLabel: 'Research', papersTitle: 'Published twice.', papersEm: 'Both with IEEE.', papersRead: 'Read the paper', papersCase: 'See the project',
-      papers: ['Windmill pitch prediction with XGBoost and residual correction', 'A DeFi platform for transparent agricultural finance'],
+      papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
       more: 'More coming',
       leg: 'Leg', years: 'Years', status: 'Status', done: 'Completed', now: 'Now', next: 'Next stop', nextVal: 'Your team',
     },
@@ -151,12 +151,12 @@ export const home = {
     experience: {
       label: 'Wo ich war', title: 'Vom Backend', titleEm: 'bis zum Modell.',
       timeline: [
-        { when: '2020 bis 2024', what: 'B.Tech. Big Data Computer Science', where: 'SRM University · Chennai, Indien', stop: 'Chennai', body: 'Verteilte Daten und Algorithmen. Beide IEEE Paper entstanden hier.', tags: [] as string[] },
+        { when: '2020 bis 2024', what: 'B.Tech. Computer Science and Engineering', where: 'SRM Institute of Science and Technology · Chennai, Indien', stop: 'Chennai', body: 'Schwerpunkt Big Data Analytics, Abschluss „First Class with Distinction“. Beide IEEE Paper entstanden hier.', tags: [] as string[] },
         { when: '2024 bis 2025', what: 'Associate Software Engineer', where: 'EigenSecure · USA, remote', stop: 'Remote · USA', body: 'Backend APIs, Zugriffskontrolle und Compliance Abläufe für ein Cybersecurity Startup.', tags: ['C# / .NET', 'REST APIs', 'SQL', 'Agile'] },
         { when: '2025 bis heute', what: 'M.Sc. Data Science', where: 'Hochschule Fulda · Deutschland', stop: 'Fulda', body: 'Statistik, ML und Data Engineering. Die meisten Projekte hier sind daraus entstanden.', tags: [] as string[] },
       ],
       papersLabel: 'Forschung', papersTitle: 'Zweimal veröffentlicht.', papersEm: 'Beide bei IEEE.', papersRead: 'Paper lesen', papersCase: 'Zum Projekt',
-      papers: ['Vorhersage des Blattwinkels von Windkraftanlagen mit XGBoost und Fehlerkorrektur', 'Transparente Agrarfinanzierung auf der Blockchain'],
+      papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
       more: 'Fortsetzung folgt',
       leg: 'Etappe', years: 'Jahre', status: 'Status', done: 'Abgeschlossen', now: 'Jetzt', next: 'Nächster Halt', nextVal: 'Ihr Team',
     },

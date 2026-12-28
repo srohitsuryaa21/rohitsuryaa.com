@@ -22,7 +22,7 @@ const glyphs = [0, 1, 2];
 const places = ['srm.webp', 'eigensecure.webp', 'fulda.svg'];
 // the organisations in the introduction: a logo, plus the name where the logo is only a symbol
 const orgs: Record<string, { file: string; alt: string; name?: string; w: number; h: number }> = {
-  srm: { file: 'srm.webp', alt: 'SRM University', w: 445, h: 150 }, eigensecure: { file: 'eigensecure.webp', alt: '', name: 'EigenSecure', w: 133, h: 160 },
+  srm: { file: 'srm.webp', alt: 'SRM Institute of Science and Technology', w: 445, h: 150 }, eigensecure: { file: 'eigensecure.webp', alt: '', name: 'EigenSecure', w: 133, h: 160 },
   ieee: { file: 'ieee.svg', alt: 'IEEE', w: 512, h: 150 }, fulda: { file: 'fulda.svg', alt: 'Hochschule Fulda', w: 1586, h: 414 },
 };
 const manifesto = t.about.manifesto.split(/(\{\w+\}[.,]?)/).map((part) => { const m = part.match(/^\{(\w+)\}([.,]?)$/); return m ? { org: orgs[m[1]], end: m[2] } : { text: part }; });

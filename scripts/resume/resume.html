@@ -2,195 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Résumé</title>
-<!-- One template for both résumés. ?lang=de renders the German one. Printed to A4 PDF with Chrome: node scripts/resume/render.mjs
-     Content follows the website (src/data/projects.ts, src/i18n/content.ts). No dashes in the text. -->
+<title>CV</title>
+<!-- One template for both CVs. ?lang=de renders the German one. Printed to A4 PDF with Chrome: node scripts/resume/render.mjs
+     Built for applicant tracking systems: one column, standard headings, no graphics, tables or text in the page margins.
+     Calibri on purpose: Chrome writes a variable web font into a PDF as shapes (Type 3), which some readers handle badly.
+     German compounds carry their hyphens here; that is spelling, not style. -->
 <style>
-  @font-face { font-family: 'Manrope'; src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
-  @font-face { font-family: 'Manrope'; src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; unicode-range: U+0100-024F; }
-  @page { size: A4; margin: 11mm 13mm 10mm; }
-  :root { --ink: #151513; --dim: #5d5a54; --line: #d9d4ca; --accent: #e8431a; }
+  @page { size: A4; margin: 13mm 17mm 12mm; }
+  :root { --ink: #161614; --dim: #55524c; --line: #cfcac0; --accent: #b8330f; }
   * { box-sizing: border-box; }
-  html { font: 400 8.7pt/1.38 'Manrope', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  html[lang=de] { font-size: 8.5pt; line-height: 1.34; } /* German runs longer; keeps it on two pages */
-  body { margin: 0; }
+  html { font: 400 10.4pt/1.27 Calibri, Carlito, Arial, sans-serif; color: var(--ink); font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, p, ul, h1, h2, h3 { margin: 0; }
   a { color: inherit; text-decoration: none; }
-  header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
-  h1 { margin: 0; font-size: 22pt; line-height: 1; font-weight: 800; letter-spacing: -.035em; }
-  .role { margin: 4px 0 0; font-size: 10.5pt; font-weight: 600; color: var(--accent); }
-  .mark { font-size: 20pt; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
-  .mark sup { font-size: 8pt; color: var(--accent); letter-spacing: 0; }
-  .contact { margin: 7px 0 0; color: var(--dim); font-size: 8.3pt; line-height: 1.55; }
-  .contact b { color: var(--ink); font-weight: 600; }
-  section { margin-top: 9px; }
-  h2 { margin: 0 0 4px; font-size: 8pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-  h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  p { margin: 0; }
-  .item { margin-top: 5px; break-inside: avoid; }
-  .item-head { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; }
-  .item-head b { font-weight: 700; font-size: 9.4pt; }
-  .item-head i { font-style: normal; color: var(--dim); }
-  .when { color: var(--dim); font-size: 8.2pt; white-space: nowrap; }
-  ul { margin: 3px 0 0; padding-left: 13px; }
-  li { margin: 1px 0; }
-  li::marker { color: var(--accent); }
-  .stack { margin-top: 2px; color: var(--dim); font-size: 8.1pt; }
-  .stack a, .stack b { color: var(--ink); font-weight: 400; }
-  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 2px 10px; }
-  .skills dt { font-weight: 700; }
-  .skills dd { margin: 0; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 18px; }
-  .two li { font-size: 8.2pt; white-space: nowrap; }
-  .two b, .cert { font-weight: 600; }
-  .cert { border-bottom: .7px solid var(--accent); }
-  .demo { white-space: nowrap; }
-  .by { color: var(--dim); font-size: 7.7pt; }
+  h1 { font-size: 23pt; font-weight: 700; line-height: 1.1; }
+  .role { margin-top: 3px; font-size: 12pt; font-weight: 700; color: var(--accent); }
+  .contact { margin-top: 5px; color: var(--dim); }
+  h2 { margin: 11px 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--line); font-size: 12.5pt; font-weight: 700; color: var(--accent); break-after: avoid; }
+  .item { margin-top: 6px; break-inside: avoid; }
+  h2 + .item { margin-top: 0; }
+  .head { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+  h3 { font-size: 11pt; font-weight: 700; }
+  .when { flex: none; color: var(--dim); }
+  .org { color: var(--dim); }
+  .sub { font-size: 10.4pt; font-weight: 400; color: var(--dim); }
+  ul { padding-left: 14px; }
+  li { margin-top: 1.5px; }
+  .links { color: var(--dim); }
+  .links a, .certs a, .pubs a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+  .nb { white-space: nowrap; }
+  .skills p { margin-top: 2px; }
 </style>
 </head>
 <body>
 <div id="cv"></div>
 <script>
+const demo = (repo) => `https://srohitsuryaa21.github.io/${repo}/`;
 const C = {
   en: {
-    role: 'Software Developer and Data Scientist',
-    place: 'Fulda, Hessen, Germany',
-    h: { summary: 'Summary', exp: 'Experience', projects: 'Selected projects', edu: 'Education', skills: 'Technical skills', pubs: 'Publications', certs: 'Certificates', langs: 'Languages', stack: 'Stack', demo: 'Live demo' },
-    summary: 'Software developer and data scientist, currently doing an MSc in Data Science at Hochschule Fulda. One year of professional experience building enterprise software for a US cybersecurity startup, two IEEE papers in applied machine learning, and practical work on AI agents built with LangGraph and the Claude API. I care about the model, and just as much about the API around it, the pipeline that ships it, and whether the result actually helps.',
+    title: 'CV',
+    role: 'Data Science, Machine Learning and AI | Software Development',
+    place: 'Fulda, Germany',
+    h: { summary: 'Summary', exp: 'Work Experience', edu: 'Education', skills: 'Technical Skills', projects: 'Projects', pubs: 'Publications', certs: 'Certifications', langs: 'Languages', tools: 'Technologies', code: 'Code', demo: 'Live demo' },
+    summary: 'MSc Data Science student at Hochschule Fulda with over a year of professional software development experience in C#/.NET, SQL and REST APIs at a US cybersecurity startup. Builds machine learning models in Python and ships them behind tested APIs and dashboards, from an XGBoost model for sensor production at JUMO to AI agents with LangGraph and the Claude API. Co-author of two IEEE papers. Seeking a working student position (Werkstudent) or internship in data science, data analytics or AI, available immediately for up to 20 hours per week during the semester.',
     jobs: [{
-      title: 'Associate Software Engineer', org: 'EigenSecure, remote (USA)', when: 'Mar 2024 to Apr 2025',
-      points: [
-        'Turned business and security requirements into backend features, REST APIs and proofs of concept in an Agile Scrum team.',
-        'Built features around access control, evidence workflows and compliance data across MySQL, PostgreSQL and MongoDB.',
-        'Improved SQL queries, data workflows and CI/CD pipelines for reliable deployments and traceable audit trails.',
-        'Kept engineering and product stakeholders informed, balancing security needs with delivery speed.',
+      t: 'Associate Software Engineer', o: 'EigenSecure, USA (remote)', when: 'Mar 2024 – Apr 2025',
+      p: [
+        'Developed backend features and REST APIs in C#/.NET for an enterprise information security management system (ISMS), covering access control, evidence workflows and compliance data.',
+        'Wrote and optimized SQL queries and data workflows across PostgreSQL, MySQL and MongoDB.',
+        'Maintained CI/CD pipelines for reliable deployments and traceable audit trails.',
+        'Turned business and security requirements into working features with product stakeholders in a Scrum team.',
       ],
     }],
-    projects: [
-      { t: 'JUMO Laser Trimming', s: 'Industrial ML, MSc team project with JUMO', when: 'Apr to Jul 2026', p: ['Predicted the laser correction for platinum temperature sensors from eight production files (47,115 substrates). Owned the framing, source inventory, join audits, part number parser, trust controls, the NCTr target fix and the end to end smoke test.', 'Optuna tuned XGBoost cut RMSE from 0.1044 (linear baseline) to 0.0202 with 99.63% inside the ±0.1 tolerance; tolerance class model at 0.944 weighted F1. Served through FastAPI and React with MLflow model versions, AI labels and an audit history, deployed to Azure.'], st: 'Python, XGBoost, Optuna, MLflow, FastAPI, React, SQLite, Azure', l: 'Team of six, Hochschule Fulda' },
-      { t: 'Windmill Pitch Prediction', s: 'IEEE ICEMCE 2023', when: 'Feb to Jun 2024', p: ['Published version: 96% accuracy, error cut from 8.6% to 2.3% and modelled output up 21% (841.54 to 1,019.41 kWh in a day).', 'Rebuilt on six months of simulated 10 minute data for three 250 kW turbines: 26 features, XGBoost plus a second model trained on its errors: pitch error from 33.95% (linear baseline) to 1.11%.'], st: 'Python, XGBoost, time series, simulation, statistical evaluation', l: 'DOI 10.1109/ICEMCE57940.2023.10433983', d: [['', 'windmill-pitch-prediction']] },
-      { t: 'Supply Chain Intelligence', s: 'Forecasting and analytics pipeline', when: '2025', p: ['Forecast weekly demand on 110,123 real Olist orders. With 86 weeks of history, SARIMA beat XGBoost and every baseline (MAPE 18.5% against 26.9%), inside the 20% benchmark.', 'Added EOQ and safety stock, delivery analysis (promised 23.4 days, delivered in 11.9, 92.1% on time) and risk scores for 881 sellers, in a Plotly Dash dashboard.'], st: 'Python, Pandas, NumPy, SARIMA, XGBoost, SQL, Plotly Dash', l: 'github.com/srohitsuryaa21/supply-chain-forecasting', d: [['', 'supply-chain-forecasting']] },
-      { t: 'Vehicle Concierge', s: 'AI adviser for any car, in any country', when: '2026', p: ['Built a LangGraph flow around the Claude API that identifies any car by name, VIN or need, confirms it in public records (NHTSA, Wikidata) and finds current prices on the web.', 'The model may only quote a price: Python checks every figure against the quoted text and deletes any sentence with an unsourced amount. 49 tests and 14 recorded questions run without calling the model.'], st: 'Python, LangGraph, Claude API, FastAPI, Pydantic, pytest', l: 'github.com/srohitsuryaa21/luxury-concierge-agent', d: [['', 'luxury-concierge-agent']] },
-      { t: 'Forage job simulations', s: 'British Airways and BCG X', when: 'Dec 2026', p: ['British Airways: ranked 49,281 booking attempts with CatBoost (ROC AUC 0.798); the top tenth booked at 44.8%, three times the average. Lounge forecasts for 1,345 October departures came within 1.3% for Club and First.', 'BCG X churn: random forest on 12,000 synthetic customers. Price features raised average precision from 0.187 to 0.230 in all five folds; the riskiest 300 accounts held 67 of 207 departures, 3.24 times a random list.', 'BCG X GenAI: rule based finance chatbot on Apple, Microsoft and Tesla 10-K data that cites the filings for every answer and never invents missing growth. Tests cover all 45 question combinations.'], st: 'Python, CatBoost, scikit-learn, pandas, rule based NLP', l: 'github.com/srohitsuryaa21', d: [['Airline', 'ba-airline-analytics'], ['Churn', 'bcg-x-powerco-churn'], ['Chatbot', 'bcg-genai-financial-chatbot']] },
-      { t: 'MCP Document Chat', s: 'Model Context Protocol, Anthropic course project', when: 'Dec 2026', p: ['Built an MCP server and client in Python that let Claude read and edit documents from a command line chat, starting from Anthropic’s course files. Added a summarize command, fixed several crashes and wrote five demos on sampling, notifications, roots, raw JSON messages and StreamableHTTP. All 21 tests run without an API key.'], st: 'Python, MCP, Claude API, asyncio, unittest', l: 'github.com/srohitsuryaa21/mcp-course-projects', d: [['', 'mcp-course-projects']] },
-      { t: 'FinGuard PayOps', s: 'Payment operations platform', when: '', p: ['Seven explainable fraud rules add risk points (review from 70, block from 90), with every reason stored, compliance alerts, an analyst approve or reject flow and an audit log of every step.', 'Java 21 and Spring Boot backend, React dashboard and a Python scoring service, with tests for the fraud rules and incidents.'], st: 'Java, Spring Boot, PostgreSQL, React', l: 'github.com/srohitsuryaa21/FinGuard-PayOps', d: [['', 'FinGuard-PayOps']] },
-      { t: 'DeFi Farmer Platform', s: 'IEEE ICSCSS 2024', when: '2024', p: ['Wrote Ethereum smart contracts for loans, payments, insurance and supply chain tracking for small farmers, with a Web3.py backend tested on a local Ganache network. Modelled adoption of digital records rose from under 50% to about 80%.'], st: 'Solidity, Ethereum, Web3.py, Ganache', l: 'DOI 10.1109/ICSCSS60660.2024.10625462', d: [['', 'defi_Farmer_Platform']] },
-      { t: 'Aviation Delay Ontology', s: 'Data pipeline and Power BI', when: '', p: ['Modelled 63,029 US flights from June 2018 as connected flight and airport objects in the style of Palantir Foundry, with the same transforms in pandas and PySpark, reported in Power BI.', 'Chicago O’Hare averaged 21.1 minutes of arrival delay against 13.6 at Atlanta, with 32% of flights delayed against 24%.'], st: 'Python, pandas, PySpark, Power BI', l: 'github.com/srohitsuryaa21/aviation-delay-ontology', d: [['', 'aviation-delay-ontology']] },
-      { t: 'SOC Silverstone', s: 'Formula 1 telemetry analysis', when: '2026', p: ['Inferred battery deployment from speed and throttle in public FastF1 telemetry for the 2026 British Grand Prix: the speed stalled while flat out on 76% of 5,540 runs down a straight.', 'Across 90 tyre stints, deployment and tyre wear were unrelated (r = −0.04); per session results pointed in opposite directions, a small sample trap. Deployment mattered for straight line speed: Antonelli gained 7.9 km/h over his teammate.'], st: 'Python, FastF1, statistics', l: 'github.com/srohitsuryaa21/SOC-Silverstone-2026', d: [['', 'SOC-Silverstone-2026']] },
-      { t: 'Employee Attrition Prediction', s: 'Explainable machine learning', when: 'Dec 2022 to Feb 2023', p: ['On IBM’s HR dataset (1,470 employees, 16.1% left), compared four models by AUC rather than accuracy; logistic regression won with AUC 0.80. Found and replaced a synthetic data stand-in that had capped results near chance.', 'Explained the drivers: 30.5% of employees on overtime left against 10.4% without; sales representatives left at 39.8%.'], st: 'Python, Scikit-learn, Pandas, classification, explainability', l: 'github.com/srohitsuryaa21/employee-attrition-prediction', d: [['', 'employee-attrition-prediction']] },
-      { t: 'Personal portfolio', s: 'rohitsuryaa.com', when: '2025 to now', p: ['Bilingual website in English and German where every case study is an interactive scroll story built from the project’s own data, with full fallbacks for reduced motion and screen readers.'], st: 'Astro, TypeScript, GSAP, CSS', l: 'rohitsuryaa.com' },
-    ],
     edu: [
-      { t: 'MSc Data Science', o: 'Hochschule Fulda, Germany', when: 'Apr 2025 to now', f: 'Machine learning, big data and distributed systems, data mining and predictive analytics, process mining, visualisation and BI, research methods, data ethics and GDPR.' },
-      { t: 'BTech Big Data Computer Science', o: 'SRM University, Chennai, India', when: 'Sep 2020 to Jun 2024', f: 'Big data systems, distributed systems, data structures and algorithms, databases, software engineering.' },
+      { t: 'MSc Data Science', o: 'Hochschule Fulda – University of Applied Sciences, Germany', when: 'Apr 2025 – Apr 2028 (expected)',
+        p: ['Focus: data mining and predictive analytics, big data, data visualization, process mining, mathematics for data science, data ethics and law.', 'Research project and seminar on process mining algorithms, both graded 1.7 (good; German scale, 1.0 is best).'] },
+      { t: 'BTech Computer Science and Engineering, specialization in Big Data Analytics', o: 'SRM Institute of Science and Technology, Chennai, India', when: 'Sep 2020 – Jun 2024',
+        p: ['First Class with Distinction, CGPA 9.24 out of 10 (10 is best). Taught in English.', 'Courses: artificial intelligence, deep learning, data mining and analytics, databases, algorithms, software engineering.'] },
     ],
     skills: [
-      ['Data and ML', 'Python, Pandas, NumPy, Scikit-learn, XGBoost, CatBoost, PyTorch, TensorFlow, SARIMA, time series, classification, explainability, statistics'],
-      ['AI agents', 'LangGraph, RAG, Model Context Protocol (MCP), Claude API, FastAPI, Pydantic, ChromaDB, Ollama, pytest, offline evaluation'],
-      ['Software', 'C#, .NET, ASP.NET Core, Blazor, Java, Spring Boot, REST APIs, JavaScript, TypeScript, React'],
-      ['Data and BI', 'SQL, PostgreSQL, MySQL, MongoDB, SQLite, PySpark, ETL, Power BI, Plotly Dash, Tableau'],
-      ['Cloud and delivery', 'Azure, Docker, GitHub Actions, Jenkins, CI/CD, Git, Linux'],
+      ['Programming', 'Python, SQL, C#, Java, TypeScript, JavaScript'],
+      ['Data science and machine learning', 'pandas, NumPy, scikit-learn, XGBoost, CatBoost, Optuna, MLflow, PyTorch (coursework), time series forecasting (SARIMA), classification, regression, feature engineering, model evaluation, statistics'],
+      ['AI and large language models', 'LLM agents, LangGraph, retrieval-augmented generation (RAG), Model Context Protocol (MCP), Claude API, Ollama'],
+      ['Data engineering and BI', 'ETL, data pipelines, PostgreSQL, MySQL, MongoDB, SQLite, PySpark, Power BI, Plotly Dash, Microsoft Excel'],
+      ['Software and cloud', '.NET, ASP.NET Core, Blazor, Spring Boot, FastAPI, React, REST APIs, Docker, Microsoft Azure, CI/CD, GitHub Actions, pytest, Git, Linux, Agile/Scrum'],
+    ],
+    projects: [
+      { t: 'JUMO Laser Trimming', o: 'MSc team project with JUMO', when: 'Apr 2026 – Jul 2026',
+        p: ['Predicts the laser correction for platinum temperature sensors: a tuned XGBoost model with a corrected training target cut RMSE from the 0.1044 baseline to 0.0202, with 99.63% of predictions within the ±0.1 tolerance.',
+          'My part in the team of six: problem framing, data audits and joins across eight production files (47,115 substrates), the part number parser, the target correction and the end-to-end test.',
+          'Delivered as a FastAPI and React application on Azure with MLflow model versions and an audit trail.'],
+        k: 'Python, XGBoost, Optuna, MLflow, FastAPI, React, SQLite, Azure' },
+      { t: 'Supply Chain Intelligence', o: 'Demand forecasting and analytics', when: '2025',
+        p: ['Forecast weekly demand from 98,666 real e-commerce orders. SARIMA reached 18.5% MAPE on eight held-out weeks (XGBoost: 26.9%) and cut the average error by 37% against repeating the last week.',
+          'Added safety stock, delivery analysis and risk scores for 881 sellers in a Plotly Dash dashboard.'],
+        k: 'Python, pandas, SARIMA, XGBoost, Plotly Dash', c: 'supply-chain-forecasting' },
+      { t: 'Vehicle Concierge', o: 'AI agent for car research', when: '2026',
+        p: ['LangGraph agent on the Claude API that identifies a car by name, VIN or need, confirms it in public records and finds current prices on the web.',
+          'Python checks every price against its quoted source and removes unsourced amounts. 49 automated tests and 14 evaluation scenarios run in CI without calling the model.'],
+        k: 'Python, LangGraph, Claude API, FastAPI, Pydantic, pytest', c: 'luxury-concierge-agent' },
+      { t: 'Windmill Pitch Prediction', o: 'Published at IEEE ICEMCE 2023', when: '2023, follow-up 2026',
+        p: ['Paper: 96% accuracy in predicting energy output, pitch error rate reduced from 8.6% to 2.3%.',
+          'Follow-up on simulated data for three 250 kW turbines: XGBoost with 26 features plus a second model for its residuals lowered the mean absolute error from 0.173° (linear regression) to 0.004°.'],
+        k: 'Python, XGBoost, time series, simulation', c: 'windmill-pitch-prediction' },
+      { t: 'Data science job simulations', o: 'British Airways and BCG X, on Forage', when: 'Dec 2026',
+        p: ['British Airways: ranked 49,281 booking attempts with CatBoost (ROC AUC 0.798); the top tenth booked at 44.8%, against 15% overall.',
+          'BCG X: churn model on synthetic customer data; its 300 riskiest accounts held 3.2 times as many departures as a random list.'],
+        k: 'Python, CatBoost, scikit-learn, pandas', c: 'ba-airline-analytics' },
+      { t: 'Aviation Delay Ontology', o: 'Data pipeline and Power BI report', when: '2026',
+        p: ['Cleaned and modeled 63,029 US flights in pandas, with equivalent PySpark transforms, and reported delays in Power BI: 32% of flights delayed at Chicago O’Hare against 24% at Atlanta.'],
+        k: 'Python, pandas, PySpark, Power BI', c: 'aviation-delay-ontology' },
+      { t: 'FinGuard PayOps', o: 'Payment operations platform', when: '2026',
+        p: ['Seven explainable fraud rules, analyst approval and an audit log, with a tested Java 21 backend.'],
+        k: 'Java, Spring Boot, PostgreSQL, React, Docker', c: 'FinGuard-PayOps' },
     ],
     pubs: [
-      'Windmill pitch prediction with XGBoost and residual correction. IEEE ICEMCE, 2023. DOI 10.1109/ICEMCE57940.2023.10433983',
-      'A DeFi platform for transparent agricultural finance. IEEE ICSCSS, 2024. DOI 10.1109/ICSCSS60660.2024.10625462',
+      ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'M. S. Minu, Rohit Suryaa S, Jovan Titus J, Sharan S. IEEE ICEMCE, Dec 2023.', '10.1109/ICEMCE57940.2023.10433983'],
+      ['Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts', 'M. S. Minu, S. Rohit Suryaa, J. Jovan Titus, S. Sharan. IEEE ICSCSS, Jul 2024.', '10.1109/ICSCSS60660.2024.10625462'],
     ],
-    certs: [
-      ['IBM Data Science Professional Certificate', 'IBM, Coursera, 2026', 'https://coursera.org/verify/professional-cert/F1YLH4B5XP6V'],
-      ['BCG GenAI Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/bcg-genai-job-simulation.pdf'],
-      ['BCG Data Science Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/bcg-data-science-job-simulation.pdf'],
-      ['British Airways Data Science Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/british-airways-data-science-job-simulation.pdf'],
-      ['Model Context Protocol: Advanced topics', 'Claude Academy, 2026', 'https://academy.claude.com/verify/bb732a16d4142776a2b9644abcf6f004'],
-      ['Introduction to Model Context Protocol', 'Claude Academy, 2026', 'https://academy.claude.com/verify/443a036c830c594c6829f8144a8dbaa6'],
-      ['AI Fluency: Framework and foundations', 'Claude Academy, 2026', 'https://academy.claude.com/verify/9d468663612bbefa93a01664cdad0e3d'],
-      ['Introduction to generative AI and agents', 'Microsoft Learn, 2026', 'https://rohitsuryaa.com/certificates/microsoft-generative-ai-and-agents.pdf'],
-      ['AI Foundations', 'OpenAI Academy, 2026', 'https://www.credential.net/a2da5c6f-281a-4ea5-97a9-4e125786750c'],
-    ],
-    langs: 'English: fluent (C1+) · German: A2, improving · Tamil: native',
+    langs: 'English: fluent (C1) | German: basic (A2), currently improving | Tamil: native',
   },
   de: {
-    role: 'Softwareentwickler und Data Scientist',
-    place: 'Fulda, Hessen, Deutschland',
-    h: { summary: 'Profil', exp: 'Berufserfahrung', projects: 'Ausgewählte Projekte', edu: 'Ausbildung', skills: 'Technische Kenntnisse', pubs: 'Veröffentlichungen', certs: 'Zertifikate', langs: 'Sprachen', stack: 'Stack', demo: 'Live Demo' },
-    summary: 'Softwareentwickler und Data Scientist, derzeit im Master Data Science an der Hochschule Fulda. Ein Jahr Berufserfahrung in der Entwicklung von Unternehmenssoftware für ein Startup aus den USA im Bereich Cybersecurity, zwei Veröffentlichungen bei IEEE zu angewandtem Machine Learning und praktische Erfahrung mit Agentensystemen auf Basis von LangGraph und der Claude API. Mir ist das Modell wichtig, aber genauso die API drumherum, die Pipeline, die es ausliefert, und ob das Ergebnis wirklich hilft.',
+    title: 'Lebenslauf',
+    role: 'Data Science, Machine Learning und KI | Softwareentwicklung',
+    place: 'Fulda',
+    h: { summary: 'Profil', exp: 'Berufserfahrung', edu: 'Ausbildung', skills: 'Technische Kenntnisse', projects: 'Projekte', pubs: 'Veröffentlichungen', certs: 'Zertifikate', langs: 'Sprachen', tools: 'Technologien', code: 'Code', demo: 'Live-Demo' },
+    summary: 'Masterstudium Data Science an der Hochschule Fulda und mehr als ein Jahr Berufserfahrung in der Softwareentwicklung mit C#/.NET, SQL und REST-APIs bei einem US-amerikanischen Cybersecurity-Startup. Entwicklung von Machine-Learning-Modellen in Python und deren Einsatz hinter getesteten APIs und Dashboards, vom XGBoost-Modell für die Sensorfertigung bei JUMO bis zu KI-Agenten mit LangGraph und der Claude API. Zwei IEEE-Veröffentlichungen in Koautorschaft. Gesucht: Werkstudententätigkeit oder Praktikum in Data Science, Data Analytics oder KI, ab sofort, bis zu 20 Stunden pro Woche im Semester.',
     jobs: [{
-      title: 'Associate Software Engineer', org: 'EigenSecure, remote (USA)', when: 'März 2024 bis April 2025',
-      points: [
-        'Anforderungen aus Geschäft und Sicherheit in Funktionen für das Backend, REST APIs und Prototypen umgesetzt, in einem agilen Team mit Scrum.',
-        'Funktionen rund um Zugriffskontrolle, Nachweisprozesse und Daten für Compliance entwickelt, mit MySQL, PostgreSQL und MongoDB.',
-        'Abfragen in SQL, Datenabläufe und Pipelines für CI/CD verbessert, für zuverlässige Deployments und nachvollziehbare Prüfpfade.',
-        'Entwicklung und Produktmanagement regelmäßig über Fortschritt und Abwägungen informiert und dabei Sicherheit und Liefertempo in Einklang gebracht.',
+      t: 'Associate Software Engineer', o: 'EigenSecure, USA (remote)', when: '03/2024 – 04/2025',
+      p: [
+        'Entwicklung von Backend-Funktionen und REST-APIs in C#/.NET für ein Informationssicherheits-Managementsystem (ISMS), unter anderem für Zugriffskontrolle, Nachweisprozesse und Compliance-Daten.',
+        'Erstellung und Optimierung von SQL-Abfragen und Datenabläufen mit PostgreSQL, MySQL und MongoDB.',
+        'Pflege von CI/CD-Pipelines für zuverlässige Deployments und nachvollziehbare Prüfpfade.',
+        'Umsetzung von Geschäfts- und Sicherheitsanforderungen in enger Abstimmung mit dem Produktmanagement in einem agilen Scrum-Team.',
       ],
     }],
-    projects: [
-      { t: 'JUMO Laser Trimming', s: 'Industrielles ML, Teamprojekt im Master mit JUMO', when: 'Apr. bis Juli 2026', p: ['Laserkorrektur für Platin Temperatursensoren aus acht Fertigungsdateien vorhergesagt. Mein Teil: Inventar, Join Prüfungen, Teilenummer Parser, Trust Controls, NCTr Zielkorrektur, End to End Test.', 'XGBoost senkte den RMSE von 0,1044 auf 0,0202 (99,63 % innerhalb ±0,1). FastAPI und React mit MLflow Versionen, KI Kennzeichnung und Audit Historie, auf Azure.'], st: 'Python, XGBoost, Optuna, MLflow, FastAPI, React, SQLite, Azure', l: 'Team aus sechs Personen, Hochschule Fulda' },
-      { t: 'Windmill Pitch Prediction', s: 'IEEE ICEMCE 2023', when: 'Feb. bis Juni 2024', p: ['Veröffentlichte Version: 96 % Genauigkeit, Fehler von 8,6 % auf 2,3 % gesenkt, modellierte Leistung plus 21 % (841,54 auf 1.019,41 kWh an einem Beispieltag).', 'Neu gebaut auf sechs Monaten simulierter 10 Minuten Daten für drei Anlagen mit 250 kW: 26 Merkmale, XGBoost plus ein zweites Modell auf dessen Fehlern, Fehler beim Blattwinkel von 33,95 % (lineare Baseline) auf 1,11 %.'], st: 'Python, XGBoost, Zeitreihen, Simulation, statistische Auswertung', l: 'DOI 10.1109/ICEMCE57940.2023.10433983', d: [['', 'windmill-pitch-prediction']] },
-      { t: 'Supply Chain Intelligence', s: 'Prognose und Analysepipeline', when: '2025', p: ['Wöchentliche Nachfrage auf 110.123 echten Olist Bestellungen prognostiziert. Mit 86 Wochen Historie schlug SARIMA XGBoost und alle Baselines (MAPE 18,5 % gegenüber 26,9 %), unter dem Richtwert von 20 %.', 'Dazu EOQ und Sicherheitsbestand, Lieferanalyse (23,4 Tage versprochen, in 11,9 geliefert, 92,1 % pünktlich) und Risikowerte für 881 Verkäufer, in einem Dashboard mit Plotly Dash.'], st: 'Python, Pandas, NumPy, SARIMA, XGBoost, SQL, Plotly Dash', l: 'github.com/srohitsuryaa21/supply-chain-forecasting', d: [['', 'supply-chain-forecasting']] },
-      { t: 'Vehicle Concierge', s: 'KI Berater für jedes Auto in jedem Land', when: '2026', p: ['Einen Ablauf in LangGraph rund um die Claude API gebaut, der jedes Auto über Name, Fahrgestellnummer oder Bedarf erkennt, in öffentlichen Daten (NHTSA, Wikidata) bestätigt und aktuelle Preise im Netz findet.', 'Das Modell darf einen Preis nur zitieren: Python prüft jede Zahl am zitierten Text und löscht jeden Satz mit einem Betrag ohne Quelle. 49 Tests und 14 aufgezeichnete Fragen laufen ohne einen Aufruf des Modells.'], st: 'Python, LangGraph, Claude API, FastAPI, Pydantic, pytest', l: 'github.com/srohitsuryaa21/luxury-concierge-agent', d: [['', 'luxury-concierge-agent']] },
-      { t: 'Jobsimulationen auf Forage', s: 'British Airways und BCG X', when: 'Dez. 2026', p: ['British Airways: 49.281 Buchungsversuche mit CatBoost bewertet (ROC AUC 0,798); im besten Zehntel buchten 44,8 %, dreimal so viele wie im Schnitt. Lounge Prognosen für 1.345 Abflüge im Oktober lagen für Club und First innerhalb von 1,3 %.', 'BCG X Abwanderung: Random Forest auf 12.000 synthetischen Kunden. Preismerkmale hoben die Average Precision in allen fünf Folds von 0,187 auf 0,230; die riskantesten 300 Kunden enthielten 67 von 207 Abgängen, 3,24 mal eine zufällige Liste.', 'BCG X GenAI: regelbasierter Finanz Chatbot auf 10-K Daten von Apple, Microsoft und Tesla, der für jede Antwort die Berichte nennt und fehlendes Wachstum nie erfindet. Tests decken alle 45 Fragekombinationen ab.'], st: 'Python, CatBoost, scikit-learn, pandas, regelbasiertes NLP', l: 'github.com/srohitsuryaa21', d: [['Airline', 'ba-airline-analytics'], ['Abwanderung', 'bcg-x-powerco-churn'], ['Chatbot', 'bcg-genai-financial-chatbot']] },
-      { t: 'MCP Document Chat', s: 'Model Context Protocol, Kursprojekt von Anthropic', when: 'Dez. 2026', p: ['MCP Server und Client in Python gebaut, mit denen Claude in einem Chat für die Kommandozeile Dokumente liest und bearbeitet, auf Basis der Kursdateien von Anthropic. Dazu ein neuer Befehl, behobene Abstürze und fünf Demos (Sampling, Notifications, Roots, rohe JSON Nachrichten, StreamableHTTP). Alle 21 Tests laufen ohne API Schlüssel.'], st: 'Python, MCP, Claude API, asyncio, unittest', l: 'github.com/srohitsuryaa21/mcp-course-projects', d: [['', 'mcp-course-projects']] },
-      { t: 'FinGuard PayOps', s: 'Plattform für Zahlungsabläufe', when: '', p: ['Plattform für Zahlungsabläufe: sieben erklärbare Betrugsregeln vergeben Risikopunkte (Prüfung ab 70, Sperre ab 90), jeder Grund wird gespeichert, dazu Compliance Warnungen, Freigabe oder Ablehnung durch Analysten und ein Audit Log jedes Schritts.', 'Backend mit Java 21 und Spring Boot, Dashboard in React und ein Scoring Service in Python, mit Tests für die Betrugsregeln und den Ablauf bei Vorfällen.'], st: 'Java, Spring Boot, PostgreSQL, React', l: 'github.com/srohitsuryaa21/FinGuard-PayOps', d: [['', 'FinGuard-PayOps']] },
-      { t: 'DeFi Farmer Platform', s: 'IEEE ICSCSS 2024', when: '2024', p: ['Smart Contracts für Ethereum geschrieben, die Kredite, Zahlungen, Versicherungen und die Nachverfolgung in der Lieferkette für Kleinbauern abwickeln, mit Backend in Web3.py und Tests in einem lokalen Netzwerk mit Ganache. Die modellierte Nutzung digitaler Nachweise stieg von unter 50 % auf etwa 80 %.'], st: 'Solidity, Ethereum, Web3.py, Ganache', l: 'DOI 10.1109/ICSCSS60660.2024.10625462', d: [['', 'defi_Farmer_Platform']] },
-      { t: 'Aviation Delay Ontology', s: 'Datenpipeline und Power BI', when: '', p: ['63.029 US Flüge aus dem Juni 2018 als verknüpfte Flug und Flughafen Objekte nach dem Vorbild von Palantir Foundry modelliert, mit denselben Transformationen in pandas und PySpark, ausgewertet in Power BI.', 'Chicago O’Hare kam im Schnitt auf 21,1 Minuten Ankunftsverspätung, Atlanta auf 13,6, mit 32 % gegenüber 24 % verspäteten Flügen.'], st: 'Python, pandas, PySpark, Power BI', l: 'github.com/srohitsuryaa21/aviation-delay-ontology', d: [['', 'aviation-delay-ontology']] },
-      { t: 'SOC Silverstone', s: 'Analyse von Telemetrie aus der Formel 1', when: '2026', p: ['Batterieeinsatz beim Großen Preis von Großbritannien 2026 aus Tempo und Gaspedal in öffentlicher FastF1 Telemetrie abgeleitet: Bei Vollgas brach das Tempo in 76 % von 5.540 Fahrten über eine Gerade ein.', 'Über 90 Reifenstints hingen Batterieeinsatz und Reifenverschleiß nicht zusammen (r = −0,04); je Session zeigten die Ergebnisse in entgegengesetzte Richtungen, eine Falle kleiner Stichproben. Entscheidend war der Einsatz für das Tempo auf der Geraden: Antonelli holte 7,9 km/h auf seinen Teamkollegen heraus.'], st: 'Python, FastF1, Statistik', l: 'github.com/srohitsuryaa21/SOC-Silverstone-2026', d: [['', 'SOC-Silverstone-2026']] },
-      { t: 'Employee Attrition Prediction', s: 'Erklärbares Machine Learning', when: 'Dez. 2022 bis Feb. 2023', p: ['Auf dem HR Datensatz von IBM (1.470 Mitarbeiter, 16,1 % gingen) vier Modelle nach AUC statt Genauigkeit verglichen; logistische Regression gewann mit AUC 0,80. Einen synthetischen Ersatzdatensatz, der nur Zufallswerte lieferte, ersetzt.', 'Die Treiber erklärt: Mit Überstunden gingen 30,5 %, ohne 10,4 %; im Vertrieb gingen 39,8 %.'], st: 'Python, Scikit-learn, Pandas', l: 'github.com/srohitsuryaa21/employee-attrition-prediction', d: [['', 'employee-attrition-prediction']] },
-      { t: 'Persönliches Portfolio', s: 'rohitsuryaa.com', when: '2025 bis heute', p: ['Zweisprachige Website auf Englisch und Deutsch, auf der jede Fallstudie eine interaktive Scroll Story aus den Daten des Projekts ist, mit vollständigen Alternativen für reduzierte Bewegung und Screenreader.'], st: 'Astro, TypeScript, GSAP, CSS', l: 'rohitsuryaa.com' },
-    ],
     edu: [
-      { t: 'M.Sc. Data Science', o: 'Hochschule Fulda, Deutschland', when: 'April 2025 bis heute', f: 'Machine Learning, Big Data und verteilte Systeme, Data Mining und Predictive Analytics, Process Mining, Visualisierung und BI, Forschungsmethoden, Datenethik und DSGVO.' },
-      { t: 'B.Tech. Big Data Computer Science', o: 'SRM University, Chennai, Indien', when: 'Sept. 2020 bis Juni 2024', f: 'Systeme für Big Data, verteilte Systeme, Datenstrukturen und Algorithmen, Datenbanken, Softwareentwicklung.' },
+      { t: 'M.Sc. Data Science', o: 'Hochschule Fulda', when: '04/2025 – 04/2028 (voraussichtlich)',
+        p: ['Schwerpunkte: Data Mining und Predictive Analytics, Big Data, Datenvisualisierung, Process Mining, Mathematik für Data Science, Datenethik und Datenrecht.', 'Forschungsprojekt und Masterseminar zu Algorithmen des Process Mining, jeweils Note 1,7.'] },
+      { t: 'B.Tech. Computer Science and Engineering, Schwerpunkt Big Data Analytics', o: 'SRM Institute of Science and Technology, Chennai, Indien', when: '09/2020 – 06/2024',
+        p: ['Abschluss „First Class with Distinction“, Gesamtnote (CGPA) 9,24 von 10 (10 = Bestnote). Studium auf Englisch.', 'Inhalte: künstliche Intelligenz, Deep Learning, Data Mining, Datenbanken, Algorithmen, Softwaretechnik.'] },
     ],
     skills: [
-      ['Data und ML', 'Python, Pandas, NumPy, Scikit-learn, XGBoost, CatBoost, PyTorch, TensorFlow, SARIMA, Zeitreihen, Klassifikation, Erklärbarkeit, Statistik'],
-      ['Agentensysteme', 'LangGraph, RAG, Model Context Protocol (MCP), Claude API, FastAPI, Pydantic, ChromaDB, Ollama, pytest, Evaluation ohne API'],
-      ['Software', 'C#, .NET, ASP.NET Core, Blazor, Java, Spring Boot, REST APIs, JavaScript, TypeScript, React'],
-      ['Daten und BI', 'SQL, PostgreSQL, MySQL, MongoDB, SQLite, PySpark, ETL, Power BI, Plotly Dash, Tableau'],
-      ['Cloud und DevOps', 'Azure, Docker, GitHub Actions, Jenkins, CI/CD, Git, Linux'],
+      ['Programmierung', 'Python, SQL, C#, Java, TypeScript, JavaScript'],
+      ['Data Science und Machine Learning', 'pandas, NumPy, scikit-learn, XGBoost, CatBoost, Optuna, MLflow, PyTorch (Studium), Zeitreihenprognosen (SARIMA), Klassifikation, Regression, Feature Engineering, Modellbewertung, Statistik'],
+      ['KI und Sprachmodelle', 'Large Language Models (LLMs), KI-Agenten, LangGraph, Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), Claude API, Ollama'],
+      ['Data Engineering und BI', 'ETL, Datenpipelines, PostgreSQL, MySQL, MongoDB, SQLite, PySpark, Power BI, Plotly Dash, Microsoft Excel'],
+      ['Software und Cloud', '.NET, ASP.NET Core, Blazor, Spring Boot, FastAPI, React, REST-APIs, Docker, Microsoft Azure, CI/CD, GitHub Actions, pytest, Git, Linux, agile Entwicklung (Scrum)'],
+    ],
+    projects: [
+      { t: 'JUMO Laser Trimming', o: 'Teamprojekt im Master mit JUMO', when: '04/2026 – 07/2026',
+        p: ['Vorhersage der Laserkorrektur für Platin-Temperatursensoren: Ein optimiertes XGBoost-Modell mit korrigierter Zielgröße senkte den RMSE von 0,1044 (Baseline) auf 0,0202; 99,63 % der Vorhersagen lagen in der Toleranz (±0,1).',
+          'Eigener Anteil im sechsköpfigen Team: Problemdefinition, Datenprüfung und Verknüpfung von acht Fertigungsdateien (47.115 Substrate), Teilenummern-Parser, Korrektur der Zielgröße und End-to-End-Test.',
+          'Bereitstellung als Anwendung mit FastAPI und React auf Azure, mit MLflow-Modellversionen und Audit-Trail.'],
+        k: 'Python, XGBoost, Optuna, MLflow, FastAPI, React, SQLite, Azure' },
+      { t: 'Supply Chain Intelligence', o: 'Bedarfsprognose und Datenanalyse', when: '2025',
+        p: ['Prognose der wöchentlichen Nachfrage aus 98.666 echten E-Commerce-Bestellungen. SARIMA erreichte auf acht Testwochen 18,5 % MAPE (XGBoost: 26,9 %), der mittlere Fehler lag 37 % unter dem des Vorwochenwerts.',
+          'Dazu Sicherheitsbestand, Lieferanalyse und Risikowerte für 881 Verkäufer in einem Plotly-Dash-Dashboard.'],
+        k: 'Python, pandas, SARIMA, XGBoost, Plotly Dash', c: 'supply-chain-forecasting' },
+      { t: 'Vehicle Concierge', o: 'KI-Agent für die Fahrzeugrecherche', when: '2026',
+        p: ['LangGraph-Agent auf Basis der Claude API, der ein Auto über Name, Fahrgestellnummer oder Bedarf erkennt, in öffentlichen Registern bestätigt und aktuelle Preise im Netz findet.',
+          'Python prüft jeden Preis an der zitierten Quelle und entfernt Beträge ohne Beleg. 49 automatisierte Tests und 14 Evaluationsszenarien laufen in der CI ohne Modellaufruf.'],
+        k: 'Python, LangGraph, Claude API, FastAPI, Pydantic, pytest', c: 'luxury-concierge-agent' },
+      { t: 'Windmill Pitch Prediction', o: 'Veröffentlicht auf der IEEE ICEMCE 2023', when: '2023, Fortsetzung 2026',
+        p: ['Paper: 96 % Genauigkeit bei der Energievorhersage, Fehlerrate beim Blattwinkel von 8,6 % auf 2,3 % gesenkt.',
+          'Fortsetzung mit simulierten Daten für drei 250-kW-Anlagen: XGBoost mit 26 Merkmalen und ein zweites Modell für die Residuen senkten den mittleren absoluten Fehler von 0,173° (lineare Regression) auf 0,004°.'],
+        k: 'Python, XGBoost, Zeitreihen, Simulation', c: 'windmill-pitch-prediction' },
+      { t: 'Data-Science-Jobsimulationen', o: 'British Airways und BCG X, über Forage', when: '12/2026',
+        p: ['British Airways: Bewertung von 49.281 Buchungsversuchen mit CatBoost (ROC AUC 0,798); im besten Zehntel buchten 44,8 %, insgesamt 15 %.',
+          'BCG X: Abwanderungsmodell auf synthetischen Kundendaten; unter den 300 riskantesten Kunden waren 3,2-mal so viele Abgänge wie in einer Zufallsauswahl.'],
+        k: 'Python, CatBoost, scikit-learn, pandas', c: 'ba-airline-analytics' },
+      { t: 'Aviation Delay Ontology', o: 'Datenpipeline und Power-BI-Bericht', when: '2026',
+        p: ['Bereinigung und Modellierung von 63.029 US-Flügen in pandas, mit entsprechenden PySpark-Transformationen, und Auswertung in Power BI: 32 % verspätete Flüge in Chicago O’Hare gegenüber 24 % in Atlanta.'],
+        k: 'Python, pandas, PySpark, Power BI', c: 'aviation-delay-ontology' },
+      { t: 'FinGuard PayOps', o: 'Plattform für Zahlungsabläufe', when: '2026',
+        p: ['Sieben erklärbare Betrugsregeln, Freigabe durch Analysten und Audit-Log, mit getestetem Java-21-Backend.'],
+        k: 'Java, Spring Boot, PostgreSQL, React, Docker', c: 'FinGuard-PayOps' },
     ],
     pubs: [
-      'Windmill pitch prediction with XGBoost and residual correction. IEEE ICEMCE, 2023. DOI 10.1109/ICEMCE57940.2023.10433983',
-      'A DeFi platform for transparent agricultural finance. IEEE ICSCSS, 2024. DOI 10.1109/ICSCSS60660.2024.10625462',
+      ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'M. S. Minu, Rohit Suryaa S, Jovan Titus J, Sharan S. IEEE ICEMCE, 12/2023.', '10.1109/ICEMCE57940.2023.10433983'],
+      ['Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts', 'M. S. Minu, S. Rohit Suryaa, J. Jovan Titus, S. Sharan. IEEE ICSCSS, 07/2024.', '10.1109/ICSCSS60660.2024.10625462'],
     ],
-    certs: [
-      ['IBM Data Science Professional Certificate', 'IBM, Coursera, 2026', 'https://coursera.org/verify/professional-cert/F1YLH4B5XP6V'],
-      ['BCG GenAI Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/bcg-genai-job-simulation.pdf'],
-      ['BCG Data Science Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/bcg-data-science-job-simulation.pdf'],
-      ['British Airways Data Science Job Simulation', 'Forage, 2026', 'https://rohitsuryaa.com/certificates/british-airways-data-science-job-simulation.pdf'],
-      ['Model Context Protocol: Advanced topics', 'Claude Academy, 2026', 'https://academy.claude.com/verify/bb732a16d4142776a2b9644abcf6f004'],
-      ['Introduction to Model Context Protocol', 'Claude Academy, 2026', 'https://academy.claude.com/verify/443a036c830c594c6829f8144a8dbaa6'],
-      ['AI Fluency: Framework and foundations', 'Claude Academy, 2026', 'https://academy.claude.com/verify/9d468663612bbefa93a01664cdad0e3d'],
-      ['Introduction to generative AI and agents', 'Microsoft Learn, 2026', 'https://rohitsuryaa.com/certificates/microsoft-generative-ai-and-agents.pdf'],
-      ['AI Foundations', 'OpenAI Academy, 2026', 'https://www.credential.net/a2da5c6f-281a-4ea5-97a9-4e125786750c'],
-    ],
-    langs: 'Englisch: verhandlungssicher (C1+) · Deutsch: A2, im Aufbau · Tamil: Muttersprache',
+    langs: 'Englisch: verhandlungssicher (C1) | Deutsch: Grundkenntnisse (A2), im Ausbau | Tamil: Muttersprache',
   },
 };
+// same certificates in both languages: [issuer, [name, link, own issuer if different]...]
+const certs = [
+  ['IBM, Coursera, 2026', ['IBM Data Science Professional Certificate', 'https://coursera.org/verify/professional-cert/F1YLH4B5XP6V']],
+  ['Claude Academy, 2026', ['Model Context Protocol: Advanced topics', 'https://academy.claude.com/verify/bb732a16d4142776a2b9644abcf6f004'], ['Introduction to Model Context Protocol', 'https://academy.claude.com/verify/443a036c830c594c6829f8144a8dbaa6'], ['AI Fluency: Framework and foundations', 'https://academy.claude.com/verify/9d468663612bbefa93a01664cdad0e3d']],
+  ['Forage, 2026', ['BCG GenAI Job Simulation', 'https://rohitsuryaa.com/certificates/bcg-genai-job-simulation.pdf'], ['BCG Data Science Job Simulation', 'https://rohitsuryaa.com/certificates/bcg-data-science-job-simulation.pdf'], ['British Airways Data Science Job Simulation', 'https://rohitsuryaa.com/certificates/british-airways-data-science-job-simulation.pdf']],
+  ['OpenAI Academy, 2026', ['Introduction to generative AI and agents', 'https://rohitsuryaa.com/certificates/microsoft-generative-ai-and-agents.pdf', 'Microsoft Learn, 2026'], ['AI Foundations', 'https://www.credential.net/a2da5c6f-281a-4ea5-97a9-4e125786750c']],
+];
 
 const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
-document.documentElement.lang = lang;
 const c = C[lang];
+document.documentElement.lang = lang;
+document.title = `Rohit Suryaa Saravanan – ${c.title}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const link = (l) => l.startsWith('DOI') ? `<a href="https://doi.org/${l.slice(4)}">${l}</a>` : l.includes(' ') ? `<b>${esc(l)}</b>` : `<a href="https://${l}">${l}</a>`;
-// d: [label, repo] pairs; every repo publishes a browser demo on GitHub Pages
-const demos = (d) => d ? ` · <span class="demo">${d.map(([name, repo]) => `<a class="cert" href="https://srohitsuryaa21.github.io/${repo}/">${name || c.h.demo}</a>`).join(', ').replace(/^/, d[0][0] ? `${c.h.demo}: ` : '')}</span>` : '';
-const item = (title, sub, when, body) => `<div class="item"><div class="item-head"><span><b>${esc(title)}</b>${sub ? ` <i>· ${esc(sub)}</i>` : ''}</span><span class="when">${esc(when || '')}</span></div>${body}</div>`;
+const list = (points) => `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`;
+const item = (x) => `<div class="item"><div class="head"><h3>${esc(x.t)}</h3><span class="when">${x.when}</span></div><p class="org">${esc(x.o)}</p>${list(x.p)}</div>`;
+const project = (x) => `<div class="item"><div class="head"><h3>${esc(x.t)} <span class="sub">| ${esc(x.o)}</span></h3><span class="when">${x.when}</span></div>${list(x.p)}${tools(x)}</div>`;
+const tools = (p) => `<p class="links">${c.h.tools}: ${esc(p.k)}${p.c ? ` | <a href="https://github.com/srohitsuryaa21/${p.c}">${c.h.code}</a> | <a href="${demo(p.c)}">${c.h.demo}</a>` : ''}</p>`;
 document.getElementById('cv').innerHTML = `
-<header>
-  <div>
-    <h1>Rohit Suryaa Saravanan</h1>
-    <p class="role">${c.role}</p>
-    <p class="contact">${c.place} · +49 160 96597803 · <b><a href="mailto:Rohitsuryaas21@gmail.com">Rohitsuryaas21@gmail.com</a></b><br/>
-      <a href="https://www.linkedin.com/in/rohitsuryaa/">linkedin.com/in/rohitsuryaa</a> · <b><a href="https://rohitsuryaa.com">rohitsuryaa.com</a></b> · <a href="https://github.com/srohitsuryaa21">github.com/srohitsuryaa21</a></p>
-  </div>
-  <div class="mark">rs<sup>©</sup></div>
-</header>
-<section><h2>${c.h.summary}</h2><p>${esc(c.summary)}</p></section>
-<section><h2>${c.h.exp}</h2>${c.jobs.map((j) => item(j.title, j.org, j.when, `<ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`)).join('')}</section>
-<section><h2>${c.h.projects}</h2>${c.projects.map((p) => item(p.t, p.s, p.when, `<ul>${p.p.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="stack">${c.h.stack}: ${esc(p.st)} · ${link(p.l)}${demos(p.d)}</p>`)).join('')}</section>
-<section><h2>${c.h.edu}</h2>${c.edu.map((e) => item(e.t, e.o, e.when, `<p class="stack">${esc(e.f)}</p>`)).join('')}</section>
-<section><h2>${c.h.skills}</h2><dl class="skills">${c.skills.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
-<section><h2>${c.h.pubs}</h2><ul>${c.pubs.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
-<section><h2>${c.h.certs}</h2><ul class="two">${c.certs.map(([name, by, url]) => `<li>${url ? `<a class="cert" href="${url}">${esc(name)}</a>` : `<b>${esc(name)}</b>`} <span class="by">${esc(by)}</span></li>`).join('')}</ul></section>
-<section><h2>${c.h.langs}</h2><p>${esc(c.langs)}</p></section>`;
+<h1>Rohit Suryaa Saravanan</h1>
+<p class="role">${c.role}</p>
+<p class="contact">${c.place} | <a href="tel:+4916096597803">+49 160 96597803</a> | <a href="mailto:rohitsuryaas21@gmail.com">rohitsuryaas21@gmail.com</a></p>
+<p class="contact" style="margin-top:0"><a href="https://www.linkedin.com/in/rohitsuryaa/">linkedin.com/in/rohitsuryaa</a> | <a href="https://github.com/srohitsuryaa21">github.com/srohitsuryaa21</a> | <a href="https://rohitsuryaa.com">rohitsuryaa.com</a></p>
+<h2>${c.h.summary}</h2><p>${esc(c.summary)}</p>
+<h2>${c.h.exp}</h2>${c.jobs.map((j) => item(j)).join('')}
+<h2>${c.h.edu}</h2>${c.edu.map((e) => item(e)).join('')}
+<h2>${c.h.skills}</h2><div class="skills">${c.skills.map(([k, v]) => `<p><b>${k}:</b> ${esc(v)}</p>`).join('')}</div>
+<h2>${c.h.langs}</h2><p>${esc(c.langs)}</p>
+<h2>${c.h.projects}</h2>${c.projects.map(project).join('')}
+<h2>${c.h.pubs}</h2><ul class="pubs">${c.pubs.map(([t, by, doi]) => `<li>${esc(t)}. ${esc(by)} <a href="https://doi.org/${doi}">doi.org/${doi}</a></li>`).join('')}</ul>
+<h2>${c.h.certs}</h2><ul class="certs">${certs.map(([by, ...all]) => `<li>${all.map(([n, u, own]) => `<a href="${u}">${esc(n)}</a>${own ? ` <span class="nb">(${own})</span>` : ''}`).join('; ')} <span class="nb">(${by})</span></li>`).join('')}</ul>`;
 document.body.dataset.ready = '1';
 </script>
 </body>
