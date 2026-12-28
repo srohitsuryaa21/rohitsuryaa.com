@@ -169,7 +169,7 @@ function setupStory() {
 
 // Work preview: the project in front plays its story (question, problem, chart, what I built, chart, play).
 // It runs while the preview is on screen; tapping the outer thirds steps, press and hold pauses.
-const TILE_MS = 3200;
+const TILE_MS = 4400; // the dots need a good second to become the next picture
 function setupShotStories() {
   const screen = $('.work-stage');
   const shots = $$('.work-stage .panel');

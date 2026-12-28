@@ -76,8 +76,8 @@ const ship = (n: number) => {
   ], { pitch: 0.24, yaw: -0.62, pivot: [0, 0, 0] });
 };
 
-/** A new project without a shape of its own yet: the dots form its logo, as thick as a badge. */
-async function badge(slug: string, n: number): Promise<Shape> {
+/** The logo of a project, as thick as a badge: the second step of its story, and the object of a project without one of its own. */
+export async function badge(slug: string, n: number): Promise<Shape> {
   const img = new Image(), size = 200;
   img.src = `/images/logos/${slug}.svg`;
   await img.decode();

@@ -6,7 +6,7 @@ import Tags from './Tags.astro';
 import { person, website, profilePage, origin } from '../data/seo';
 import Exhibit from './Exhibit.astro';
 import CardChart from './CardChart.astro';
-import { cardCharts } from '../data/cardCharts';
+import { cardCharts, type Chart } from '../data/cardCharts';
 import Network from './Network.astro';
 import Certificates from './Certificates.astro';
 import Publications from './Publications.astro';
@@ -23,6 +23,8 @@ const orgs: Record<string, { file: string; alt: string; name?: string; w: number
   srm: { file: 'srm-short.webp', alt: 'SRM Institute of Science and Technology', w: 446, h: 133 }, eigensecure: { file: 'eigensecure.webp', alt: '', name: 'EigenSecure', w: 133, h: 160 },
   ieee: { file: 'ieee.svg', alt: 'IEEE', w: 512, h: 150 }, fulda: { file: 'fulda.svg', alt: 'Hochschule Fulda', w: 1586, h: 414 },
 };
+// the numbers of the two chart steps, for the dots (scripts/scenes.ts)
+const figures = ({ h, note, ...c }: Chart) => c;
 const manifesto = t.about.manifesto.split(/(\{\w+\}[.,]?)/).map((part) => { const m = part.match(/^\{(\w+)\}([.,]?)$/); return m ? { org: orgs[m[1]], end: m[2] } : { text: part }; });
 const other: Lang = lang === 'en' ? 'de' : 'en';
 const list = projects.map((p) => localize(p, lang));
@@ -140,7 +142,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
       </div>
       <div class="work-stage">
         {list.map((p, i) => (
-          <article class="panel" style={`--c:${p.color}`} data-index={i}>
+          <article class="panel" style={`--c:${p.color}`} data-index={i} data-figures={JSON.stringify(charts[p.slug].map(figures))}>
             <a class="panel-media" href={work(p.slug)} data-cursor={t.work.cursor} aria-label={`${p.short}, ${t.work.caseStudy}`}>
               <div class="panel-art"><Exhibit kind={p.art} /></div>
               <span class="panel-reel" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</span>
