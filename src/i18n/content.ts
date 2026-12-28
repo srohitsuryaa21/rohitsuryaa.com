@@ -48,7 +48,7 @@ export const home = {
     statsMore: 'The story',
     stats: [
       { value: 96, suffix: '%', label: 'Prediction accuracy', note: 'Windmill pitch model, IEEE 2023', why: 'Pitch error fell from 8.6% to 2.3%. Modelled power output rose by 21%.' },
-      { value: 110123, suffix: '', label: 'Orders analysed', note: 'Supply chain pipeline', why: 'Every order of a real online store: 92.1% on time, 881 sellers scored for risk.' },
+      { value: 98666, suffix: '', label: 'Orders analysed', note: 'Supply chain pipeline', why: 'Orders from a real online store: 92.1% of items on time, 881 sellers scored for risk.' },
       { value: 63, suffix: 'K', label: 'Flights modelled', note: 'Aviation delay model', why: 'O’Hare averaged 21.1 minutes of delay. Atlanta, 13.6.' },
       { value: 2, suffix: '', label: 'IEEE papers', note: 'Machine learning and blockchain finance', pad: true, why: 'Windmill pitch prediction (2023) and blockchain finance for farmers (2024).' },
     ],
@@ -89,7 +89,7 @@ export const home = {
     network: {
       label: 'What I use', title: 'From raw data', titleEm: 'to results.', layerWord: 'Layer',
       layers: [
-        { name: 'Raw data', title: 'It always starts messy.', body: 'Turbine logs, 110,123 orders, 63,000 flights, race telemetry. Always messy.', nodes: ['Sensors', 'Orders', 'Flights', 'Telemetry', 'Text'] },
+        { name: 'Raw data', title: 'It always starts messy.', body: 'Turbine logs, 98,666 orders, 63,000 flights, race telemetry. Always messy.', nodes: ['Sensors', 'Orders', 'Flights', 'Telemetry', 'Text'] },
         { name: 'Clean and shape', title: 'Most of the work happens here.', body: 'Join, fix, build features. Wrong data in, wrong answers out.', nodes: ['Python', 'Pandas', 'SQL', 'PySpark'] },
         { name: 'Model', title: 'Then the patterns.', body: 'Forecasts and classifiers, always checked against a simple baseline.', nodes: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'Time series', 'Statistics'] },
         { name: 'Build', title: 'A model nobody can call is just a notebook.', body: 'Services, APIs and agents, so people can actually use the model.', nodes: ['C# / .NET', 'Java', 'FastAPI', 'LangGraph', 'Claude API'] },
@@ -131,7 +131,7 @@ export const home = {
     statsMore: 'Hintergrund',
     stats: [
       { value: 96, suffix: ' %', label: 'Vorhersagegenauigkeit', note: 'Pitchmodell für Windkraftanlagen, IEEE 2023', why: 'Der Fehler beim Blattwinkel sank von 8,6 % auf 2,3 %. Die modellierte Leistung stieg um 21 %.' },
-      { value: 110123, suffix: '', label: 'Analysierte Bestellungen', note: 'Pipeline für Lieferketten', why: 'Jede Bestellung eines echten Onlineshops: 92,1 % pünktlich, 881 Verkäufer bewertet.' },
+      { value: 98666, suffix: '', label: 'Analysierte Bestellungen', note: 'Pipeline für Lieferketten', why: 'Bestellungen eines echten Onlineshops: 92,1 % der Artikel pünktlich, 881 Verkäufer bewertet.' },
       { value: 63, suffix: 'K', label: 'Modellierte Flüge', note: 'Modell für Flugverspätungen', why: 'O’Hare: im Schnitt 21,1 Minuten Verspätung. Atlanta: 13,6.' },
       { value: 2, suffix: '', label: 'Veröffentlichungen', note: 'IEEE, Machine Learning und Blockchain', pad: true, why: 'Windrad Pitch Prognose (2023) und Blockchain Finanzierung für Bauern (2024).' },
     ],
@@ -171,7 +171,7 @@ export const home = {
     network: {
       label: 'Womit ich arbeite', title: 'Von Rohdaten', titleEm: 'zu Ergebnissen.', layerWord: 'Schicht',
       layers: [
-        { name: 'Rohdaten', title: 'Am Anfang ist es immer chaotisch.', body: 'Turbinenlogs, 110.123 Bestellungen, 63.000 Flüge, Telemetrie. Immer chaotisch.', nodes: ['Sensoren', 'Bestellungen', 'Flüge', 'Telemetrie', 'Text'] },
+        { name: 'Rohdaten', title: 'Am Anfang ist es immer chaotisch.', body: 'Turbinenlogs, 98.666 Bestellungen, 63.000 Flüge, Telemetrie. Immer chaotisch.', nodes: ['Sensoren', 'Bestellungen', 'Flüge', 'Telemetrie', 'Text'] },
         { name: 'Aufbereiten', title: 'Hier passiert die meiste Arbeit.', body: 'Verbinden, korrigieren, Merkmale bauen. Falsche Daten, falsche Antworten.', nodes: ['Python', 'Pandas', 'SQL', 'PySpark'] },
         { name: 'Modellieren', title: 'Dann kommen die Muster.', body: 'Prognosen und Klassifikatoren, immer gegen eine einfache Baseline geprüft.', nodes: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'Zeitreihen', 'Statistik'] },
         { name: 'Bauen', title: 'Ein Modell, das niemand aufrufen kann, ist nur ein Notebook.', body: 'Services, APIs und Agenten, damit Menschen das Modell wirklich nutzen.', nodes: ['C# / .NET', 'Java', 'FastAPI', 'LangGraph', 'Claude API'] },
