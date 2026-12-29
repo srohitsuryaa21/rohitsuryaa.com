@@ -1203,7 +1203,7 @@ body:has(.finder[open]) .cursor{opacity:0}
 .upright .work-list li{flex:1 0 48px}
 
 @media (max-height:600px){.upright.motion-h .panel-hook{-webkit-line-clamp:1}}
-@media (max-width:999px){.wide .medal-company span{display:none}}
+@media (max-width:1259px){.wide .medal-company span{display:none}}
 
 /* phones on their side: everything a little lower */
 @media (max-height:500px) and (orientation:landscape){

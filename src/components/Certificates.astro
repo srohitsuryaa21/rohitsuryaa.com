@@ -35,9 +35,10 @@ const file = (name: string) => `/images/brands/${name}${['ba', 'bcgx', 'forage']
               </div>
               <div class="cert-more">
                 <p>{c.body[lang]}</p>
-                {(c.url || c.project) && <p class="cert-links">
+                {(c.url || c.project || c.fits) && <p class="cert-links">
                   {c.url && <a class="cert-check" href={c.url} target="_blank" rel="noopener">{t.check} <span aria-hidden="true">↗</span><span class="sr-only">: {c.name}</span></a>}
                   {c.project && <a class="cert-project" href={localePath(lang, `/work/${c.project}/`)}>{t.built} {short(c.project)} →</a>}
+                  {c.fits && <a class="cert-project" href={localePath(lang, `/work/${c.fits}/`)}>{t.fits} {short(c.fits)} →</a>}
                 </p>}
               </div>
             </li>

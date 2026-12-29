@@ -3,15 +3,17 @@ import type { Lang } from '../i18n/content';
 
 export interface Cert {
   name: string; by: string; /** colour of its ribbon, the same for one company */ color: string; /** company whose logo becomes the medal (public/images/brands) */ logo: string; /** platform that issued it */ via?: string;
-  date?: string; url?: string; /** case study built from it */ project?: string; body: Record<Lang, string>;
+  date?: string; url?: string; /** case study built from it */ project?: string; /** case study that uses the same skill, but was not built from it */ fits?: string; body: Record<Lang, string>;
 }
 
 const claude = (id: string) => `https://academy.claude.com/verify/${id}`;
 
 /** the company a certificate hangs under */
-export const companies: Record<string, string> = { ibm: 'IBM', bcgx: 'BCG X', ba: 'British Airways', claude: 'Claude', microsoft: 'Microsoft', openai: 'OpenAI' };
+export const companies: Record<string, string> = { airbus: 'Airbus', ibm: 'IBM', bcgx: 'BCG X', ba: 'British Airways', claude: 'Claude', microsoft: 'Microsoft', openai: 'OpenAI' };
 
 export const certs: Cert[] = [
+  { name: 'Airbus Supply Chain Specialist Professional Certificate', by: 'Airbus Beyond, Coursera', color: '#8fe0cf', logo: 'airbus', via: 'coursera', date: '2026-12-29', url: 'https://coursera.org/verify/professional-cert/TOHI73KLU6IU', fits: 'supply-chain-intelligence',
+    body: { en: 'Four courses: Understanding Global Supply Chains, Procurement Strategies, Demand Forecasting and Inventory Management, and Supply Chain Sustainability.', de: 'Vier Kurse: globale Lieferketten verstehen, Strategien für den Einkauf, Bedarfsprognose und Bestandsmanagement sowie Nachhaltigkeit in der Lieferkette.' } },
   { name: 'IBM Data Science Professional Certificate', by: 'IBM, Coursera', color: '#c8f169', logo: 'ibm', via: 'coursera', date: '2026-12-25', url: 'https://coursera.org/verify/professional-cert/F1YLH4B5XP6V',
     body: { en: 'Twelve courses from Python, SQL and data analysis to visualisation, machine learning and generative AI, with a capstone project at the end.', de: 'Zwölf Kurse von Python, SQL und Datenanalyse bis Visualisierung, Machine Learning und generativer KI, mit einem Abschlussprojekt.' } },
   { name: 'BCG GenAI Job Simulation', by: 'Forage', color: '#ffb0d0', logo: 'bcgx', via: 'forage', date: '2026-12-19', url: '/certificates/bcg-genai-job-simulation.pdf',

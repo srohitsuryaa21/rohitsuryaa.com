@@ -72,12 +72,13 @@ export function setupMedals() {
   passage(section, n, ({ p, dt }) => {
     if (!staged()) return;
     const pick = chosen();
-    show(pick >= 0 ? pick : Math.min(n - 1, Math.floor(p * n)));
+    // on a wide screen the first company stays open until its text has come into view
+    show(pick >= 0 ? pick : upright() ? Math.min(n - 1, Math.floor(p * n)) : p ? Math.min(n - 1, 1 + Math.floor(p * (n - 1))) : 0);
     f = Math.abs(open - f) < 0.002 ? open : f + (open - f) * (1 - Math.exp(-dt * 7));
     const to = upright() ? Math.round((mid - f * pitch) * 10) / 10 : 0;
     if (to === slid) return;
     slid = to;
     row.style.setProperty('--slide', `${to}px`);
     send?.({ slide: to });
-  }, 0.5, -0.12);
+  }, 0.24, -0.24);
 }

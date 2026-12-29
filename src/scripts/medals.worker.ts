@@ -207,6 +207,8 @@ function frame(now: number) {
     m.yaw = Math.sin(now / 1900 + i * 1.7) * 0.2 + lean * 0.28 + m.spin;
     m.hang.rotation.z = m.a; m.hang.position.y = Math.max(0, m.drop) * (H * 1.1) + Math.min(0, m.drop) * H * 0.2;
     m.hang.position.z = m.big * 60; m.hang.rotation.x = 0;
+    // coming closer must not push a medal at the end of the row towards the edge of the screen
+    m.hang.position.x = camera.position.x + (m.x - camera.position.x) * (1 - m.hang.position.z / camera.position.z);
     m.turn.rotation.set(0.05 + Math.abs(m.a) * 0.2, m.yaw, m.b);
     m.turn.scale.setScalar(1 + m.big * 0.13);
   });

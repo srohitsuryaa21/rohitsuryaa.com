@@ -107,7 +107,7 @@ export const home = {
       papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
     },
     // the certificates themselves live in src/data/certs.ts
-    certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:', count: ['certificate', 'certificates'] },
+    certificates: { label: 'Certificates', title: 'Always learning.', titleEm: 'With proof.', intro: 'Every link opens the original, so you can check it yourself.', check: 'Check it', built: 'What I built:', fits: 'In practice:', count: ['certificate', 'certificates'] },
     contact: {
       label: 'Say hello', aside: 'Software, backend, data and ML roles. Germany or remote.',
       kicker: 'Have a problem worth solving?', title: 'Let’s build something', titleEm: 'worth using.',
@@ -123,7 +123,7 @@ export const home = {
         { name: 'Model', title: 'Then the patterns.', body: 'Forecasts and classifiers, always checked against a simple baseline.', nodes: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'Time series', 'Statistics'] },
         { name: 'Build', title: 'A model nobody can call is just a notebook.', body: 'Services, APIs and agents, so people can actually use the model.', nodes: ['C# / .NET', 'Java', 'FastAPI', 'LangGraph', 'Claude API'] },
         { name: 'Ship', title: 'Deployed, versioned, boring.', body: 'Containers, pipelines and databases that keep running.', nodes: ['Azure', 'Docker', 'CI/CD', 'PostgreSQL', 'Git'] },
-        { name: 'Results', title: 'The part people see.', body: 'Pitch error down to 2.3%, 18.5% forecast error, an agent that never invents a price.', nodes: ['2.3% pitch error', '18.5% MAPE', '63K flights', '2 IEEE papers'] },
+        { name: 'Results', title: 'The part people see.', body: 'Pitch error down to 2.3%, 18.5% forecast error, an agent that never invents a price.', nodes: ['2.3% pitch error', '18.5% MAPE', '63K flights', 'Supply chain', '2 IEEE papers'] },
       ],
     },
     numberLocale: 'en-US',
@@ -209,7 +209,7 @@ export const home = {
       papersLabel: 'Forschung', papersTitle: 'Zweimal veröffentlicht.', papersEm: 'Beide bei IEEE.', papersRead: 'Paper lesen', papersCase: 'Zum Projekt',
       papers: ['Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis', 'Empowering Small-Scale Farmers with Decentralized Finance (DeFi) via Ethereum Smart Contracts'],
     },
-    certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:', count: ['Zertifikat', 'Zertifikate'] },
+    certificates: { label: 'Zertifikate', title: 'Immer am Lernen.', titleEm: 'Mit Nachweis.', intro: 'Jeder Link öffnet das Original. So kannst du es selbst prüfen.', check: 'Ansehen', built: 'Daraus gebaut:', fits: 'In der Praxis:', count: ['Zertifikat', 'Zertifikate'] },
     contact: {
       label: 'Sag hallo', aside: 'Stellen in Software, Backend, Data und ML. Deutschland oder remote.',
       kicker: 'Ein Problem, das sich zu lösen lohnt?', title: 'Bauen wir etwas,', titleEm: 'das man gern benutzt.',
@@ -225,7 +225,7 @@ export const home = {
         { name: 'Modellieren', title: 'Dann kommen die Muster.', body: 'Prognosen und Klassifikatoren, immer gegen eine einfache Baseline geprüft.', nodes: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'Zeitreihen', 'Statistik'] },
         { name: 'Bauen', title: 'Ein Modell, das niemand aufrufen kann, ist nur ein Notebook.', body: 'Services, APIs und Agenten, damit Menschen das Modell wirklich nutzen.', nodes: ['C# / .NET', 'Java', 'FastAPI', 'LangGraph', 'Claude API'] },
         { name: 'Ausliefern', title: 'Deployt, versioniert, langweilig.', body: 'Container, Pipelines und Datenbanken, die einfach weiterlaufen.', nodes: ['Azure', 'Docker', 'CI/CD', 'PostgreSQL', 'Git'] },
-        { name: 'Ergebnisse', title: 'Der Teil, den man sieht.', body: 'Nur noch 2,3 % Fehler beim Blattwinkel, 18,5 % Prognosefehler, ein Agent, der nie einen Preis erfindet.', nodes: ['2,3 % Winkelfehler', '18,5 % MAPE', '63K Flüge', '2 Paper'] },
+        { name: 'Ergebnisse', title: 'Der Teil, den man sieht.', body: 'Nur noch 2,3 % Fehler beim Blattwinkel, 18,5 % Prognosefehler, ein Agent, der nie einen Preis erfindet.', nodes: ['2,3 % Winkelfehler', '18,5 % MAPE', '63K Flüge', 'Supply Chain', '2 Paper'] },
       ],
     },
     numberLocale: 'de-DE',
@@ -233,6 +233,6 @@ export const home = {
 };
 
 export const caseCopy = {
-  en: { studies: 'Case study', back: '← Back to selected work', all: 'All work', contact: 'Contact', problem: '01 The problem', built: '02 What I built', outcome: '03 What came out of it', demo: 'Try the live demo', code: 'View the code', paper: 'Read the IEEE paper', next: 'Next story', play: 'Press play', scroll: 'scroll to watch it unfold', scenes: 'scenes', metaTitle: 'Case study by Rohit Suryaa' },
-  de: { studies: 'Fallstudie', back: '← Zurück zu den Projekten', all: 'Alle Projekte', contact: 'Kontakt', problem: '01 Das Problem', built: '02 Was ich gebaut habe', outcome: '03 Was dabei herauskam', demo: 'Live Demo ausprobieren', code: 'Code ansehen', paper: 'Veröffentlichung lesen', next: 'Nächste Story', play: 'Auf Play drücken', scroll: 'scrollen und zusehen', scenes: 'Szenen', metaTitle: 'Fallstudie von Rohit Suryaa' },
+  en: { studies: 'Case study', back: '← Back to selected work', all: 'All work', contact: 'Contact', problem: '01 The problem', built: '02 What I built', outcome: '03 What came out of it', demo: 'Try the live demo', code: 'View the code', paper: 'Read the IEEE paper', cert: '{by} certificate', next: 'Next story', play: 'Press play', scroll: 'scroll to watch it unfold', scenes: 'scenes', metaTitle: 'Case study by Rohit Suryaa' },
+  de: { studies: 'Fallstudie', back: '← Zurück zu den Projekten', all: 'Alle Projekte', contact: 'Kontakt', problem: '01 Das Problem', built: '02 Was ich gebaut habe', outcome: '03 Was dabei herauskam', demo: 'Live Demo ausprobieren', code: 'Code ansehen', paper: 'Veröffentlichung lesen', cert: '{by} Zertifikat', next: 'Nächste Story', play: 'Auf Play drücken', scroll: 'scrollen und zusehen', scenes: 'Szenen', metaTitle: 'Fallstudie von Rohit Suryaa' },
 };
