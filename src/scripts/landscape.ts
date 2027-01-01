@@ -11,7 +11,7 @@ precision highp float;
 in vec2 a;                    // x: column 0..1, y: row 0..1
 in vec4 g;                    // dots of the globe: angle down, angle around, place in the arrow. Ground: x below 0
 uniform vec3 uGlobe;          // centre in clip space, radius in heights
-uniform float uForm, uArrow, uTurn, uSpeak, uRing;
+uniform float uForm, uArrow, uTurn, uSpeak, uRing, uHorizon;
 uniform vec2 uRes;            // canvas size in CSS pixels
 uniform float uTime, uSettle, uRise, uDpr, uPtrOn;
 uniform vec2 uPtr;            // cursor in clip space
@@ -38,13 +38,15 @@ void main() {
   float near = smoothstep(1.3, 4.6, z), side = mix(.22, 1., smoothstep(-.3, .6, x / z));
   float h = ground(cell) * near * side * uRise;
 
-  // a camera a little above the ground, looking at the horizon in the middle of the screen
-  float cam = 1.15, zoom = 1.45, horizon = .04;
+  // a camera a little above the ground; the horizon lies in the gap under the headline
+  float cam = 1.15, zoom = 1.45, horizon = uHorizon;
   float loose0 = 1. - uSettle;
   vec2 land = vec2(zoom * x / (z * aspect), horizon + zoom * (h - cam) / z);
   float d = length((land - uPtr) * vec2(aspect, 1.));
   float touch = exp(-d * d / .055) * uPtrOn * (1. - uSettle) * (1. - uArrow);
   land.y += touch * .2;
+  float knee = horizon + .14;
+  land.y = land.y > knee ? knee + .66 * (1. - exp((knee - land.y) / .66)) : land.y;      // the highest hills stay below the menu
 
   // the globe warms the ground around it, and what it says runs over the land as a ring
   float reach = length((land - uGlobe.xy) * vec2(aspect, 1.));
@@ -65,6 +67,7 @@ void main() {
   vec2 q = clamp(gl_Position.xy, uQuiet.xy, uQuiet.zw);
   float quiet = smoothstep(.0, .12, length((gl_Position.xy - q) * vec2(aspect, 1.)));
   vAlpha = mix(fog * mix(.34, 1., vHeat), .85, k) * mix(.12, 1., max(quiet, k * .4));
+  vAlpha *= mix(smoothstep(-1., -.66, gl_Position.y), 1., k);      // the ground fades out towards the bottom edge
   vAlpha *= mix(1., max(smoothstep(1., 1.3, reach / uGlobe.z), k), uForm);      // nothing shows through the globe
   gl_PointSize = uDpr * mix(clamp(24. / z, 2.3, 8.5) * mix(.72, 1.18, vHeat) * (1. + touch * .5), 2.8, k);
 
@@ -101,7 +104,7 @@ void main() {
 export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animate: boolean }) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
   if (!gl) return null;
-  const names = ['uRes', 'uTime', 'uSettle', 'uRise', 'uDpr', 'uPtr', 'uPtrOn', 'uQuiet', 'uCool', 'uHot', 'uLine', 'uGlobe', 'uForm', 'uArrow', 'uTurn', 'uSpeak', 'uRing'] as const;
+  const names = ['uRes', 'uTime', 'uSettle', 'uRise', 'uDpr', 'uPtr', 'uPtrOn', 'uQuiet', 'uCool', 'uHot', 'uLine', 'uGlobe', 'uForm', 'uArrow', 'uTurn', 'uSpeak', 'uRing', 'uHorizon'] as const;
   let u = {} as Record<(typeof names)[number], WebGLUniformLocation | null>;
 
   let ground: WebGLVertexArrayObject | null = null, ball: WebGLVertexArrayObject | null = null;
@@ -160,6 +163,7 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
   // the globe stands where the button keeps its place free
   const bar = host.querySelector<HTMLElement>('.ask-bar'), spot = bar?.querySelector<HTMLElement>('.ask-orb'), question = bar?.querySelector('.ask-q');
   if (spot) spot.dataset.scene = '';
+  let horizon = -.1;
   let globe: [number, number, number] = [0, 0, .001], form = animate ? 0 : 1, arrow = 0, arrowTo = 0, speak = 0, ring = 9, said = false;
 
   const draw = () => {
@@ -183,6 +187,7 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
     gl.uniform1f(u.uTurn, time * .35);
     gl.uniform1f(u.uSpeak, speak);
     gl.uniform1f(u.uRing, ring);
+    gl.uniform1f(u.uHorizon, horizon);
     gl.bindVertexArray(ground);
     // the lines let go as soon as the dots start to travel to the curve
     const line = 0.34 * Math.max(0, 1 - settle * 7);
@@ -198,8 +203,9 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
   };
   const measure = () => {
     const box = canvas.getBoundingClientRect(), x = (v: number) => ((v - box.left) / w) * 2 - 1, y = (v: number) => 1 - ((v - box.top) / h) * 2;
-    const words = host.querySelector('.ask-line')?.getBoundingClientRect(), ways = host.querySelector('.hero-ctas')?.getBoundingClientRect(), o = spot?.getBoundingClientRect();
-    if (words && ways) quiet = [x(Math.min(words.left, ways.left)), y(Math.max(words.bottom, ways.bottom)), x(Math.max(words.right, ways.right)), y(Math.min(words.top, ways.top))];
+    const words = host.querySelector('.ask-line')?.getBoundingClientRect(), o = spot?.getBoundingClientRect(), title = host.querySelector('.hero-title')?.getBoundingClientRect();
+    if (words) quiet = [x(words.left), y(words.bottom), x(words.right), y(words.top)];
+    if (o && title) horizon = Math.min(.06, Math.max(-.32, y((title.bottom + o.top) / 2) + .05));
     if (o) globe = [x((o.left + o.right) / 2), y((o.top + o.bottom) / 2), (o.height / h) * .9];
   };
   const size = () => {

@@ -100,13 +100,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .site-header nav a:hover::after{transform:scaleX(1);transform-origin:left}
 
 /* ───────── Hero ───────── */
-.hero{position:relative;min-height:86svh;padding:88px var(--gutter) 18px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;padding:88px var(--gutter) clamp(18px,3.6vh,36px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .hero-field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 .hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2vh,24px) 0}
-/* one left edge and one rhythm: who, what, then the two ways on */
-.hero-who{margin-bottom:clamp(16px,2.6vh,26px);color:var(--fg-dim);text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink),0 0 8px var(--ink)}
+/* three things with air between them: who, what, and the AI. The ways on wait at the bottom edge */
+.hero-who{margin-bottom:clamp(18px,3.8vh,40px);color:var(--fg-dim);text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink),0 0 8px var(--ink)}
 .hero-who b{margin-right:1.4em;font-weight:inherit;color:var(--paper)}
-.hero-title{font:700 clamp(40px,min(5.5vw,10.8vh),128px)/.98 var(--display);letter-spacing:-.06em;max-width:none}
+.hero-title{font:700 clamp(40px,min(4.7vw,9.2vh),112px)/1.06 var(--display);letter-spacing:-.06em;max-width:none}
 .hero-title em{color:var(--accent);font-size:1.06em;letter-spacing:-.03em}
 /* the flap board: black tiles in every mode, like the real one */
 .board{display:inline-flex;gap:.045em;vertical-align:middle;margin:.02em 0 .06em .1em;letter-spacing:0;font-size:.98em}
@@ -121,10 +121,10 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 /* the two pins the leaves hang on */
 .flap::before,.flap::after{content:'';position:absolute;z-index:1;top:calc(50% - .06em);width:.028em;height:.12em;background:#050505;box-shadow:inset 0 0 0 .008em #55554f}
 .flap::before{left:0}.flap::after{right:0}
-.hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,3vw,48px);margin-top:clamp(28px,5vh,52px)}
-.hero-foot{display:flex;justify-content:space-between;gap:20px;padding-bottom:clamp(6px,1.6vh,18px);color:var(--fg-dim)}
+.hero-sub{display:flex;margin-top:clamp(30px,6.6vh,76px)}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
 .hero-foot .open{color:var(--paper);white-space:nowrap;text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.hero-ctas{text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .hero-ctas a{display:inline-flex;gap:8px;padding:9px 0;border-bottom:1.5px solid rgb(var(--pr) / .3);transition:border-color .3s}
 .hero-ctas a:hover{border-color:var(--accent)}
 .hero-ctas span{color:var(--accent)}
@@ -133,7 +133,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .pill-link.ghost-d{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgb(var(--pr) / .33)}
 .pill-link.ghost-d:hover{background:var(--paper);color:var(--ink)}
 .board.is-link{cursor:pointer}
-:root:lang(de) .hero-title{font-size:clamp(38px,min(5vw,10.4vh),118px)}
+:root:lang(de) .hero-title{font-size:clamp(38px,min(4.4vw,9vh),106px)}
 .ask-why{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 16px}
 .ask-why p{width:100%;padding-bottom:2px;color:var(--fg-dim)}
 .ask-why button{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:12px;background:rgb(var(--wr) / .07);font-weight:600;font-size:14.5px;letter-spacing:-.02em;transition:background .25s}
@@ -143,7 +143,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .ask-text.is-own p+p{margin-top:9px;font-size:.84em;color:var(--fg-dim)}
 .ask-number{display:flex;align-items:baseline;gap:12px;margin-top:20px;font-size:16px;color:var(--fg-dim)}
 .ask-number b{font-weight:750;font-size:44px;line-height:1;letter-spacing:-.05em;color:var(--paper)}
-.motion .hero{height:86svh;min-height:540px}
+.motion .hero{height:100svh;min-height:520px}
 
 /* ───────── Manifesto & about ───────── */
 .manifesto{padding:clamp(80px,12vw,180px) var(--gutter)}
@@ -828,7 +828,7 @@ button.net-node:hover .net-tile{transform:scale(1.14)}
   .case-sum .tags{justify-content:flex-start}
   .case-body article{grid-template-columns:1fr;gap:14px}
   .hero-sub{flex-direction:column;align-items:stretch}
-  .motion .hero{height:auto;min-height:86svh}
+  .motion .hero{height:auto;min-height:100svh}
 }
 @media (max-width:520px){
   .hero{padding-top:90px}
@@ -1355,7 +1355,6 @@ body:has(.finder[open]) .cursor{opacity:0}
 @media (max-width:899px){
   .hero-title{font-size:clamp(40px,11vw,84px)}:root:lang(de) .hero-title{font-size:clamp(38px,10vw,78px)}
   .hero-who b,.hero-who span{display:block}.hero-who span{margin-top:3px}
-  .hero-sub{gap:18px}
   .hero-ctas{gap:8px 22px;font-size:clamp(14.5px,4vw,16px)}
 }
 @media (min-width:600px) and (max-width:1100px) and (orientation:portrait){.hero,.motion .hero{min-height:68svh;height:auto}}

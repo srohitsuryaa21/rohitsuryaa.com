@@ -41,7 +41,6 @@ export const home = {
       name: 'Rohit Suryaa Saravanan', sub: 'Software developer & data scientist · Fulda, Germany',
       open: 'Open to opportunities',
       ctaWork: 'See the work', ctaContact: 'Get in touch',
-      scroll: 'Scroll ↓',
     },
     about: {
       label: 'Who am I?', aside: 'Engineer by training. Researcher by habit.',
@@ -159,7 +158,6 @@ export const home = {
       name: 'Rohit Suryaa Saravanan', sub: 'Softwareentwickler & Data Scientist · Fulda',
       open: 'Offen für neue Aufgaben',
       ctaWork: 'Projekte ansehen', ctaContact: 'Kontakt aufnehmen',
-      scroll: 'Scrollen ↓',
     },
     about: {
       label: 'Wer bin ich?', aside: 'Informatiker von Haus aus. Forscher aus Gewohnheit.',

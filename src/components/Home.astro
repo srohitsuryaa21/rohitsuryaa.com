@@ -80,10 +80,12 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
           <canvas class="ask-orb" aria-hidden="true"></canvas>
           <span class="ask-line"><small>{t.ask.barGo}</small><span class="ask-q"><span>{t.hero.board[0].ask}</span><i></i><span></span></span></span>
         </button>
-        <p class="hero-ctas"><a href="#work">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a><a href="#contact">{t.hero.ctaContact} <span aria-hidden="true">↗</span></a></p>
       </div>
     </div>
-    <p class="hero-foot mono"><span class="open"><i class="pulse"></i>{t.hero.open}</span><span aria-hidden="true">{t.hero.scroll}</span></p>
+    <div class="hero-foot">
+      <p class="open mono"><i class="pulse"></i>{t.hero.open}</p>
+      <p class="hero-ctas"><a href="#work">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a><a href="#contact">{t.hero.ctaContact} <span aria-hidden="true">↗</span></a></p>
+    </div>
   </section>
 
   <!-- 02 ABOUT -->
