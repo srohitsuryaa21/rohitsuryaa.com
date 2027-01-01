@@ -1,6 +1,6 @@
 ---
 // What I use, as the way data takes: six steps from raw data to results, each with its tools. The lines between them
-// and the data running along are drawn by scripts/flow.ts. A tool that shows up elsewhere on the site opens the finder.
+// and the data running along are drawn by scripts/flow.ts. On a phone the steps are six rows, and the scroll opens one after the other. A tool that shows up elsewhere on the site opens the finder.
 import { home, type Lang } from '../i18n/content';
 import { hits, pattern } from '../data/find';
 const { lang = 'en' } = Astro.props as { lang?: Lang };
@@ -8,10 +8,10 @@ const t = home[lang].network;
 // what stands in each node, step by step: a logo file, or a small drawing for things that have no logo
 const marks = [
   ['~M3 12c2.5-7 4.5-7 6 0s3.500 7 6 0 3.500-7 6 0', '~M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M4 17a8.500 8.500 0 1 1 16 0M12 15l4.500-6', '~M5 6h14M5 10.500h14M5 15h9M5 19.500h6'],
-  ['python', 'pandas', '~M4 6.500c0-4 16-4 16 0v11c0 4-16 4-16 0zM4 6.500c0 4 16 4 16 0M4 12c0 4 16 4 16 0', 'spark'],
+  ['python', 'pandas', '~M4 6.500c0-4 16-4 16 0v11c0 4-16 4-16 0zM4 6.500c0 4 16 4 16 0M4 12c0 4 16 4 16 0', 'spark', 'postgresql'],
   ['sklearn', '~M12 4v5M12 9l-6 5M12 9l6 5M6 14v5M18 14v5M9.500 4h5M3.500 19.500h5M15.500 19.500h5', 'tensorflow', '~M3 18l5-6 4 3 5-9 4 4M3 21.500h18', '~M2.500 19c5 0 5.500-14 9.500-14s4.500 14 9.500 14'],
   ['csharp', 'java', 'fastapi', 'langgraph', '~M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500l5 5M8 10.500h5'],
-  ['azure', 'docker', 'githubactions', 'postgresql', 'git'],
+  ['~M7.500 8.500a3.500 3.500 0 1 0 0 7c3 0 6-7 9-7a3.500 3.500 0 1 1 0 7c-3 0-6-7-9-7z', 'azure', 'docker', 'githubactions', 'git'],
   ['~M13.500 2.500L5 14h6l-1 7.500L19 10h-6.500z', '~M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', '~M2.500 13.500l19-9-6 16-4-6zM11.500 14.500l10-10', '~M5 17.500H2.500v-11h11v11H9.500M13.500 10h4l4 4v3.500h-2M13.500 17.500h1.500M7.250 15.250a2.250 2.250 0 1 0 0 4.500 2.250 2.250 0 0 0 0-4.500zM17.250 15.250a2.250 2.250 0 1 0 0 4.500 2.250 2.250 0 0 0 0-4.500z', '~M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 12.500h6M9 16.500h6'],
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -26,11 +26,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {t.layers.map((l, i) => (
         <li class="net-step">
           <p class="mono net-name">{pad(i + 1)} {l.name}</p>
+          {/* phones: the closed row shows its tools small, the open one shows the panel */}
+          <span class="net-mini" aria-hidden="true">{marks[i].map((m) => <i>{m.startsWith('~') ? <svg viewBox="0 0 24 24"><path d={m.slice(1)} /></svg> : <img src={`/images/brands/${m}.svg`} alt="" width="16" height="16" loading="lazy" />}</i>)}</span>
+          <div class="net-panel"><div class="net-inner">
           <ul class="net-nodes">
             {l.nodes.map((label, j) => {
               const door = hits(label) > 0, Tag = door ? 'button' : 'span', mark = marks[i][j];
               return (
-                <li><Tag class="net-node" {...(door ? { type: 'button', 'data-find': label, 'data-re': pattern(label), 'aria-haspopup': 'dialog', 'aria-label': `${label}: ${home[lang].finder.where}` } : {})}>
+                <li style={`--j:${j}`}><Tag class="net-node" {...(door ? { type: 'button', 'data-find': label, 'data-re': pattern(label), 'aria-haspopup': 'dialog', 'aria-label': `${label}: ${home[lang].finder.where}` } : {})}>
                   <span class="net-tile">{mark.startsWith('~')
                     ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={mark.slice(1)} /></svg>
                     : <img src={`/images/brands/${mark}.svg`} alt="" width="26" height="26" loading="lazy" />}</span>
@@ -39,10 +42,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
               );
             })}
           </ul>
-          <div class="net-text" data-name={`${pad(i + 1)} ${l.name}`}>
+          <div class="net-text">
             <h3>{l.title}</h3>
             <p class="net-body">{l.body}</p>
           </div>
+          </div></div>
         </li>
       ))}
     </ol>

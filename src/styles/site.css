@@ -566,6 +566,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .net-flow{position:relative;margin-top:clamp(16px,min(2.4vw,3.6vh),36px)}
 .net-flow canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .net-steps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 clamp(14px,1.6vw,28px)}
+.net-mini{display:none}
+.net-panel,.net-inner{display:contents}
 .net-name{color:var(--fg-dim);transition:color .4s}
 .net-nodes{display:flex;flex-direction:column;justify-content:space-around;height:clamp(264px,39svh,440px);margin:8px 0 12px}
 .net-node{display:grid;justify-items:start;gap:4px;padding:0;border:0;background:none;color:inherit;text-align:left}
@@ -1117,10 +1119,10 @@ body:has(.finder[open]) .cursor{opacity:0}
 .hold-bar i{flex:1;height:3px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 0/calc(var(--on,0)*100%) 100% rgb(var(--wr) / .16)}
 /* one step at a time, all in the same place */
 .upright :is(.rules,.stops){display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0}
-.upright :is(.rule,.stop,.net-text){transition:opacity .35s,transform .5s var(--ease),visibility 0s .35s}
+.upright :is(.rule,.stop){transition:opacity .35s,transform .5s var(--ease),visibility 0s .35s}
 .upright :is(.rule,.stop){grid-area:1/1;padding-bottom:0}
-.upright :is(.rule,.stop):not(.is-on),.upright .net-step:not(.is-now) .net-text{opacity:0;visibility:hidden;transform:translateY(14px)}
-.upright :is(.rule,.stop).is-on,.upright .is-now .net-text{transition-delay:.12s}
+.upright :is(.rule,.stop):not(.is-on){opacity:0;visibility:hidden;transform:translateY(14px)}
+.upright :is(.rule,.stop).is-on{transition-delay:.12s}
 /* how I think */
 .upright .think{--hold:420px}
 .upright .think canvas{flex:1 1 200px;min-height:200px;max-height:46svh;margin-block:auto}
@@ -1155,23 +1157,53 @@ body:has(.finder[open]) .cursor{opacity:0}
 .upright .is-many .cert-name{padding-right:104px}
 .upright .is-many .cert-links{margin-top:3px;font-size:13px}
 .upright .is-many .cert-check{position:absolute;right:0;top:2px;padding:9px 14px}
-/* what I use: the data runs from top to bottom */
-.upright .network{--hold:600px}
+/* what I use: six rows beside a rail, and the scroll opens one after the other */
+.upright .network{--hold:600px;--row:clamp(36px,14svh - 46px,110px)}
 .upright .network h2{font-size:clamp(32px,6vw,54px)}
-.upright .net-flow{flex:1;display:flex;margin-top:14px}
+.upright .net-flow{margin-top:clamp(6px,1.4svh,20px)}
 .upright .net-flow canvas{display:block}
-.upright .net-steps{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,minmax(50px,1fr));gap:0;padding-bottom:128px}
-.upright .net-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.upright .net-nodes{flex-flow:row nowrap;align-items:flex-start;gap:0;height:auto;margin:0}
-.upright .net-nodes li{flex:1 1 0;display:grid;justify-items:center;min-width:0}
-.upright .net-node{justify-items:center;gap:3px}
-.upright .net-tile{width:clamp(28px,4.2svh,46px)}
-.upright .net-word{padding:0 3px;line-height:1.15;text-align:center;white-space:normal;font-size:clamp(8.5px,1.5vw,11px);letter-spacing:0}
-.upright .net-text{position:absolute;left:0;right:0;bottom:0;height:112px}
-.upright .net-text::before{content:attr(data-name);display:block;margin-bottom:5px;color:var(--accent);font:450 11px/1.5 var(--mono);letter-spacing:.02em;text-transform:uppercase}
-.upright .net-step h3{font-size:clamp(20px,3.4vw,30px)}
-.upright .net-body{margin-top:5px;font-size:clamp(14.5px,2vw,18px)}
+.upright .net-steps{display:block}
+.upright .net-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-left:30px}
+.upright .net-step+.net-step{border-top:1px solid rgb(var(--wr) / .1)}
+.upright .net-name{display:flex;align-items:center;height:var(--row);font-size:clamp(13px,3.5vw,18px);transition:color .3s}
+.upright .net-step.is-on:not(.is-now) .net-name{color:var(--fg-2)}
+.upright .net-mini{display:flex;transition:opacity .3s,transform .45s var(--ease)}
+.net-mini i{display:grid;place-items:center;width:clamp(21px,5.8vw,32px);aspect-ratio:1;border-radius:28%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.net-mini i+i{margin-left:3px}
+@media (max-width:349px){.net-mini i+i{margin-left:-4px}}
+.net-mini :is(img,svg){width:64%;height:64%;object-fit:contain}
+.net-mini path{fill:none;stroke:#0d0d0c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="light"] .net-mini i{box-shadow:0 0 0 1px #0d0d0c24}
+.upright .net-step:not(.is-on) .net-mini{opacity:.42}
+.upright .net-step.is-now .net-mini{opacity:0;transform:translateY(10px)}
+.upright .net-panel{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.upright .net-step.is-now .net-panel{grid-template-rows:1fr}
+.upright .net-inner{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.upright .net-text{order:-1;transition:opacity .35s}
+.upright .net-step h3{font-size:clamp(21px,5.5vw,36px)}
+.upright .net-body{margin-top:5px;font-size:clamp(15px,3.9vw,20px)}
 .upright .is-live .net-step.is-now :is(h3,.net-body){opacity:1}
+.upright .net-nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:auto;margin:clamp(10px,1.9svh,22px) 0 clamp(12px,2.2svh,26px)}
+.upright .net-nodes li{min-width:0}
+.upright .net-node{justify-items:center;justify-self:center;gap:6px;width:100%;text-align:center}
+.upright .net-tile{width:clamp(40px,12vw,74px)}
+.upright .net-word{padding:0;background:none;color:var(--fg-2);font:500 clamp(9.2px,2.9vw,16px)/1.15 var(--display);letter-spacing:-.01em;text-transform:none;white-space:normal}
+.upright .net-step :is(.net-node,.net-text){opacity:0}
+.upright .net-step.is-now :is(.net-node,.net-text){opacity:1;transition-delay:calc(.1s + var(--j,0)*.05s)}
+.upright .net-step .net-tile{transform:scale(.55)}
+.upright .net-step.is-now .net-tile{transform:none;transition-delay:calc(.1s + var(--j,0)*.05s)}
+@media (max-height:640px){
+  .upright .network{--row:clamp(27px,5svh,32px)}
+  .upright .network .hold{padding-block:14px 12px}
+  .upright .network .section-label{margin-bottom:8px;padding-bottom:8px}
+  .upright .network h2{font-size:27px}
+  .upright .net-step h3{font-size:18.5px}
+  .upright .net-body{margin-top:3px;font-size:14px;line-height:1.3}
+  .upright .net-tile{width:38px}
+  .upright .net-node{gap:4px}
+  .upright .net-nodes{margin-block:8px}
+  .upright .network .hold-bar{padding-top:10px}
+}
 /* the projects: dots above, story below */
 .upright .work-track{--hold:1820px}
 .upright.motion-h .work-pin{padding:clamp(18px,3svh,36px) var(--gutter) 12px}
