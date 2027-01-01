@@ -132,7 +132,7 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
     dpr = Math.min(devicePixelRatio || 1, 2);
     w = canvas.clientWidth || 1; h = canvas.clientHeight || 1;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    const box = canvas.getBoundingClientRect(), text = host.querySelector('.hero-sub > p')?.getBoundingClientRect();
+    const box = canvas.getBoundingClientRect(), ways = host.querySelector('.hero-sub')?.getBoundingClientRect(), last = host.querySelector('.hero-ctas')?.getBoundingClientRect(), text = ways && last && { left: ways.left, top: ways.top, bottom: ways.bottom, right: Math.max(last.right, host.querySelector('.ask-bar')!.getBoundingClientRect().right) };
     if (text) quiet = [((text.left - box.left) / w) * 2 - 1, 1 - ((text.bottom - box.top) / h) * 2, ((text.right - box.left) / w) * 2 - 1, 1 - ((text.top - box.top) / h) * 2];
     draw();
   };

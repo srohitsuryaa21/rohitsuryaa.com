@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import { setupAsk } from './ask';
 import { setupFit } from './fit';
 import { createBoard } from './board';
+import { createOrbs } from './orb';
 import { createField } from './field';
 import { createLandscape } from './landscape';
 import { setupFlow } from './flow';
@@ -274,6 +275,7 @@ setupStory();
 setupShotStories();
 setupFinder();
 const board = createBoard(!reduced);
+createOrbs(!reduced);
 setupDepth();
 
 if (reduced) {
@@ -531,8 +533,8 @@ function runLoader(done: () => void, skip = false) {
 
 function buildHero(field: { setProgress: (p: number) => void }) {
   // Intro: headline and sub line rise in after the loader
-  gsap.from('.hero-title > [aria-hidden]', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.15 });
-  gsap.from('.hero-sub, .why-scroll', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.4 });
+  gsap.from('.hero-who, .hero-title > [aria-hidden]', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', delay: 0.15 });
+  gsap.from('.hero-sub, .hero-foot', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.4 });
   // the dots settle into hills as the first screen leaves
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (self) => field.setProgress(self.progress * 2) });
 }
@@ -684,14 +686,14 @@ function buildPapers() {
     const wide = ctx.conditions!.wide;
     sheets.forEach((sheet, i) => {
       const side = i ? 1 : -1;
-      gsap.fromTo(sheet, { rotation: side * (wide ? 8 : 3), xPercent: wide ? -side * 38 : 0, y: wide ? 90 : 40 }, {
+      gsap.fromTo(sheet, { rotation: side * (wide ? 8 : 3), xPercent: wide ? -side * 38 : 0, y: wide ? 60 : 30 }, {
         rotation: 0, xPercent: 0, y: 0, ease: 'power2.out',
-        scrollTrigger: { trigger: wide ? desk : sheet, start: 'top 92%', end: wide ? 'top 34%' : 'top 45%', scrub: 0.6 },
+        scrollTrigger: { trigger: wide ? desk : sheet, start: 'top 96%', end: wide ? 'top 52%' : 'top 55%', scrub: 0.6 },
       });
       const p = { v: 0 };
       gsap.to(p, {
         v: 1, ease: 'none', onUpdate: () => sheet.style.setProperty('--p', p.v.toFixed(3)),
-        scrollTrigger: { trigger: wide ? desk : sheet, start: wide ? 'top 55%' : 'top 60%', end: wide ? 'top 8%' : 'top 12%', scrub: 0.6 },
+        scrollTrigger: { trigger: wide ? desk : sheet, start: wide ? 'top 80%' : 'top 72%', end: wide ? 'top 36%' : 'top 28%', scrub: 0.6 },
       });
       sheet.style.setProperty('--p', '0');
     });

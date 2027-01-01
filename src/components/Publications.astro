@@ -9,8 +9,8 @@ const t = home[lang].experience;
 const de = lang === 'de';
 const n = (en: string, d: string) => (de ? d : en);
 const papers = [
-  { slug: 'windmill-pitch-prediction', conf: 'IEEE ICEMCE', year: '2023', value: n('2.3%', '2,3 %'), label: n('pitch error, down from 8.6%', 'Fehler beim Blattwinkel, vorher 8,6 %') },
-  { slug: 'defi-farmer-platform', conf: 'IEEE ICSCSS', year: '2024', value: n('≈80%', '≈80 %'), label: n('modelled use of digital records, up from under 50%', 'modellierte Nutzung digitaler Nachweise, vorher unter 50 %') },
+  { slug: 'windmill-pitch-prediction', conf: 'IEEE ICEMCE', year: '2023', value: n('2.3%', '2,3 %'), label: n('pitch error, down from 8.6%', 'Fehler beim Blattwinkel, vorher 8,6 %') },
+  { slug: 'defi-farmer-platform', conf: 'IEEE ICSCSS', year: '2024', value: n('≈80%', '≈80 %'), label: n('modelled use of digital records, up from under 50%', 'modellierte Nutzung digitaler Nachweise, vorher unter 50 %') },
 ].map((p, i) => { const pr = projects.find((x) => x.slug === p.slug)!; return { ...p, title: t.papers[i], doi: pr.doi!, color: pr.color }; });
 const blocks = de ? ['Kredit', 'Zahlung', 'Versicherung', 'Lieferkette'] : ['Loan', 'Payment', 'Insurance', 'Supply chain'];
 const error = [{ l: n('Before', 'Vorher'), v: 8.6, d: n('8.6%', '8,6 %') }, { l: n('After', 'Nachher'), v: 2.3, d: n('2.3%', '2,3 %') }];
@@ -19,41 +19,41 @@ const error = [{ l: n('Before', 'Vorher'), v: 8.6, d: n('8.6%', '8,6 %') }, { l:
   <h2 class="papers-title" id="papers-title">{t.papersTitle} <em>{t.papersEm}</em></h2>
   <div class="papers-desk">
     {papers.map((p, i) => (
-      <article class="paper" style={`--pc:${p.color}`}>
+      <article class="paper" style={`--pc:${p.color}`}><div class="paper-in">
         <p class="paper-top mono"><span class="paper-conf"><img src="/images/brands/ieee.svg" alt="IEEE" width="75" height="22" loading="lazy" />{p.conf.replace('IEEE ', '')}</span><span>{p.year}</span></p>
         <h4>{p.title}</h4>
         <figure>
           {i === 0 ? (
-            <svg viewBox="0 0 520 250" aria-hidden="true">
-              {[58, 92, 126].map((y, k) => <path class="pf-wind" style={`--k:${k}`} pathLength="1" d={`M8 ${y}c22 -16 42 16 64 0s34 -10 46 -2`} />)}
-              <path class="pf-line" d="M196 236L202 100h8L216 236" /><path class="pf-line" d="M150 236H262" />
-              <g transform="translate(206 100)"><g class="pf-rotor">{[0, 120, 240].map((a) => <path class="pf-blade" transform={`rotate(${a})`} d="M0 0C-10 -16 -9 -38 -4 -58L0 -90L5 -18Z" />)}</g><circle class="pf-hub" r="7" /></g>
-              {error.map((b, k) => { const h = b.v / 8.6 * 168; return (
-                <g><rect class={k ? 'pf-bar pf-hl' : 'pf-bar'} style={`--k:${k}`} x={318 + k * 104} y={212 - h} width="84" height={h} rx="5" />
-                  <text class="pf-num" style={`--k:${k}`} x={360 + k * 104} y={202 - h}>{b.d}</text><text class="pf-lbl" x={360 + k * 104} y="236">{b.l}</text></g>
+            <svg viewBox="0 0 360 210" aria-hidden="true">
+              {[58, 86, 114].map((y, k) => <path class="pf-wind" style={`--k:${k}`} pathLength="1" d={`M3 ${y}c14 -12 26 12 40 0s22 -8 30 -2`} />)}
+              <path class="pf-line" d="M112 190L116 84h6L126 190" /><path class="pf-line" d="M84 190H154" />
+              <g transform="translate(119 84) scale(.82)"><g class="pf-rotor">{[0, 120, 240].map((a) => <path class="pf-blade" transform={`rotate(${a})`} d="M0 0C-10 -16 -9 -38 -4 -58L0 -90L5 -18Z" />)}</g><circle class="pf-hub" r="7" /></g>
+              {error.map((b, k) => { const h = b.v / 8.6 * 138; return (
+                <g><rect class={k ? 'pf-bar pf-hl' : 'pf-bar'} style={`--k:${k}`} x={208 + k * 80} y={176 - h} width="64" height={h} rx="5" />
+                  <text class="pf-num" style={`--k:${k}`} x={240 + k * 80} y={166 - h}>{b.d}</text><text class="pf-lbl" x={240 + k * 80} y="200">{b.l}</text></g>
               ); })}
             </svg>
           ) : (
-            <svg viewBox="0 0 520 250" aria-hidden="true">
-              {blocks.map((b, k) => (
+            <svg viewBox="0 0 360 210" aria-hidden="true">
+              {blocks.map((b, k) => { const x = k > 1 ? 180 : 2, y = k % 2 ? 84 : 10; return (
                 <g>
-                  {k > 0 && <path class="pf-link" style={`--k:${k}`} pathLength="1" d={`M${k * 130 - 19} 76H${k * 130 + 9}`} />}
-                  <g class="pf-block" style={`--k:${k}`}><rect x={10 + k * 130} y="28" width="100" height="96" rx="10" /><path d={`M${44 + k * 130} 72l11 12 21 -26`} /></g>
-                  <text class="pf-lbl" x={60 + k * 130} y="150">{b}</text>
+                  {k % 2 === 1 && <path class="pf-link" style={`--k:${k}`} pathLength="1" d={`M${x + 24} 58V84`} />}
+                  <g class="pf-block" style={`--k:${k}`}><rect x={x} y={y} width="48" height="48" rx="8" /><path d={`M${x + 14} ${y + 25}l8 9 14 -18`} /></g>
+                  <text class="pf-lbl pf-side" x={x + 60} y={y + 30}>{b}</text>
                 </g>
-              ))}
-              <rect class="pf-track" x="10" y="196" width="490" height="26" rx="6" /><rect class="pf-bar-x" x="10" y="196" width={490 * 0.8} height="26" rx="6" />
-              <path class="pf-tick" d="M255 188V230" /><text class="pf-lbl" x="255" y="247">{n('50%', '50 %')}</text>
+              ); })}
+              <rect class="pf-track" x="2" y="160" width="356" height="20" rx="6" /><rect class="pf-bar-x" x="2" y="160" width={356 * 0.8} height="20" rx="6" />
+              <path class="pf-tick" d="M180 153V187" /><text class="pf-lbl" x="180" y="206">{n('50%', '50 %')}</text>
             </svg>
           )}
-          <figcaption>{i === 0 ? n('Fig. 1. Pitch error before and after.', 'Abb. 1. Fehler beim Blattwinkel, vorher und nachher.') : n('Fig. 2. What the smart contracts handle, and how many would use it.', 'Abb. 2. Was die Smart Contracts übernehmen und wie viele sie nutzen würden.')}</figcaption>
+          <figcaption class="sr-only">{i === 0 ? n('Fig. 1. Pitch error before and after.', 'Abb. 1. Fehler beim Blattwinkel, vorher und nachher.') : n('Fig. 2. What the smart contracts handle, and how many would use it.', 'Abb. 2. Was die Smart Contracts übernehmen und wie viele sie nutzen würden.')}</figcaption>
         </figure>
         <p class="paper-result"><b>{p.value}</b><span>{p.label}</span></p>
         <p class="paper-links">
           <a class="paper-read" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">{t.papersRead} <span aria-hidden="true">↗</span><span class="sr-only">: {p.title}</span></a>
           <a href={localePath(lang, `/work/${p.slug}/`)}>{t.papersCase} <span aria-hidden="true">→</span><span class="sr-only">: {p.title}</span></a>
         </p>
-      </article>
+      </div></article>
     ))}
   </div>
 </div>

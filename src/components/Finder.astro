@@ -17,7 +17,7 @@ const tools = ['Python', 'XGBoost', 'scikit-learn', 'pandas', 'PySpark', 'SQL', 
 const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
 ---
 {/* follows the reader down every page; on the home page only once the bar on the first screen is gone */}
-<button class="ask-dock" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" title={`${ask.openLong} (Ctrl K)`}><i class="ask-rs" aria-hidden="true">rs</i><span class="ask-long">{ask.dock}</span><span class="ask-short" aria-hidden="true">{ask.barGo}</span>{askSoon && <em class="ask-soon mono">{ask.soon.tag}</em>}</button>
+<button class="ask-dock" type="button" data-find="" aria-haspopup="dialog" aria-keyshortcuts="Control+K" title={`${ask.openLong} (Ctrl K)`}><canvas class="ask-orb" aria-hidden="true"></canvas><span class="ask-long">{ask.dock}</span><span class="ask-short" aria-hidden="true">{ask.barGo}</span></button>
 <dialog class="finder" id="finder" closedby="any" aria-labelledby="finder-title" data-lenis-prevent data-ask={askUrl}>
   <div class="finder-box">
     <div class="finder-top">

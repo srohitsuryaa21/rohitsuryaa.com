@@ -13,7 +13,7 @@ import Publications from './Publications.astro';
 import Thinking from './Thinking.astro';
 import Journey from './Journey.astro';
 import { featured, fields, more, localize } from '../data/projects';
-import { askSoon, home, site, localePath, type Lang } from '../i18n/content';
+import { home, site, localePath, type Lang } from '../i18n/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -70,20 +70,20 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
   <section class="hero" id="top" aria-label={t.hero.sub}>
     <canvas class="hero-field" aria-hidden="true"></canvas>
     <div class="hero-main">
+      <p class="hero-who mono"><b>{t.hero.name}</b> <span>{t.hero.sub}</span></p>
       <h1 class="hero-title">
         <span class="sr-only">{t.hero.sr}</span>
         <span aria-hidden="true">{t.hero.before}<br/> {t.hero.mid} <span class="board" data-words={JSON.stringify(t.hero.board.map((b) => ({ word: flaps(b.word), slug: b.slug, ask: b.ask })))}>{cells.map((c) => <span class="flap" data-c={c}><span><i>{c}</i></span><span><i>{c}</i></span><span><i></i></span></span>)}</span><br/> {t.hero.after}</span>
       </h1>
-      <div class="hero-sub has-ask">
-        <p class="mono"><b>{t.hero.name}</b> · {t.hero.sub} · <span class="open"><i class="pulse"></i>{t.hero.open}</span></p>
-        <button class="ask-bar" type="button" data-find="" data-hire={t.fit.bar} data-why={t.hero.board[0].slug} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><i class="ask-rs" aria-hidden="true">rs</i><span>{t.hero.board[0].ask}</span><b>{t.ask.barGo}</b>{askSoon && <em class="ask-soon mono">{t.ask.soon.tag}</em>}</button>
-        <div class="hero-ctas">
-          <a class="pill-link ghost-d" href="#work" data-magnetic>{t.hero.ctaWork} <span>↓</span></a>
-          <a class="pill-link ghost-d" href="#contact" data-magnetic>{t.hero.ctaContact} <span>↗</span></a>
-        </div>
+      <div class="hero-sub">
+        <button class="ask-bar" type="button" data-find="" data-hire={t.fit.bar} data-why={t.hero.board[0].slug} data-label={t.ask.barGo} aria-label={`${t.ask.barGo}: ${t.hero.board[0].ask}`} aria-haspopup="dialog" aria-keyshortcuts="Control+K">
+          <canvas class="ask-orb" aria-hidden="true"></canvas>
+          <span class="ask-line"><small>{t.ask.barGo}</small><span class="ask-q"><span>{t.hero.board[0].ask}</span><i></i><span></span></span></span>
+        </button>
+        <p class="hero-ctas"><a href="#work">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a><a href="#contact">{t.hero.ctaContact} <span aria-hidden="true">↗</span></a></p>
       </div>
     </div>
-    <p class="why-scroll mono" aria-hidden="true">{t.hero.scroll}</p>
+    <p class="hero-foot mono"><span class="open"><i class="pulse"></i>{t.hero.open}</span><span aria-hidden="true">{t.hero.scroll}</span></p>
   </section>
 
   <!-- 02 ABOUT -->

@@ -12,7 +12,7 @@ export function createBoard(animate: boolean) {
   const board = document.querySelector<HTMLElement>('.board'), hero = document.querySelector<HTMLElement>('.hero');
   if (!board || !hero) return null;
   const words = JSON.parse(board.dataset.words!) as { word: string; slug: string; ask: string }[];
-  const bar = hero.querySelector<HTMLElement>('.ask-bar'), line = bar?.querySelector<HTMLElement>('span');
+  const bar = hero.querySelector<HTMLElement>('.ask-bar'), line = bar?.querySelector<HTMLElement>('.ask-q');
   const tiles: Tile[] = [...board.querySelectorAll<HTMLElement>('.flap')].map((el, i) => {
     const [top, bottom, leaf] = [...el.children] as HTMLElement[];
     // no two motors run at quite the same speed
@@ -60,16 +60,32 @@ export function createBoard(animate: boolean) {
     if (animate && !raf) raf = requestAnimationFrame(frame);
   };
 
+  // the question types itself; the part still to come keeps its place unseen, so nothing jumps when it wraps
+  let said = '', typing = 0;
+  const type = (say: string) => {
+    const [done, , rest] = [...line!.children] as HTMLElement[];
+    let n = 0;
+    clearInterval(typing);
+    line!.classList.add('is-typing');
+    const step = () => {
+      done.textContent = say.slice(0, n); rest.textContent = say.slice(n);
+      if (n++ >= say.length) { clearInterval(typing); line!.classList.remove('is-typing'); }
+    };
+    step();
+    typing = window.setInterval(step, 26);
+  };
+
   let at = 0, turns = 0, timer = 0, held = false, seen = true;
   const show = (i: number) => {
     at = i;
     write(words[i].word);
     if (!bar || !line) return;
     const hire = turns++ % 2 === 1, say = hire ? bar.dataset.hire! : words[i].ask;
-    if (line.textContent === say) return;
+    if (said === say) return;
+    said = say;
     if (hire) delete bar.dataset.why; else bar.dataset.why = words[i].slug;
-    line.classList.add('is-out');
-    setTimeout(() => { line.textContent = say; line.classList.remove('is-out'); }, 260);
+    bar.setAttribute('aria-label', `${bar.dataset.label}: ${say}`);
+    type(say);
   };
   const plan = () => {
     clearTimeout(timer);
