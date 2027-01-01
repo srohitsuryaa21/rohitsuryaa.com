@@ -123,7 +123,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .flap::before{left:0}.flap::after{right:0}
 .hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,3vw,48px);margin-top:clamp(28px,5vh,52px)}
 .hero-foot{display:flex;justify-content:space-between;gap:20px;padding-bottom:clamp(6px,1.6vh,18px);color:var(--fg-dim)}
-.hero-foot .open{color:var(--paper);white-space:nowrap}
+.hero-foot .open{color:var(--paper);white-space:nowrap;text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .hero-ctas a{display:inline-flex;gap:8px;padding:9px 0;border-bottom:1.5px solid rgb(var(--pr) / .3);transition:border-color .3s}
 .hero-ctas a:hover{border-color:var(--accent)}
@@ -480,7 +480,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .paper-in>.paper-top{grid-column:1/-1}
 .paper-in>figure{grid-area:2/2/5/3;align-self:center;padding-top:16px}
 @container (max-width:479px){.paper-in{display:flex;flex-direction:column}.paper-in>figure{align-self:stretch;max-width:310px;padding:0 0 8px}}
-:root[data-theme="light"] .paper{background:#fff;box-shadow:0 30px 60px -28px #0d0d0c59,0 0 0 1px #0d0d0c14}
+:root[data-theme="light"] .paper{background:#fffdf8;box-shadow:0 30px 60px -28px #0d0d0c59,0 0 0 1px #0d0d0c14}
 .paper-top{display:flex;justify-content:space-between;padding-bottom:11px;border-bottom:1.5px solid #0d0d0c}
 .paper h4{margin:16px 0;font:700 clamp(19px,1.55vw,26px)/1.14 var(--display);letter-spacing:-.035em;text-wrap:balance}
 .paper figure{margin:0}
@@ -500,7 +500,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .pf-wind{stroke:#ff4d1f;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--q))}
 .pf-rotor{transform:rotate(calc(var(--p)*300deg + 14deg))}
 .pf-blade{fill:#f1ede4;stroke:#0d0d0c;stroke-width:2;stroke-linejoin:round}
-:root[data-theme="light"] .pf-blade{fill:#fff}
+:root[data-theme="light"] .pf-blade{fill:#fffdf8}
 .pf-hub{fill:#0d0d0c}
 .pf-bar,.pf-bar-x{transform-box:fill-box}
 .pf-bar{fill:#0d0d0c26;transform-origin:50% 100%;transform:scaleY(var(--q))}
@@ -865,9 +865,9 @@ button.net-node:hover .net-tile{transform:scale(1.14)}
    The dark surfaces turn light and the text turns dark. Sections that already have their own palette
    (the beige "light" bands, the orange contact, the project artwork, the cursor) keep their colours. */
 :root[data-theme="light"]{
-  --ink:#ffffff; --ink-2:#f5f5f3; --ink-3:#ebebe8;
+  --ink:#f8f5ee; --ink-2:#f0ece2; --ink-3:#e6e1d5;
   --paper:#121211; --paper-2:#26251f;
-  --fg-dim:#6e6a62; --line-d:#0d0d0c1c;
+  --fg-dim:#69655c; --line-d:#0d0d0c1f;
   --accent:#e5420f;
   --fg-2:#45423c; --fg-3:#2f2d29; --fg-4:#a5a197; --wr:13 13 12; --pr:18 18 17;
   --bad:#d4342f; --sa:#d9622e; --sb:#2f6fd6; --up:#cf3f28; --down:#2f8a4c;
@@ -920,7 +920,7 @@ button.net-node:hover .net-tile{transform:scale(1.14)}
 /* ───────── The stage in both modes ─────────
    --sw: ink on the artwork, --sg: its ground, --sc: the project's colour, dark enough to read on white in white mode */
 :root{--sw:255 255 255;--sg:13 13 12;--art-0:#111;--art-1:#0f0f0e}
-:root[data-theme="light"]{--sw:13 13 12;--sg:255 255 255;--art-0:#fff;--art-1:#fff}
+:root[data-theme="light"]{--sw:13 13 12;--sg:248 245 238;--art-0:#f8f5ee;--art-1:#f8f5ee}
 [style*="--c"]{--sc:var(--c)}
 :root[data-theme="light"] [style*="--c"]{--sc:var(--cd)}
 :root[data-theme="light"] .art-word{opacity:.11}
@@ -1028,6 +1028,8 @@ body:has(.finder[open]) .cursor{opacity:0}
 .ask-rs{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#ff4d1f;color:#0d0d0c;font:800 17px/1 var(--display);letter-spacing:-.06em}
 /* the door to the AI: a globe of dots, no box around it */
 .ask-bar{position:relative;flex:0 1 auto;min-width:0;color:var(--paper);text-align:left}
+/* the letters move while they are typed: a tap must land on the button, or Safari drops it */
+.ask-bar *,.ask-dock *{pointer-events:none}
 .ask-line{min-width:0}
 .ask-q{font-family:var(--display);letter-spacing:-.03em}
 .ask-q span:last-child{visibility:hidden}
@@ -1036,9 +1038,9 @@ body:has(.finder[open]) .cursor{opacity:0}
 @keyframes ask-caret{50%{opacity:0}}
 .ask-orb{flex:none;color:var(--accent)}
 .no-js .ask-orb{display:none}
-/* the globe is drawn in scripts/orb.ts */
+/* on the first screen the globe is part of the landscape (scripts/landscape.ts), elsewhere scripts/orb.ts draws it */
 .ask-bar{display:flex;align-items:center;gap:18px}
-.ask-bar .ask-orb{width:clamp(76px,6vw,104px);height:clamp(76px,6vw,104px);margin-left:-5px}
+.ask-bar .ask-orb{width:clamp(92px,7.6vw,132px);height:clamp(92px,7.6vw,132px);margin-left:-4px}
 .ask-line{display:grid;gap:3px}
 .ask-line small{font-size:clamp(23px,2vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.05em}
 .ask-q{min-width:min(21em,100%);color:var(--fg-2);font-weight:500;font-size:clamp(16px,1.2vw,19px);line-height:1.3;letter-spacing:-.02em}
@@ -1356,5 +1358,5 @@ body:has(.finder[open]) .cursor{opacity:0}
 @media (max-height:500px) and (orientation:landscape){
   .hero-title,:root:lang(de) .hero-title{font-size:clamp(32px,12vh,54px)}
   .hero-who{margin-bottom:10px}.hero-who b,.hero-who span{display:inline}.hero-who span{margin:0}
-  .hero-sub{flex-direction:row;align-items:center;gap:14px 28px;margin-top:18px}
+  .hero-sub{flex-direction:row;align-items:center;gap:14px 28px;margin-top:18px}.ask-bar .ask-orb{width:76px;height:76px}
 }

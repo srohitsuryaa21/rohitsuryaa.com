@@ -74,7 +74,7 @@ function setupTheme() {
   const label = () => btns.forEach((b) => b.setAttribute('aria-label', (root.dataset.theme === 'light' ? b.dataset.toDark : b.dataset.toLight) ?? ''));
   const apply = (light: boolean) => {
     if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
-    if (meta) meta.content = light ? '#ffffff' : '#0d0d0c';
+    if (meta) meta.content = light ? '#f8f5ee' : '#0d0d0c';
     try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* private mode */ }
     label();
   };
