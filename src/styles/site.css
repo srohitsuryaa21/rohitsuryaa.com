@@ -529,6 +529,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .medal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 20px;padding:24px 0;border-top:1px solid var(--line-d)}
 .medal-company{padding-bottom:14px;color:var(--paper)}
 .medal-company span{margin-left:10px;color:var(--fg-dim)}
+.medal-company i{font-style:normal}
 .medal-hit{grid-area:1/1/3/2;display:grid;place-items:center;width:84px;height:84px;padding:12px;border:0;border-radius:20px;background:#fff;pointer-events:none}
 .medal-hit img{width:100%;height:100%;object-fit:contain}
 [data-theme="light"] .medal-hit{box-shadow:0 0 0 1px #0d0d0c1a}
@@ -547,6 +548,11 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 :is(.wide,.upright) .medal{display:block;padding:0;border:0}
 :is(.wide,.upright) .medal-company{height:var(--name);padding:0;white-space:nowrap;color:var(--fg-dim);border-bottom:3px solid var(--line-d);transition:color .3s,border-color .3s}
 :is(.wide,.upright) .medal.is-on .medal-company{color:var(--paper);border-color:var(--paper)}
+/* beside each other there is room for the number only; the word stays for screen readers */
+:is(.wide,.upright) .medal-company span{margin-left:8px}
+:is(.wide,.upright) .medal-company span::before{content:'×'}
+@media (max-width:1000px){.wide .medal-company{font-size:10px}}
+:is(.wide,.upright) .medal-company i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :is(.wide,.upright) .medal-rail{display:block;position:absolute;inset:var(--name) 0 auto;height:var(--tall);pointer-events:none}
 /* the canvas is wider and higher than the row, so a swinging medal is never cut off */
 :is(.wide,.upright) .medal-rail canvas{position:absolute;left:calc(var(--gutter)*-1);top:0;width:calc(100% + var(--gutter)*2);height:calc(100% + 24px)}
@@ -1262,7 +1268,6 @@ body:has(.finder[open]) .cursor{opacity:0}
 .finder-tools::-webkit-scrollbar{display:none}
 
 @media (max-height:600px){.upright.motion-h .panel-hook{-webkit-line-clamp:1}}
-@media (max-width:1259px){.wide .medal-company span{display:none}}
 
 /* phones on their side: everything a little lower */
 @media (max-height:500px) and (orientation:landscape){

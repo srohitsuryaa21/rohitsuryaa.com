@@ -24,7 +24,7 @@ const file = (name: string) => `/images/brands/${name}${['ba', 'bcgx', 'forage']
     <li class="medal-rail" aria-hidden="true"></li>
     {sets.map(({ logo, list }) => (
       <li class="medal" style={`--c:${list[0].color}`} data-logo={logo} data-count={list.length}>
-        <p class="medal-company mono">{companies[logo] ?? logo}{list.length > 1 && <span>{list.length} {t.count[1]}</span>}</p>
+        <p class="medal-company mono">{companies[logo] ?? logo}{list.length > 1 && <span>{list.length}<i> {t.count[1]}</i></span>}</p>
         <button type="button" class="medal-hit" aria-expanded="false" aria-controls={`certs-${logo}`} aria-label={`${companies[logo] ?? logo}, ${list.length} ${t.count[list.length > 1 ? 1 : 0]}`}><img src={file(logo)} alt="" loading="lazy" /></button>
         <ol class:list={['medal-text', list.length > 1 && 'is-many']} id={`certs-${logo}`} style={`--n:${list.length}`}>
           {list.map((c) => (
