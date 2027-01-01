@@ -1,7 +1,7 @@
 // The work section: one cloud of dots (cloud.ts) becomes the subject of every project (shapes.ts). While the project's story
 // plays next to it (setupShotStories in site.ts), the dots become a new picture for every step of it (scenes.ts). The section stands still (position: sticky) for a short
-// while, --hold in site.css: about one notch of the wheel per project, and it always comes to rest on a project. The row of
-// logos, the arrow keys and a swipe turn to a project as well.
+// while, --hold in site.css: about one notch of the wheel per project, and it always comes to rest on a project. The fields,
+// their logos, the arrow keys and a swipe turn to a project as well.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type Lenis from 'lenis';
@@ -14,10 +14,12 @@ const smooth = (t: number) => { const c = Math.min(1, Math.max(0, t)); return c 
 export function buildStage(lenis: Lenis) {
   const root = document.documentElement;
   const DOTS = innerWidth < 700 ? 9000 : 16000; // a small screen is full with fewer
-  const track = document.querySelector<HTMLElement>('.work-track')!, pin = track.querySelector<HTMLElement>('.work-pin')!, list = pin.querySelector<HTMLElement>('.work-list')!, stage = pin.querySelector<HTMLElement>('.work-stage')!, count = pin.querySelector<HTMLElement>('.work-count')!, rail = pin.querySelector<HTMLElement>('.work-rail i')!;
+  const track = document.querySelector<HTMLElement>('.work-track')!, pin = track.querySelector<HTMLElement>('.work-pin')!, stage = pin.querySelector<HTMLElement>('.work-stage')!, count = pin.querySelector<HTMLElement>('.work-count')!;
+  const fields = Array.from(pin.querySelectorAll<HTMLElement>('.field')), names = fields.map((f) => f.querySelector<HTMLButtonElement>('.field-name')!);
   const panels = Array.from(stage.querySelectorAll<HTMLElement>('.panel')), n = panels.length;
   const links = Array.from(pin.querySelectorAll<HTMLAnchorElement>('.work-list a'));
   const parts = panels.map((panel) => ({ panel, media: panel.querySelector<HTMLElement>('.panel-media')!, info: panel.querySelector<HTMLElement>('.panel-info')! }));
+  const fieldOf = links.map((a) => fields.indexOf(a.closest<HTMLElement>('.field')!)), firstOf = fields.map((_, f) => fieldOf.indexOf(f)), sizeOf = fields.map((_, f) => fieldOf.filter((x) => x === f).length);
   root.classList.add('motion-h');
 
   // without WebGL the drawing of each project stands where the dots would be
@@ -83,9 +85,7 @@ export function buildStage(lenis: Lenis) {
     panels.forEach((p, k) => { p.inert = k !== i; p.classList.toggle('is-on', k === i); });
     links.forEach((a, k) => { a.parentElement!.classList.toggle('is-active', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     count.textContent = String(i + 1).padStart(2, '0');
-    // where the logos do not all fit, the row follows
-    const at = links[i].parentElement!;
-    if (list.scrollWidth > list.clientWidth + 2) list.scrollTo({ left: at.offsetLeft - (list.clientWidth - at.offsetWidth) / 2, behavior: 'smooth' });
+    fields.forEach((f, k) => { const on = k === fieldOf[i]; f.classList.toggle('is-active', on); names[k].setAttribute('aria-pressed', String(on)); });
   };
   const words = () => {
     front(Math.round(pos));
@@ -146,7 +146,8 @@ export function buildStage(lenis: Lenis) {
   const onLeave = () => { px = py = push = 0; };
 
   const read = (self: ScrollTrigger) => {
-    rail.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+    // the line above every field fills while its projects go by
+    names.forEach((b, f) => b.style.setProperty('--on', Math.min(1, Math.max(0, (self.progress * n - firstOf[f]) / sizeOf[f])).toFixed(4)));
     // a change always plays to its end, so nobody is left looking at dots halfway between two projects
     const q = Math.min(n - 1, Math.max(0, self.progress * n - 0.5));
     if (Math.abs(q - goal) > 0.56) goal = Math.round(q);
@@ -164,6 +165,8 @@ export function buildStage(lenis: Lenis) {
     const to = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, i = links.indexOf(e.currentTarget as HTMLAnchorElement) + to;
     if (to && links[i]) { e.preventDefault(); links[i].focus({ preventScroll: true }); turn(i); }
   };
+  const onField = (e: MouseEvent) => turn(firstOf[names.indexOf(e.currentTarget as HTMLButtonElement)]);
+  names.forEach((b) => b.addEventListener('click', onField));
   links.forEach((a) => { a.addEventListener('click', onLink); a.addEventListener('keydown', onKey); });
   pin.addEventListener('pointermove', onMove, { passive: true });
   pin.addEventListener('pointerleave', onLeave);
@@ -178,6 +181,7 @@ export function buildStage(lenis: Lenis) {
       canvas.remove();
       root.classList.remove('motion-h', 'has-cloud');
       pin.removeEventListener('pointermove', onMove); pin.removeEventListener('pointerleave', onLeave);
+      names.forEach((b) => b.removeEventListener('click', onField));
       links.forEach((a) => { a.removeEventListener('click', onLink); a.removeEventListener('keydown', onKey); });
       parts.forEach(({ panel, media, info }) => {
         panel.inert = false; panel.classList.remove('is-on');

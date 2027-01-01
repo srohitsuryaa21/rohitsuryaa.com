@@ -5,7 +5,7 @@ import Logo from './Logo.astro';
 import Tags from './Tags.astro';
 import Finder from './Finder.astro';
 import StorySilverstone from './StorySilverstone.astro';
-import { projects, localize } from '../data/projects';
+import { featured, projects, localize } from '../data/projects';
 import StoryWindmill from './stories/StoryWindmill.astro';
 import StorySupply from './stories/StorySupply.astro';
 import StoryConcierge from './stories/StoryConcierge.astro';
@@ -17,6 +17,7 @@ import StoryAirline from './stories/StoryAirline.astro';
 import StoryPowerco from './stories/StoryPowerco.astro';
 import StoryChatbot from './stories/StoryChatbot.astro';
 import StoryMcp from './stories/StoryMcp.astro';
+import StoryFleet from './stories/StoryFleet.astro';
 import StoryJumo from './stories/StoryJumo.astro';
 import AttritionDemo from './AttritionDemo.astro';
 import { certs, companies } from '../data/certs';
@@ -25,9 +26,10 @@ import { caseCopy, home, site, localePath, type Lang } from '../i18n/content';
 
 interface Props { slug: string; lang: Lang }
 const { slug, lang } = Astro.props;
-const index = projects.findIndex((p) => p.slug === slug);
-const project = localize(projects[index], lang);
-const next = localize(projects[(index + 1) % projects.length], lang);
+// the next story is always one of the projects on the home page
+const index = featured.findIndex((p) => p.slug === slug);
+const project = localize(projects.find((p) => p.slug === slug)!, lang);
+const next = localize(featured[(index + 1) % featured.length], lang);
 const t = caseCopy[lang];
 const other: Lang = lang === 'en' ? 'de' : 'en';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -37,9 +39,9 @@ const [first, ...rest] = project.name.split(' ');
 const Story = ({
   'windmill-pitch-prediction': StoryWindmill, 'supply-chain-intelligence': StorySupply, 'luxury-concierge': StoryConcierge,
   'finguard-payops': StoryFinGuard, 'defi-farmer-platform': StoryDefi, 'aviation-delay-ontology': StoryAviation,
-  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp, 'airline-analytics': StoryAirline, 'powerco-churn': StoryPowerco, 'financial-chatbot': StoryChatbot,
+  'silverstone-telemetry': StorySilverstone, 'employee-attrition': StoryAttrition, 'jumo-laser-trimming': StoryJumo, 'mcp-document-chat': StoryMcp, 'airline-analytics': StoryAirline, 'powerco-churn': StoryPowerco, 'financial-chatbot': StoryChatbot, fleetproof: StoryFleet,
 } as Record<string, any>)[project.slug];
-const demo = project.repo && `${site.demos}/${project.repo}/`;
+const demo = project.repo && !project.noDemo && `${site.demos}/${project.repo}/`;
 // a certificate in the same skill
 const cert = certs.find((c) => c.fits === slug);
 const path = `/work/${project.slug}/`;
@@ -51,7 +53,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
     breadcrumbs([[home[lang].nav.home.split(',')[0], `${origin}${localePath(lang, '/')}`], [t.all, `${origin}${localePath(lang, '/')}#work`], [project.short, pageUrl]])]}>
 <header class="site-header">
   <a class="logo" href={localePath(lang, '/')} aria-label={home[lang].nav.home}><span class="logo-rs">rs</span><sup>©</sup></a>
-  <p class="header-role">{t.studies} {pad(index + 1)} / {pad(projects.length)}</p>
+  <p class="header-role">{t.studies}{index >= 0 && ` ${pad(index + 1)} / ${pad(featured.length)}`}</p>
   <nav aria-label="Primary">
     <a href={`${localePath(lang, '/')}#work`}>{t.all}</a>
     <a href={`${localePath(lang, '/')}#contact`} class="nav-cta">{t.contact}</a>
@@ -67,7 +69,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
     <div class="case-hero">
       <a class="case-back mono" href={`${localePath(lang, '/')}#work`}>{t.back}</a>
       <Logo slug={project.slug} size={84} class="case-logo" />
-      <p class="case-meta mono"><span>{pad(index + 1)} · {project.category}</span><span>{project.year}</span></p>
+      <p class="case-meta mono"><span>{index >= 0 && `${pad(index + 1)} · `}{project.category}</span><span>{project.year}</span></p>
       <h1>{first} <em>{rest.join(' ')}</em></h1>
       <div class="case-sum">
         <div>

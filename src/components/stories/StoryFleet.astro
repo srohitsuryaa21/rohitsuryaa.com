@@ -1,0 +1,119 @@
+---
+// FleetProof. Facts: README.md, docs/evidence.md, docs/interview.md and site/sample.js in github.com/srohitsuryaa21/FleetProof.
+// The chart draws the 13 recorded samples of the lab run as they are.
+import ScrollStory, { type Step } from '../ScrollStory.astro';
+import type { Lang } from '../../i18n/content';
+interface Props { lang: Lang }
+const de = Astro.props.lang === 'de';
+const n = (en: string, d: string) => (de ? d : en);
+const src = [{ label: n('The run, sample by sample', 'Der Lauf, Messung für Messung'), url: 'https://github.com/srohitsuryaa21/FleetProof/blob/main/docs/evidence.md' }];
+const steps: Step[] = de ? [
+  { k: 'q', h: 'Drei Jobs auf einmal. Wer testet?', p: 'Jede Änderung am Code soll geprüft werden. Rechner, die den ganzen Tag darauf warten, kosten Geld.' },
+  { k: 'idea', h: 'Ein frischer Runner je Job.', p: 'Ein Controller im Cluster sieht die wartenden Jobs, startet für jeden einen Runner und löscht ihn danach.' },
+  { k: 'run', h: '0, dann 3, dann wieder 0.', p: 'Nach 24 Sekunden liefen alle drei. Nach 92 Sekunden war keiner mehr da.', src },
+  { k: 'gate', h: 'Ein Skript entscheidet, nicht ich.', p: 'Es verlangt einen leeren Start, drei Runner in zwei Minuten und null am Ende. Fehlen Daten, gilt der Lauf nicht.' },
+  { k: 'fail', h: 'Der erste Build schlug fehl.', p: 'Die Tests liefen, Terraform stoppte: In der Sperrdatei aus Windows fehlte die Prüfsumme für Linux. Ich habe sie ergänzt und die strenge Prüfung behalten.' },
+  { k: 'limit', h: 'Was das nicht zeigt.', p: 'Die zwei Server darunter liefen weiter und kosteten Geld, bis ich sie entfernt habe. Es war ein Lauf im Labor, kein Beweis für den Betrieb.' },
+] : [
+  { k: 'q', h: 'Three jobs at once. Who tests?', p: 'Every change to the code should be checked. Machines that wait for that all day cost money.' },
+  { k: 'idea', h: 'A fresh runner for every job.', p: 'A controller in the cluster sees the waiting jobs, starts a runner for each one and deletes it afterwards.' },
+  { k: 'run', h: '0, then 3, then 0 again.', p: 'After 24 seconds all three were running. After 92 seconds none were left.', src },
+  { k: 'gate', h: 'A script decides, not me.', p: 'It wants an empty start, three runners within two minutes and zero at the end. If data is missing, the run does not count.' },
+  { k: 'fail', h: 'The first build failed.', p: 'The tests passed, then Terraform stopped: the lock file made on Windows had no checksum for Linux. I added it and kept the strict check.' },
+  { k: 'limit', h: 'What this does not show.', p: 'The two servers underneath kept running and costing money until I removed them. It was one lab run, not proof for production.' },
+];
+// seconds, pending, running (site/sample.js)
+const sample = [[0, 0, 0], [8.8, 3, 0], [16.4, 3, 0], [24, 0, 3], [31.7, 0, 3], [39.3, 0, 3], [46.8, 0, 3], [54.4, 0, 3], [62, 0, 3], [69.6, 0, 3], [77.3, 0, 3], [84.9, 0, 3], [92.4, 0, 0]];
+const x = (s: number) => 60 + (s / 92.4) * 480, y = (v: number) => 350 - v * 80;
+// a count holds until the next look at the cluster
+const stairs = (k: number) => sample.map((s, i) => (i ? `H${x(s[0]).toFixed(1)} V${y(s[k])}` : `M${x(0)} ${y(s[k])}`)).join(' ');
+const jobs = [110, 230, 350];
+const rules = [n('Empty at the start', 'Leer am Anfang'), n('Three running within 120 s', 'Drei laufen in 120 s'), n('No gap over 15 s in the data', 'Keine Lücke über 15 s'), n('Zero at the end', 'Null am Ende')];
+const checks = [[n('Tests', 'Tests'), true], ['Terraform', false]] as const;
+---
+<ScrollStory steps={steps} label={n('The story', 'Die Geschichte')} sources={n('Sources', 'Quellen')}>
+  <g data-show="q">
+    {jobs.map((v, i) => (
+      <g class="pop" style={`--i:${i * 2}`}>
+        <rect x="50" y={v - 36} width="210" height="72" rx="14" class="box hl" />
+        <text x="155" y={v + 6} class="t-lbl mid">{n('Test job', 'Testjob')} {i + 1}</text>
+      </g>
+    ))}
+    {jobs.map((v) => <line x1="276" x2="372" y1={v} y2="230" class="ln" stroke-dasharray="5 7" />)}
+    <text x="460" y="266" class="t-huge mid">?</text>
+  </g>
+
+  <g data-show="idea">
+    <rect x="215" y="40" width="170" height="76" rx="14" class="box" />
+    <text x="300" y="72" class="t-lbl mid">Controller</text>
+    <text x="300" y="96" class="t-cap mid">ARC</text>
+    {[110, 300, 490].map((v, i) => (
+      <g class="pop" style={`--i:${i * 2 + 2}`}>
+        <line x1={300 + (v - 300) * 0.3} y1="124" x2={v} y2="188" class="arrow" />
+        <rect x={v - 75} y="198" width="150" height="84" rx="14" class="box hl" />
+        <text x={v} y="234" class="t-lbl mid">Runner {i + 1}</text>
+        <text x={v} y="260" class="t-cap mid">Job {i + 1}</text>
+      </g>
+    ))}
+    {[170, 430].map((v, i) => (
+      <g>
+        <rect x={v - 125} y="340" width="250" height="66" rx="12" class="box" />
+        <text x={v} y="379" class="t-lbl mid t-dim">{n('Azure server', 'Azure Server')} {i + 1}</text>
+      </g>
+    ))}
+  </g>
+
+  <g data-show="run">
+    <text x="60" y="50" class="t-cap">{n('Runners in the cluster', 'Runner im Cluster')}</text>
+    {[0, 1, 2, 3].map((v) => (
+      <g>
+        <line x1="60" x2="540" y1={y(v)} y2={y(v)} class="ln" />
+        <text x="44" y={y(v) + 5} class="t-cap end">{v}</text>
+      </g>
+    ))}
+    <path d={stairs(1)} class="ln draw" pathLength="1" style="stroke-width:3;stroke:var(--fg-dim)" />
+    <path d={stairs(2)} class="ln hl draw" pathLength="1" style="stroke-width:5;--i:3" />
+    <text x={x(16.4) - 6} y={y(3) - 16} class="t-cap mid">{n('waiting', 'warten')}</text>
+    <text x={x(54)} y={y(3) - 16} class="t-lbl mid t-hl">{n('running', 'laufen')}</text>
+    {[0, 24, 92].map((s) => <text x={x(s === 92 ? 92.4 : s)} y="384" class="t-cap mid">{s} s</text>)}
+  </g>
+
+  <g data-show="gate">
+    {rules.map((r, i) => (
+      <g class="pop" style={`--i:${i * 2}`}>
+        <rect x="70" y={48 + i * 76} width="460" height="60" rx="14" class="box" />
+        <circle cx="106" cy={78 + i * 76} r="13" class="dot hl" />
+        <path d={`M99 ${78 + i * 76} l5 6 l10 -12`} fill="none" stroke="var(--ink)" stroke-width="3" />
+        <text x="136" y={84 + i * 76} class="t-lbl">{r}</text>
+      </g>
+    ))}
+    <text x="300" y="410" class="t-mid mid t-hl">{n('Passed', 'Bestanden')}</text>
+  </g>
+
+  <g data-show="fail">
+    {checks.map(([name, ok], i) => (
+      <g class="pop" style={`--i:${i * 3}`}>
+        <rect x={60 + i * 260} y="60" width="220" height="90" rx="14" class={ok ? 'box hl' : 'box'} style={ok ? '' : 'stroke:var(--bad)'} />
+        <text x={170 + i * 260} y="100" class="t-lbl mid">{name}</text>
+        <text x={170 + i * 260} y="127" class:list={['t-cap mid', !ok && 't-bad']}>{ok ? n('passed', 'bestanden') : n('stopped', 'gestoppt')}</text>
+      </g>
+    ))}
+    <text x="60" y="226" class="t-cap">.terraform.lock.hcl</text>
+    <rect x="60" y="244" width="480" height="56" rx="12" class="box" />
+    <text x="84" y="278" class="t-lbl">windows_amd64</text>
+    <text x="516" y="278" class="t-lbl end t-dim">{n('there', 'vorhanden')}</text>
+    <rect x="60" y="312" width="480" height="56" rx="12" class="box hl pop" style="--i:6" />
+    <text x="84" y="346" class="t-lbl">linux_amd64</text>
+    <text x="516" y="346" class="t-lbl end t-hl">+ {n('added', 'ergänzt')}</text>
+  </g>
+
+  <g data-show="limit">
+    <text x="60" y="76" class="t-cap">{n('Three runners', 'Drei Runner')}</text>
+    <rect x="60" y="92" width="480" height="40" rx="10" class="bar" />
+    <rect x={x(24)} y="92" width={x(92.4) - x(24)} height="40" rx="10" class="bar hl grow-x" />
+    <text x="60" y="206" class="t-cap">{n('Two servers underneath', 'Zwei Server darunter')}</text>
+    <rect x="60" y="222" width="480" height="40" rx="10" class="bar bad grow-x" style="--i:5" />
+    <text x="60" y="290" class="t-cap t-bad">{n('cost money the whole time', 'kosten die ganze Zeit Geld')}</text>
+    <text x="300" y="400" class="t-mid mid">{n('1 lab run', '1 Laborlauf')}</text>
+  </g>
+</ScrollStory>

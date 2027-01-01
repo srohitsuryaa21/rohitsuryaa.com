@@ -8,7 +8,7 @@ export function setupAsk(dlg: HTMLDialogElement, input: HTMLInputElement, reset:
   const server = dlg.dataset.ask;
   const $ = <T extends HTMLElement>(s: string) => dlg.querySelector<T>(s)!;
   const words = JSON.parse($('.ask-words').textContent!) as { lang: string; base: string; reasons: { slug: string; ask: string; why: string; facts: string[]; value: string; unit: string; title: string; url: string }[]; own: string; note: string; again: string; first: string; searching: string; reading: string; sources: string; also: string; kinds: Record<string, string>; states: Record<string, string> };
-  const go = $('.ask-go'), view = $('.ask-answer'), wait = $('.ask-wait'), text = $('.ask-text'), list = $('.ask-sources'), write = $('.ask-write'), title = $('.ask-question'), note = $('.ask-note');
+  const go = $('.ask-go:not(.fit-go)'), view = $('.ask-answer'), wait = $('.ask-wait'), text = $('.ask-text'), list = $('.ask-sources'), write = $('.ask-answer .ask-write'), title = $('.ask-question'), note = $('.ask-answer .ask-note');
   let running: AbortController | undefined, before = '';
 
   const typed = () => { const q = input.value.trim(); if (!server && q && !view.hidden) leave(); /* the search results take the place of the answer */ go.hidden = !server || q.length < 3; go.querySelector('b')!.textContent = q; dlg.classList.toggle('is-typing', q.length > 0); };
@@ -22,7 +22,7 @@ export function setupAsk(dlg: HTMLDialogElement, input: HTMLInputElement, reset:
     if (out) { a.target = '_blank'; a.rel = 'noopener'; }
     const logo = a.appendChild(document.createElement('span'));
     logo.className = 'finder-logo';
-    const known = h.slug && dlg.querySelector(`li a[href$="/work/${h.slug}/"] .finder-logo`);
+    const known = h.slug && dlg.querySelector(`li[data-app="${h.slug}"] .finder-logo`);
     if (known) logo.innerHTML = known.innerHTML; else { logo.classList.add('is-rs'); logo.textContent = 'rs'; }
     const body = a.appendChild(document.createElement('span'));
     body.className = 'finder-text';
@@ -80,8 +80,8 @@ export function setupAsk(dlg: HTMLDialogElement, input: HTMLInputElement, reset:
     text.replaceChildren(say); text.classList.add('is-note');
     write.hidden = state === 'busy' || state === 'offtopic';
     const pages = hits.filter((h, i) => hits.findIndex((x) => x.url === h.url) === i).slice(0, 4);
-    sources(state === 'nokey' || state === 'error' ? pages : [], false);
-    if (import.meta.env.DEV && state === 'nokey') { const hint = document.createElement('p'); hint.className = 'ask-dev'; hint.textContent = 'Only you see this: no working key yet. Give it to the answer server and ask again.'; text.append(hint); }
+    sources(['off', 'rest', 'error'].includes(state) ? pages : [], false);
+    if (import.meta.env.DEV && state === 'off') { const hint = document.createElement('p'); hint.className = 'ask-dev'; hint.textContent = 'Only you see this: start the model with "npm run model" in the ask folder and ask again.'; text.append(hint); }
   }
 
   /** "Why did you build it?" is answered in my own words, straight from the page: no model, no waiting, no key.
@@ -112,7 +112,7 @@ export function setupAsk(dlg: HTMLDialogElement, input: HTMLInputElement, reset:
   input.addEventListener('keydown', (e) => { if (server && e.key === 'Enter' && !e.isComposing && input.value.trim().length > 2) { e.preventDefault(); void ask(input.value.trim()); } });
   go.addEventListener('click', () => { void ask(input.value.trim()); input.focus(); });
   dlg.querySelectorAll<HTMLButtonElement>('[data-question]').forEach((b) => b.addEventListener('click', () => { void ask(b.dataset.question!); input.focus(); }));
-  $('.ask-back').addEventListener('click', () => { leave(); reset(); input.focus(); });
+  dlg.querySelectorAll('.ask-answer .ask-back, .fit-strip').forEach((b) => b.addEventListener('click', () => { leave(); reset(); input.focus(); }));
   dlg.addEventListener('close', leave);
   return { typed, leave, tell };
 }

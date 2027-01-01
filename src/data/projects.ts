@@ -3,7 +3,7 @@ export interface Project {
   slug: string; name: string; short: string; category: string; year: string; art: string; color: string;
   metric: string; metricLabel: string; tags: string[]; description: string;
   /** the question the story answers, shown on the card */ hook: string; /** steps in the scroll story */ scenes: number;
-  challenge: string; approach: string; result: string; doi?: string; repo?: string;
+  challenge: string; approach: string; result: string; doi?: string; repo?: string; /** there is no page on GitHub Pages to try it */ noDemo?: boolean;
   de: Localized;
 }
 
@@ -113,7 +113,28 @@ export const projects: Project[] = [
     result:'Clear retention signals and a workflow that can be repeated. It is meant to support conversations about people, not to make decisions for them.',
     repo:'employee-attrition-prediction',
     de: { name:'Hinter jedem Datenpunkt steht ein Mensch.', category:'Machine Learning', year:'Erklärbares ML', metric:'0,80', metricLabel:'AUC auf IBMs HR Datensatz', hook:'Wer geht, und warum?', description:'Ein Modell, das vorhersagt, welche Mitarbeitenden gehen könnten, und vor allem erklärt, warum.', challenge:'Personalteams brauchten einen fairen und nachvollziehbaren Weg, Kündigungsrisiken in den Daten zu erkennen.', approach:'Ich habe die Daten untersucht, Merkmale entwickelt, mehrere Modelle verglichen und mit einer Treiberanalyse gezeigt, welche Faktoren am wichtigsten sind.', result:'Klare Signale zur Mitarbeiterbindung und ein Ablauf, den man wiederholen kann. Er soll Gespräche über Menschen unterstützen, nicht Entscheidungen über sie treffen.' } },
+  { slug:'fleetproof', name:'Test machines that clean up after themselves.', short:'FleetProof', category:'DevOps', year:'Azure Kubernetes lab', art:'fleet', color:'#b9e769',
+    metric:'0 → 3 → 0', metricLabel:'Test runners: none, three at work, none left', hook:'Who tests the code when three jobs arrive at once?', scenes:6, tags:['Kubernetes','Terraform','GitHub Actions','Azure','Docker'],
+    description:'A Kubernetes lab on Azure that starts a fresh runner for every GitHub Actions job and removes it when the job is done. A replay in the browser shows the recorded run.',
+    challenge:'Test machines that wait all day cost money. Too few of them, and every developer waits in line.',
+    approach:'Terraform builds the cluster on Azure, and GitHub’s runner controller adds one runner per job. A Python script records what really happened, and a second one decides whether the run counts as passed.',
+    result:'Three jobs started three runners, all three jobs passed, and no runner was left after 92 seconds. It was one small lab run, and the two servers underneath kept costing money until I removed them.',
+    repo:'FleetProof', noDemo:true,
+    de: { name:'Testrechner, die hinter sich aufräumen.', category:'DevOps', year:'Labor auf Azure Kubernetes', metric:'0 → 3 → 0', metricLabel:'Runner für Tests: keiner, drei bei der Arbeit, keiner übrig', hook:'Wer testet den Code, wenn drei Jobs gleichzeitig kommen?', description:'Ein Kubernetes Labor auf Azure, das für jeden Job in GitHub Actions einen frischen Runner startet und ihn danach wieder entfernt. Eine Wiedergabe im Browser zeigt den aufgezeichneten Lauf.', challenge:'Testrechner, die den ganzen Tag warten, kosten Geld. Sind es zu wenige, stehen alle Entwickler in der Schlange.', approach:'Terraform baut den Cluster auf Azure, und der Runner Controller von GitHub ergänzt einen Runner je Job. Ein Python Skript zeichnet auf, was wirklich passiert ist, und ein zweites entscheidet, ob der Lauf bestanden ist.', result:'Drei Jobs starteten drei Runner, alle drei Jobs liefen durch, und nach 92 Sekunden war kein Runner mehr übrig. Es war ein einzelner kleiner Laborlauf, und die zwei Server darunter kosteten weiter Geld, bis ich sie entfernt habe.' } },
 ];
+
+/** What the home page shows: four fields with two projects each, the stronger one first. A new project takes the place of one
+ *  of the two in its field, so the section never grows. */
+export const fields = [
+  { en: 'Machine learning', de: 'Machine Learning', slugs: ['jumo-laser-trimming', 'supply-chain-intelligence'] },
+  { en: 'AI agents', de: 'KI Agenten', slugs: ['luxury-concierge', 'mcp-document-chat'] },
+  { en: 'Data analysis', de: 'Datenanalyse', slugs: ['aviation-delay-ontology', 'airline-analytics'] },
+  { en: 'DevOps and software', de: 'DevOps und Software', slugs: ['fleetproof', 'finguard-payops'] },
+];
+const shown = fields.flatMap((f) => f.slugs);
+export const featured = shown.map((slug) => projects.find((p) => p.slug === slug)!);
+/** The others: the site sends visitors to their code on GitHub. Their case studies stay online for links from elsewhere. */
+export const more = projects.filter((p) => !shown.includes(p.slug));
 
 /** A project with its text in the requested language. */
 export const localize = (p: Project, lang: 'en' | 'de'): Project => (lang === 'de' ? { ...p, ...p.de } : p);

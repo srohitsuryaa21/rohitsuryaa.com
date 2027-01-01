@@ -1,7 +1,7 @@
 // llms.txt: a short, plain summary of the site for AI assistants (llmstxt.org), built from the same data as the pages.
-import { projects } from '../data/projects';
+import { featured, more, projects } from '../data/projects';
 import { certs } from '../data/certs';
-import { home } from '../i18n/content';
+import { home, site } from '../i18n/content';
 import { origin } from '../data/seo';
 
 export function GET() {
@@ -18,7 +18,11 @@ ${t.about.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 
 ## Projects
 
-${projects.map((p) => `- [${p.short}](${origin}/work/${p.slug}/): ${p.description} Result: ${p.metric} (${p.metricLabel}). Tools: ${p.tags.join(', ')}.`).join('\n')}
+${featured.map((p) => `- [${p.short}](${origin}/work/${p.slug}/): ${p.description} Result: ${p.metric} (${p.metricLabel}). Tools: ${p.tags.join(', ')}.`).join('\n')}
+
+## More projects on GitHub
+
+${more.map((p) => `- [${p.short}](${site.github}/${p.repo}): ${p.description}`).join('\n')}
 
 ## Experience and education
 

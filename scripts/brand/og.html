@@ -29,7 +29,9 @@
   .work h1 { font-size: 88px; max-width: 13ch; }
   .hook { margin: 20px 0 0; font: italic 400 38px/1.15 'Instrument Serif', serif; color: var(--c); max-width: 34ch; }
   .metric { display: flex; align-items: baseline; gap: 16px; }
-  .metric b { font-size: 56px; letter-spacing: -.05em; line-height: 1; }
+  .metric b { font-size: 56px; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+  .metric { max-width: 62%; }
+  .play { white-space: nowrap; flex: none; }
   .play { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 99px; background: #ece8df14; font-weight: 600; font-size: 20px; }
   .play i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #0d0d0c; font-style: normal; font-size: 12px; padding-left: 2px; box-sizing: border-box; }
   .reel { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 6px; padding: 0 64px; }
@@ -70,7 +72,7 @@
     }
   } else {
     card.innerHTML = `<div class="reel">${Array.from({ length: d.scenes }, () => '<span></span>').join('')}</div>
-      <div class="top">${mark}<p class="mono"><b>${esc(d.index)}</b> / ${esc(d.total)} · ${esc(d.category)}</p></div>
+      <div class="top">${mark}<p class="mono">${d.index ? `<b>${esc(d.index)}</b> / ${esc(d.total)} · ` : ''}${esc(d.category)}</p></div>
       <div class="main"><h1>${esc(d.short)}</h1><p class="hook">${esc(d.hook)}</p></div>
       <div class="bottom"><span class="play"><i>▶</i>${esc(d.play)}</span>
         <span class="metric"><b>${esc(d.metric)}</b><span class="mono">${esc(d.metricLabel)}</span></span></div>`;

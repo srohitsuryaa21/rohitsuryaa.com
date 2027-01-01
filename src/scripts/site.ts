@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { setupAsk } from './ask';
+import { setupFit } from './fit';
 import { createBoard } from './board';
 import { createField } from './field';
 import { createLandscape } from './landscape';
@@ -348,7 +349,7 @@ function setupFinder() {
     tools.forEach((b) => b.setAttribute('aria-pressed', String(!!label && same(b.dataset.tool!, label))));
     none.hidden = n > 0;
     count.textContent = test ? `${label}: ${n} ${n === 1 ? count.dataset.one : count.dataset.many}` : count.dataset.all ?? '';
-    list.scrollTop = 0;
+    list.scrollTop = list.parentElement!.scrollTop = 0;
     // restart the small entrance of the rows
     list.classList.remove('is-in'); void list.offsetWidth; list.classList.add('is-in');
   };
@@ -365,7 +366,7 @@ function setupFinder() {
     show(input.value.trim(), words.length ? (text) => words.every((w) => found(text, w)) : null);
   };
   const open = (label = '', source = '', answer = false) => {
-    asking?.leave();
+    asking?.leave(); fitting?.leave();
     if (label) tool(label, source); else { input.value = ''; show('', null); }
     if (!dlg.open) dlg.showModal();
     document.dispatchEvent(new CustomEvent('finder', { detail: true }));
@@ -374,15 +375,17 @@ function setupFinder() {
   };
   document.addEventListener('click', (e) => {
     const el = (e.target as Element).closest<HTMLElement | SVGElement>('[data-find]');
-    if (el) { e.preventDefault(); open(el.dataset.find, el.dataset.re, !!el.dataset.why || el.classList.contains('ask-dock')); if (el.dataset.why) asking?.tell(el.dataset.why); }
+    if (el) { e.preventDefault(); open(el.dataset.find, el.dataset.re, !!el.dataset.why || el.matches('.ask-dock, .ask-bar')); if (el.dataset.why) asking?.tell(el.dataset.why); }
   });
   addEventListener('keydown', (e) => {
+    if (fitting?.busy() && e.key === '/') return;
     const typing = (e.target as Element).closest?.('input, textarea, [contenteditable]');
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !dlg.open)) { e.preventDefault(); if (dlg.open) dlg.close(); else open(); }
   });
   tools.forEach((b) => b.addEventListener('click', () => (b.getAttribute('aria-pressed') === 'true' ? open() : tool(b.dataset.tool!, b.dataset.re!))));
-  input.addEventListener('input', () => { typed(); asking?.typed(); });
+  input.addEventListener('input', () => { fitting?.leave(); typed(); asking?.typed(); fitting?.typed(); });
   const asking = setupAsk(dlg, input, () => { input.value = ''; show('', null); });
+  const fitting = setupFit(dlg, input, () => { asking?.leave(); input.value = ''; show('', null); });
   $('.finder-close', dlg)!.addEventListener('click', () => dlg.close());
   // a click beside the box closes it, also where the browser does not know closedby yet
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });

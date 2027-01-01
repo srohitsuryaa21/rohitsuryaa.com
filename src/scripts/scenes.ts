@@ -344,6 +344,28 @@ const pictures: Record<string, [Picture, Picture, Picture]> = {
       ], { pitch: 0.2, yaw: -0.55 });
     },
   ],
+  fleetproof: [
+    // three jobs in line, and nobody at the gate
+    (n) => show(n, [
+      boxes(42, range(3, (i) => [-0.98 + i * 0.5, -0.36, 0, 0.36, 0.36, 0.36, 1]), 0.62), line(12, [[[-1.25, -0.56, 0.26], [1.2, -0.56, 0.26]], [[-1.25, -0.56, -0.26], [1.2, -0.56, -0.26]], ...range(9, (i) => [[-1.2 + i * 0.3, -0.56, -0.26], [-1.2 + i * 0.3, -0.56, 0.26]])]),
+      rope(18, [[[0.62, -0.56, -0.3], [0.62, 0.3, -0.3]], [[0.62, -0.12, -0.34], [0.62, -0.12, 0.4]]], 0.05), say(22, '?', 0.72, 0.5, 0, 0.5, 1),
+    ], { yaw: -0.5, pitch: 0.2 }),
+    // a server that waits all day, and what that costs
+    (n) => show(n, [
+      boxes(46, [[-0.42, -0.1, 0, 0.8, 1.5, 0.7]], 0.4), line(14, range(6, (i) => [[-0.74, 0.5 - i * 0.24, 0.36], [-0.2, 0.5 - i * 0.24, 0.36]])),
+      ...range(4, (i): Part => [7, (r) => { const a = r() * TAU, edge = r() < 0.6, d = edge ? 0.27 : Math.sqrt(r()) * 0.27; return [0.62 + (i % 2) * 0.05 + Math.cos(a) * d, -0.78 + i * 0.13 + r() * 0.07, Math.sin(a) * d, 1]; }]),
+      say(18, '€', 0.64, 0.22, 0, 0.5, 1),
+    ], { yaw: -0.4 }),
+    // the controller in the middle: a runner for each job, and room for more
+    (n) => {
+      const spots = range(8, (i) => { const a = (i / 8) * TAU + 0.2; return [Math.cos(a) * 0.98, Math.sin(a) * 0.72]; }), on = [0, 3, 5];
+      return show(n, [
+        balls(22, [[0, 0, 0, 0.27, 0]]), line(6, [circle(0, 0, 0, 0.36)]),
+        boxes(40, on.map((i): Box => [spots[i][0], spots[i][1], 0, 0.3, 0.3, 0.3, 1]), 0.6), rope(14, on.map((i) => [[spots[i][0] * 0.38, spots[i][1] * 0.45, 0], [spots[i][0] * 0.78, spots[i][1] * 0.72, 0]]), 0.025, 1),
+        line(18, spots.filter((_, i) => !on.includes(i)).map(([x, y]) => rect(x, y, 0, 0.28, 0.28))),
+      ], { yaw: -0.3 });
+    },
+  ],
   'finguard-payops': [
     // money behind bars
     (n) => show(n, [

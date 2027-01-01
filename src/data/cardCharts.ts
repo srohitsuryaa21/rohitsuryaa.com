@@ -99,6 +99,18 @@ export function cardCharts(lang: Lang): Record<string, [Chart, Chart]> {
         { l: n('Five demos', 'Fünf Demos'), v: 6, d: '6' },
       ] },
     ],
+    fleetproof: [
+      { kind: 'cols', h: n('Three jobs, three runners, then none.', 'Drei Jobs, drei Runner, dann keiner.'), note: n('Runners at work, seconds after the first look', 'Runner bei der Arbeit, Sekunden nach dem ersten Blick'), max: 3, rows: [
+        { l: '0 s', v: 0, d: '0' },
+        { l: '24 s', v: 3, d: '3', tone: 'hl' },
+        { l: '92 s', v: 0, d: '0' },
+      ] },
+      { kind: 'stats', h: n('What the run left behind.', 'Was der Lauf hinterließ.'), note: n('One recorded lab run', 'Ein aufgezeichneter Laborlauf'), rows: [
+        { v: n('3 of 3', '3 von 3'), l: n('jobs passed', 'Jobs bestanden') },
+        { v: '65 s', l: n('for the slowest job', 'für den langsamsten Job') },
+        { v: '0', l: n('runners left over', 'Runner übrig') },
+      ] },
+    ],
     'finguard-payops': [
       { kind: 'stack', h: n('This one scores 85.', 'Diese hier: 85 Punkte.'), note: n('Risk points · 70 review · 90 block', 'Risikopunkte · 70 Prüfung · 90 Sperre'),
         parts: [

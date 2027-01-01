@@ -4,10 +4,11 @@
 import Logo from './Logo.astro';
 import { entries, hits, pattern, toolIcon } from '../data/find';
 import { projects } from '../data/projects';
-import { askSoon, askUrl, home, localePath, type Lang } from '../i18n/content';
+import { roles } from '../data/fit';
+import { askSoon, askUrl, home, localePath, site, type Lang } from '../i18n/content';
 interface Props { lang: Lang; base?: string }
 const { lang, base = '' } = Astro.props;
-const t = home[lang].finder, ask = home[lang].ask;
+const t = home[lang].finder, ask = home[lang].ask, fit = home[lang].fit;
 const list = entries(lang);
 const reasons = home[lang].hero.board.map((b) => ({ slug: b.slug, ask: b.ask, why: b.why, facts: b.facts, value: b.value, unit: b.unit, title: projects.find((p) => p.slug === b.slug)!.short, url: `${localePath(lang, '/')}work/${b.slug}/` }));
 const tools = ['Python', 'XGBoost', 'scikit-learn', 'pandas', 'PySpark', 'SQL', 'C# / .NET', 'Java', 'FastAPI', 'React', 'Azure', 'PostgreSQL', 'LangGraph', 'Claude API', 'MCP', 'Power BI']
@@ -25,6 +26,20 @@ const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
       <input type="text" id="finder-input" placeholder={askSoon ? ask.soon.placeholder : ask.placeholder} aria-label={askSoon ? t.title : ask.openLong} maxlength="300" autocomplete="off" spellcheck="false" enterkeyhint="search" />
       <button class="finder-close mono" type="button" aria-label={t.close}><span>Esc</span></button>
     </div>
+        {/* the role check comes first: most people who open this are hiring */}
+        <div class="fit-start">
+          <p class="fit-ask">{fit.ask}</p><p class="fit-hint">{fit.hint}</p>
+          <div class="fit-roles">{roles(lang).map((r) => <button type="button" data-fit={r.id}>{r.n}</button>)}<button class="fit-paste" type="button" data-fit="ad">{fit.ad}</button></div>
+        </div>
+        <button class="ask-go fit-go" type="button" hidden><span class="mono">{fit.go}</span><b></b><kbd class="mono">→</kbd></button>
+        <section class="fit-view" aria-label={fit.kicker} tabindex="-1" hidden>
+          <button class="ask-back mono" type="button" data-fit-back>{fit.back}</button>
+          <form class="fit-form" hidden><label class="fit-title" for="fit-ad">{fit.adTitle}</label><textarea id="fit-ad" rows="9" maxlength="20000" aria-label={fit.adLabel} placeholder={fit.adPlaceholder} spellcheck="false"></textarea><button class="ask-write" type="submit">{fit.check}</button></form>
+          <div class="fit-result" aria-live="polite"></div>
+          <div class="fit-acts" hidden><a class="ask-write" href={`${base}#contact`}>{fit.write}</a><a href={lang === 'en' ? site.cvEn : site.cvDe} target="_blank" rel="noopener">{fit.cv} ↗</a><button type="button" data-fit-copy>{fit.copy}</button></div>
+          <p class="ask-note" hidden>{fit.note}</p>
+        </section>
+        <script is:inline type="application/json" class="fit-words" set:html={JSON.stringify({ lang, ...fit }).replace(/</g, '\\u003c')} />
         {askSoon && <p class="ask-build"><i class="ask-rs" aria-hidden="true">rs</i><span><b>{ask.soon.title}</b> {ask.soon.body}</span></p>}
         {/* what was typed, as a question: Enter sends it */}
         <button class="ask-go" type="button" hidden><span class="mono">{ask.barGo}</span><b></b><kbd class="mono">{ask.enter} ↵</kbd></button>
@@ -37,6 +52,7 @@ const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
           <div class="ask-text" aria-live="polite"></div>
           <a class="ask-write" href={`${base}#contact`} hidden>{ask.write}</a>
           <div class="ask-sources" hidden><h4 class="mono"></h4><ol></ol></div>
+          <button class="fit-strip" type="button">{fit.bar} <span aria-hidden="true">→</span></button>
           <p class="ask-note">{ask.note}</p>
         </section>
         <script is:inline type="application/json" class="ask-words" set:html={JSON.stringify({ lang, base, reasons, own: ask.own, note: ask.note, again: askSoon ? ask.soon.placeholder : ask.again, first: askSoon ? ask.soon.placeholder : ask.placeholder, searching: ask.searching, reading: ask.reading, sources: ask.sources, also: ask.also, kinds: ask.kinds, states: ask.states }).replace(/</g, '\\u003c')} />
@@ -51,7 +67,7 @@ const to = (href?: string) => (href?.startsWith('#') ? `${base}${href}` : href);
           <h3 class="mono">{name}</h3>
           <ul>
             {list.filter((e) => e.group === g).map((e) => (
-              <li data-text={e.text} style={e.color && `--c:${e.color}`}>
+              <li data-text={e.text} data-app={e.app} style={e.color && `--c:${e.color}`}>
                 <a href={to(e.href)} target={e.out ? '_blank' : undefined} rel={e.out ? 'noopener' : undefined}>
                   <span class="finder-logo">{e.app ? <Logo slug={e.app} size={44} /> : <img class="finder-brand" src={`/images/brands/${e.brand}`} alt="" width="44" height="44" loading="lazy" />}</span>
                   <span class="finder-text"><b>{e.title}</b><span>{e.line}</span></span>

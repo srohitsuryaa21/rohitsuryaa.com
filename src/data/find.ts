@@ -1,8 +1,8 @@
 // Everything the finder can show, built from the same data as the page: projects, papers, certificates and jobs.
 // A tool counts only where the text really names it, so a logo never promises more than there is.
-import { projects, localize } from './projects';
+import { more, projects, localize } from './projects';
 import { certs } from './certs';
-import { home, localePath, type Lang } from '../i18n/content';
+import { home, localePath, site, type Lang } from '../i18n/content';
 
 export interface Entry { group: 0 | 1 | 2 | 3; title: string; line: string; side: string; href?: string; out?: boolean; app?: string; brand?: string; color?: string; text: string }
 
@@ -13,8 +13,8 @@ export function entries(lang: Lang): Entry[] {
   const papers = projects.filter((p) => p.doi);
   const join = (...parts: string[]) => parts.join(' | ').toLowerCase();
   return [
-    ...projects.map((raw) => { const p = localize(raw, lang); return {
-      group: 0 as const, title: p.short, line: p.hook, side: p.metric, href: localePath(lang, `/work/${p.slug}/`), app: p.slug, color: p.color,
+    ...[...projects].sort((a, b) => +more.includes(a) - +more.includes(b)).map((raw) => { const p = localize(raw, lang); return {
+      group: 0 as const, title: p.short, line: p.hook, side: more.includes(raw) ? 'GitHub ↗' : p.metric, href: more.includes(raw) ? `${site.github}/${p.repo}` : localePath(lang, `/work/${p.slug}/`), out: more.includes(raw), app: p.slug, color: p.color,
       text: join(p.short, p.name, p.category, raw.category, p.year, p.tags.join(' | '), p.description, p.challenge, p.approach, p.result, raw.description, raw.approach),
     }; }),
     ...papers.map((p, i) => ({
@@ -41,7 +41,7 @@ export const hits = (tool: string) => { const re = new RegExp(pattern(tool)); re
 
 const icons: Record<string, string> = {
   python: 'python', pandas: 'pandas', numpy: 'numpy', 'scikit-learn': 'sklearn', tensorflow: 'tensorflow', pyspark: 'spark', 'power bi': 'powerbi', 'plotly dash': 'plotly', mlflow: 'mlflow',
-  fastapi: 'fastapi', react: 'react', azure: 'azure', docker: 'docker', git: 'git', 'ci/cd': 'githubactions', postgresql: 'postgresql', langgraph: 'langgraph', mcp: 'mcp', 'claude api': 'claude',
+  fastapi: 'fastapi', react: 'react', azure: 'azure', docker: 'docker', git: 'git', 'ci/cd': 'githubactions', 'github actions': 'githubactions', postgresql: 'postgresql', langgraph: 'langgraph', mcp: 'mcp', 'claude api': 'claude',
   java: 'java', 'spring boot': 'spring', 'c# / .net': 'csharp', solidity: 'solidity', ethereum: 'ethereum',
 };
 /** the logo of a tool, if it has one (public/images/brands) */

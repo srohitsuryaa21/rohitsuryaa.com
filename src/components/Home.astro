@@ -12,7 +12,7 @@ import Certificates from './Certificates.astro';
 import Publications from './Publications.astro';
 import Thinking from './Thinking.astro';
 import Journey from './Journey.astro';
-import { projects, localize } from '../data/projects';
+import { featured, fields, more, localize } from '../data/projects';
 import { askSoon, home, site, localePath, type Lang } from '../i18n/content';
 
 interface Props { lang: Lang }
@@ -27,7 +27,7 @@ const orgs: Record<string, { file: string; alt: string; name?: string; w: number
 const figures = ({ h, note, ...c }: Chart) => c;
 const manifesto = t.about.manifesto.split(/(\{\w+\}[.,]?)/).map((part) => { const m = part.match(/^\{(\w+)\}([.,]?)$/); return m ? { org: orgs[m[1]], end: m[2] } : { text: part }; });
 const other: Lang = lang === 'en' ? 'de' : 'en';
-const list = projects.map((p) => localize(p, lang));
+const list = featured.map((p) => localize(p, lang));
 const charts = cardCharts(lang);
 // a story tile shows the first sentence of each part of the case study
 const lead = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
@@ -76,7 +76,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
       </h1>
       <div class="hero-sub has-ask">
         <p class="mono"><b>{t.hero.name}</b> · {t.hero.sub} · <span class="open"><i class="pulse"></i>{t.hero.open}</span></p>
-        <button class="ask-bar" type="button" data-find="" data-why={t.hero.board[0].slug} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><i class="ask-rs" aria-hidden="true">rs</i><span>{t.hero.board[0].ask}</span><b>{t.ask.barGo}</b>{askSoon && <em class="ask-soon mono">{t.ask.soon.tag}</em>}</button>
+        <button class="ask-bar" type="button" data-find="" data-hire={t.fit.bar} data-why={t.hero.board[0].slug} aria-haspopup="dialog" aria-keyshortcuts="Control+K"><i class="ask-rs" aria-hidden="true">rs</i><span>{t.hero.board[0].ask}</span><b>{t.ask.barGo}</b>{askSoon && <em class="ask-soon mono">{t.ask.soon.tag}</em>}</button>
         <div class="hero-ctas">
           <a class="pill-link ghost-d" href="#work" data-magnetic>{t.hero.ctaWork} <span>↓</span></a>
           <a class="pill-link ghost-d" href="#contact" data-magnetic>{t.hero.ctaContact} <span>↗</span></a>
@@ -133,12 +133,17 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
           <h2 id="work-title">{t.work.title} <em>{t.work.titleEm}</em></h2>
           <p>{t.work.intro}</p>
         </div>
-        <ol class="work-list" aria-label={t.work.index}>
-          {list.map((p, i) => (
-            <li style={`--c:${p.color}`}><a href={work(p.slug)}><Logo slug={p.slug} size={44} /><b>{p.short}</b></a></li>
+        {/* four fields with two projects each; upright, only the two of the field in front are there */}
+        <ol class="work-fields" aria-label={t.work.index}>
+          {fields.map((f) => (
+            <li class="field">
+              <button class="field-name" type="button"><i aria-hidden="true"></i>{f[lang]}</button>
+              <ol class="work-list">
+                {f.slugs.map((slug) => { const p = list.find((x) => x.slug === slug)!; return <li style={`--c:${p.color}`}><a href={work(slug)}><Logo slug={slug} size={44} /><b>{p.short}</b></a></li>; })}
+              </ol>
+            </li>
           ))}
         </ol>
-        <div class="work-rail" aria-hidden="true"><i></i></div>
       </div>
       <div class="work-stage">
         {list.map((p, i) => (
@@ -147,7 +152,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
               <div class="panel-art"><Exhibit kind={p.art} /></div>
               <span class="panel-reel" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map(() => <i></i>)}</span>
               <span class="panel-index mono">{pad(i + 1)} / {pad(list.length)}</span>
-              <span class="panel-cat mono">{p.category}</span>
+              <span class="panel-cat mono">{fields.find((f) => f.slugs.includes(p.slug))![lang]}</span>
               {/* the project's story plays over its artwork (setupShotStories in scripts/site.ts) */}
               <span class="panel-tiles" aria-hidden="true">
                 <span class="tile tile-about" data-ms="5200"><small class="mono">{t.work.tiles[0]}</small><span>{p.description}</span></span>
@@ -170,7 +175,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
               <Tags tags={p.tags} lang={lang} />
               <div class="panel-links">
                 <a class="panel-play" href={work(p.slug)}><b>▶</b> {t.work.play}</a>
-                {p.repo && <a href={`${site.demos}/${p.repo}/`} target="_blank" rel="noopener">{t.work.demo} <span>↗</span></a>}
+                {p.repo && !p.noDemo && <a href={`${site.demos}/${p.repo}/`} target="_blank" rel="noopener">{t.work.demo} <span>↗</span></a>}
                 {p.repo && <a href={`${site.github}/${p.repo}`} target="_blank" rel="noopener">{t.work.source} <span>↗</span></a>}
                 {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">IEEE <span>↗</span></a>}
               </div>
@@ -179,10 +184,13 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
         ))}
       </div>
     </div></div>
-    <a class="work-outro" href={site.github} target="_blank" rel="noopener" data-cursor="GitHub">
-      <span class="mono">{t.work.more}</span>
-      <b>@srohitsuryaa21 <span>↗</span></b>
-    </a>
+    {/* the other projects: one logo each, straight to the code */}
+    <div class="work-outro">
+      <a class="work-github" href={site.github} target="_blank" rel="noopener" data-cursor="GitHub"><b>{t.work.more}</b> <span aria-hidden="true">↗</span></a>
+      <ul class="work-others">
+        {more.map((p) => <li style={`--c:${p.color}`}><a href={`${site.github}/${p.repo}`} target="_blank" rel="noopener"><Logo slug={p.slug} size={40} /><span>{p.short}</span></a></li>)}
+      </ul>
+    </div>
   </section>
 
   <!-- HOW I THINK (one set of dots, three proofs) -->

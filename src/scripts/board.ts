@@ -1,6 +1,7 @@
 // The flap board in the headline, after the departure board at Frankfurt airport. Every tile is a drum of letters that
 // only turns forward, so it has to pass each letter in between, and tiles stop at different moments, as on the real one.
-// The bar to the AI asks about the word that is showing, and a click on the board opens the same answer.
+// The bar to the AI asks about the word that is showing, and a click on the board opens the same answer. Every second time it
+// speaks to recruiters instead, and then opens the role check.
 const drum = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ,';
 const flip = 46; // ms for one leaf to fall
 const stay = 6500; // ms a word stays
@@ -59,14 +60,16 @@ export function createBoard(animate: boolean) {
     if (animate && !raf) raf = requestAnimationFrame(frame);
   };
 
-  let at = 0, timer = 0, held = false, seen = true;
+  let at = 0, turns = 0, timer = 0, held = false, seen = true;
   const show = (i: number) => {
     at = i;
     write(words[i].word);
-    if (!bar || !line || line.textContent === words[i].ask) return;
-    bar.dataset.why = words[i].slug;
+    if (!bar || !line) return;
+    const hire = turns++ % 2 === 1, say = hire ? bar.dataset.hire! : words[i].ask;
+    if (line.textContent === say) return;
+    if (hire) delete bar.dataset.why; else bar.dataset.why = words[i].slug;
     line.classList.add('is-out');
-    setTimeout(() => { line.textContent = words[at].ask; line.classList.remove('is-out'); }, 260);
+    setTimeout(() => { line.textContent = say; line.classList.remove('is-out'); }, 260);
   };
   const plan = () => {
     clearTimeout(timer);

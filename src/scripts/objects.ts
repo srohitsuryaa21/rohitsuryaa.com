@@ -294,7 +294,22 @@ const people = (n: number) => {
   ], { pitch: 0.2, yaw: -0.72, pivot: [0, 0, 0.07] });
 };
 
+const wiresAt = (lines: number[][][], colour: number) => { const at = wires(lines, 0.012); return (r: R): Dot => [...at(r), colour]; };
+/** two servers, and above them the three runners that come and go, one lit for every job */
+const fleet = (n: number) => {
+  const racks = [-0.5, 0.5], pods = [-0.72, 0, 0.72];
+  return make(n, [
+    [34, (r) => [...solid(r, racks[Math.floor(r() * 2)], -0.68, 0, 0.92, 0.5, 0.8, 0.5), 0]],
+    // the slots at the front, with their lamps
+    [11, wiresAt(racks.flatMap((x) => [-0.8, -0.68, -0.56].map((y) => [[x - 0.38, y, 0.41], [x + 0.22, y, 0.41]])), 0)],
+    [4, (r) => { const a = r() * TAU, d = Math.sqrt(r()) * 0.025; return [racks[Math.floor(r() * 2)] + 0.35 + Math.cos(a) * d, [-0.8, -0.68, -0.56][Math.floor(r() * 3)] + Math.sin(a) * d, 0.42, 1]; }],
+    [42, (r, i) => [...solid(r, pods[i % 3], 0.42, 0, 0.46, 0.46, 0.46, 0.66), 1]],
+    // what each of them gets from the servers
+    [9, (r, i) => { const x = pods[i % 3], t = Math.floor(r() * 9) / 9; return [x + (r() - 0.5) * 0.02, -0.4 + t * 0.56 + r() * 0.03, (r() - 0.5) * 0.02, 0.5]; }],
+  ], { pitch: 0.24, yaw: -0.45, pivot: [0, 0, 0] });
+};
+
 export const objects: Record<string, (n: number) => Shape> = {
-  'luxury-concierge': car, 'airline-analytics': airliner, 'powerco-churn': pylon, 'financial-chatbot': report, 'mcp-document-chat': cabinet,
+  fleetproof: fleet, 'luxury-concierge': car, 'airline-analytics': airliner, 'powerco-churn': pylon, 'financial-chatbot': report, 'mcp-document-chat': cabinet,
   'finguard-payops': vault, 'defi-farmer-platform': field, 'aviation-delay-ontology': tower, 'silverstone-telemetry': racer, 'employee-attrition': people,
 };
