@@ -4,10 +4,10 @@
   --paper:#e8edf0; --paper-2:#d6dde1;
   --fg-dim:#87939a; --line-d:#ffffff1f; --line-l:#0a0d0f24; --l-2:#37434a; --l-dim:#55626a;
   --accent:#5cc4f5; --hot:#5cc4f5; --scene:var(--accent); /* --hot stays bright in both modes and carries black text, --scene colours the moving dots */
-  --card:#f8fafb; --r:5px; --track:-.045em; --track-s:-.025em; /* light cards, corners, letter spacing of big and small headings */
+  --card:#f8fafb; --r:5px; --track:-.045em; --track-s:-.012em; --wide:116%; /* light cards, corners, letter spacing of big and small headings */
   --fg-2:#bcc6cc; --fg-3:#d0d8dc; --fg-4:#68747b; --wr:255 255 255; --pr:232 237 240;
   --bad:#ff6b6b; --sa:#ff8a5b; --sb:#7fb2ff; --up:#ff8a7a; --down:#8fd19e; --hl-mix:100%;
-  --display:'B612',system-ui,sans-serif; /* drawn for the cockpit screens of Airbus: one family for everything */
+  --display:'Site Arrows','Archivo Variable',system-ui,sans-serif; /* one family: wide for headlines and numbers, normal for text */
   --gutter:clamp(16px,4vw,64px);
   --ease:cubic-bezier(.65,0,.35,1);
   color-scheme:dark;
@@ -105,7 +105,7 @@ em{font-style:normal}
 /* three things with air between them: who, what, and the AI. The ways on wait at the bottom edge */
 .hero-who{margin-bottom:clamp(18px,3.8vh,40px);color:var(--fg-dim);text-shadow:0 0 4px var(--ink),0 0 4px var(--ink),0 0 8px var(--ink),0 0 8px var(--ink)}
 .hero-who b{margin-right:1.4em;font-weight:inherit;color:var(--paper)}
-.hero-title{font:700 clamp(34px,min(4.1vw,8.1vh),98px)/1.06 var(--display);letter-spacing:-.06em;max-width:none}
+.hero-title{font:700 clamp(32px,min(3.9vw,7.7vh),92px)/1.06 var(--display);letter-spacing:-.06em;max-width:none}
 .hero-title em{color:var(--accent)}
 /* the flap board: black tiles in every mode, like the real one */
 .board{display:inline-flex;gap:.045em;vertical-align:middle;margin:.02em 0 .06em .1em;letter-spacing:0;font-size:.98em}
@@ -132,7 +132,7 @@ em{font-style:normal}
 .pill-link.ghost-d{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgb(var(--pr) / .33)}
 .pill-link.ghost-d:hover{background:var(--paper);color:var(--ink)}
 .board.is-link{cursor:pointer}
-:root:lang(de) .hero-title{font-size:clamp(31px,min(3.8vw,7.8vh),92px)}
+:root:lang(de) .hero-title{font-size:clamp(30px,min(3.6vw,7.3vh),86px)}
 .ask-why{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 16px}
 .ask-why p{width:100%;padding-bottom:2px;color:var(--fg-dim)}
 .ask-why button{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:12px;background:rgb(var(--wr) / .07);font-weight:600;font-size:14.5px;letter-spacing:-.02em;transition:background .25s}
@@ -175,7 +175,7 @@ em{font-style:normal}
 .numbers li{display:flex;flex-direction:column;gap:8px;padding:clamp(34px,3.6vw,56px) 22px clamp(36px,4vw,60px);border-right:1px solid var(--line-d)}
 .numbers li:first-child{padding-left:0}
 .numbers li:last-child{border-right:0}
-.num{font:700 clamp(44px,6.2vw,108px)/.9 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--paper)}
+.num{font:700 clamp(38px,5.5vw,98px)/.9 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--paper)}
 .numbers li:nth-child(odd) .num{color:var(--accent)}
 .num-label{font-weight:600;font-size:17px;margin-top:16px;letter-spacing:-.01em}
 .num-note{color:var(--fg-dim)}
@@ -268,7 +268,8 @@ em{font-style:normal}
 .motion-h .panel-reel{top:6px;left:0;right:auto;width:44%}
 .motion-h .panel-tiles{right:auto;width:45%}
 .motion-h .panel-metric{left:0;bottom:auto;top:50%;margin-top:-.2em;width:44%;transform:translateY(-50%);gap:14px}
-.motion-h .panel-metric b{font-size:clamp(76px,min(10vw,21svh),180px)}
+/* --fit: long numbers a little smaller, so each stays on one line */
+.motion-h .panel-metric b{font-size:calc(var(--fit,1) * clamp(76px,min(10vw,21svh),180px))}
 .motion-h .panel-metric small{font-size:13px;max-width:38ch;text-wrap:balance}
 .motion-h .panel-info{position:absolute;left:0;right:0;bottom:0;height:82px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;grid-template-areas:"logo title links" "logo hook tags";column-gap:18px;row-gap:4px;align-items:center;align-content:center}
 .motion-h .panel-logo{grid-area:logo;margin:0;align-self:center;width:62px;height:62px}
@@ -837,7 +838,7 @@ button.net-node:hover .net-tile{transform:scale(1.14)}
   .hero{padding-top:90px}
   /* long German words ("Vertrauenswürdige") must fit one line at phone width */
   .case-hero h1{font-size:10.5vw}
-  .hero-title{font-size:clamp(34px,10.4vw,58px)}
+  .hero-title{font-size:clamp(29px,8.6vw,58px)}
   .section-label{flex-wrap:wrap;gap:6px 16px}
   .section-label>span:last-child:not(:first-child){margin-left:0;text-align:left;width:100%}
   .numbers li{padding:40px 12px 28px}
@@ -960,8 +961,8 @@ button.net-node:hover .net-tile{transform:scale(1.14)}
 .case-back:hover{color:var(--paper)}
 .case-logo{margin:clamp(20px,4vh,40px) 0 clamp(14px,2.4vh,24px);width:clamp(60px,9vh,84px);height:auto;aspect-ratio:1}
 .case-meta{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--sc)}
-.case-hero h1{font:800 clamp(34px,min(5.9vw,10.2svh),112px)/.96 var(--display);letter-spacing:-.065em;margin:14px 0 clamp(18px,3.4vh,34px);max-width:15ch;text-wrap:balance}
-@media (min-width:900px) and (max-height:680px){.case-hero{padding-top:74px;padding-bottom:18px}.case-hero h1{font-size:min(4.9vw,9svh);margin:8px 0 14px}.case-logo{width:50px;margin:12px 0 10px}}
+.case-hero h1{font:800 clamp(31px,min(5.2vw,9svh),98px)/.98 var(--display);letter-spacing:-.065em;margin:14px 0 clamp(18px,3.4vh,34px);max-width:15ch;text-wrap:balance}
+@media (min-width:900px) and (max-height:680px){.case-hero{padding-top:74px;padding-bottom:18px}.case-hero h1{font-size:min(4.4vw,8.2svh);margin:8px 0 14px}.case-logo{width:50px;margin:12px 0 10px}}
 .case-hero h1 em{color:var(--sc)}
 .case-sum{align-self:stretch;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
 .case-sum>div>p:not(.case-metric){font-size:clamp(16px,min(1.45vw,2.5vh),22px);line-height:1.45;color:var(--fg-2);max-width:48ch;text-wrap:pretty}
@@ -1256,7 +1257,7 @@ body:has(.finder[open]) .cursor{opacity:0}
 .upright.motion-h .tile-chart>b{font-size:clamp(16px,min(4.4vw,2.6svh),28px)}
 .upright.motion-h .tile-end{align-items:center;text-align:center}
 .upright.motion-h .panel-metric{top:79%;width:100%;gap:8px}
-.upright.motion-h .panel-metric b{font-size:clamp(60px,min(21vw,12svh),150px)}
+.upright.motion-h .panel-metric b{font-size:calc(var(--fit,1) * clamp(60px,min(21vw,12svh),150px))}
 .upright.motion-h .panel-metric small{font-size:12px}
 .upright.motion-h .panel-info{height:var(--foot);grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo title" "logo hook" "links links";gap:2px 14px;align-content:end}
 .upright.motion-h .panel-logo{width:50px;height:50px}
@@ -1357,14 +1358,14 @@ body:has(.finder[open]) .cursor{opacity:0}
 
 /* the first screen on tablets and phones */
 @media (max-width:899px){
-  .hero-title{font-size:clamp(34px,9.6vw,74px)}:root:lang(de) .hero-title{font-size:clamp(32px,8.8vw,68px)}
+  .hero-title{font-size:clamp(29px,8.6vw,64px)}:root:lang(de) .hero-title{font-size:clamp(27px,7.7vw,58px)}
   .hero-who b,.hero-who span{display:block}.hero-who span{margin-top:3px}
   .hero-ctas{gap:8px 22px;font-size:clamp(14.5px,4vw,16px)}
 }
 @media (min-width:600px) and (max-width:1100px) and (orientation:portrait){.hero,.motion .hero{min-height:68svh;height:auto}}
 /* a phone on its side: the question is on the first screen too */
 @media (max-height:500px) and (orientation:landscape){
-  .hero-title,:root:lang(de) .hero-title{font-size:clamp(30px,10.5vh,48px)}
+  .hero-title,:root:lang(de) .hero-title{font-size:clamp(27px,9.4vh,42px)}
   .hero-who{margin-bottom:10px}.hero-who b,.hero-who span{display:inline}.hero-who span{margin:0}
   .hero-sub{flex-direction:row;align-items:center;gap:14px 28px;margin-top:18px}.ask-bar .ask-orb{width:76px;height:76px}
 }
@@ -1388,3 +1389,10 @@ body:has(.finder[open]) .cursor{opacity:0}
 :root .paper{background:var(--card)}:root .pf-blade{fill:var(--card)}
 @media (max-width:599px){:root .finder-top input{font-size:16px;font-weight:400;letter-spacing:-.02em}}
 @media (max-width:374px){:root .finder-top{gap:10px;padding-inline:16px}}
+/* Archivo's wide cut carries everything that is read from a distance. The font shorthand resets the width, so it is set here, last */
+:root :is(h1,h2,h3,.hero-title,.manifesto-text,.num,.panel-metric b,.case-metric b,.contact-title,.next-case b,.loader-words,.loader-count,.work-github,.lead,.fit-verdict){font-stretch:var(--wide)}
+:root .flap{font-stretch:96%} /* the tiles of the flap board are narrow */
+:root .art-word{font-stretch:84%}
+:root .contact-title{line-height:.98}
+@media (max-width:599px){:root:lang(de) .contact-title{font-size:clamp(34px,10.4vw,56px)}}
+:root :is(.panel-metric b,.case-metric b){white-space:nowrap}

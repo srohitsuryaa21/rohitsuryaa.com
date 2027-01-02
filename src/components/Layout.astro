@@ -1,12 +1,12 @@
 ---
-import '@fontsource/b612/400.css';
-import '@fontsource/b612/700.css';
+import '@fontsource-variable/archivo/standard.css';
+import '../fonts/arrows.css';
 import '../styles/site.css';
 import { localePath, type Lang } from '../i18n/content';
 interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; /** id that must be on the page before it is first shown, so a page transition can find it */ expect?: string }
 const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [], expect } = Astro.props;
 // raise this when the share images change: LinkedIn, WhatsApp and Slack keep their own copy per address
-const ogVersion = '?v=5';
+const ogVersion = '?v=6';
 const url = (l: Lang) => `https://rohitsuryaa.com${localePath(l, path)}`;
 const abs = (p: string) => `https://rohitsuryaa.com${p}`;
 // project pages are prepared as soon as the cursor rests on their link, so they open at once

@@ -167,7 +167,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
               </span>
               <span class="tile-zone" data-step="-1" data-cursor={t.work.tilePrev}></span>
               <span class="tile-zone" data-step="1" data-cursor={t.work.tileNext}></span>
-              <span class="panel-metric"><b>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
+              <span class="panel-metric"><b style={p.metric.length > 6 ? `--fit:${p.metric.length > 7 ? .82 : .95}` : undefined}>{p.metric}</b><small class="mono">{p.metricLabel}</small></span>
             </a>
             <div class="panel-info">
               <Logo slug={p.slug} size={60} class="panel-logo" />
