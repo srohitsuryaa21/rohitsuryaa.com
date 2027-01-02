@@ -6,7 +6,7 @@ import math
 import sys
 from pathlib import Path
 
-C, O, K = "#ece8df", "#ff4d1f", "#171715"
+C, O, K = "#e8edf0", "#5cc4f5", "#13181b"
 
 
 def fill(d, c=C): return f'<path d="{d}" fill="{c}"/>'
@@ -41,7 +41,7 @@ MARKS = {
     # a speech bubble that answers with figures
     "financial-chatbot": fill("M18 11H46A9 9 0 0 1 55 20V37A9 9 0 0 1 46 46H31L20 55V46H18A9 9 0 0 1 9 37V20A9 9 0 0 1 18 11Z") + box(19, 29, 6.500, 9, 1.500, K) + box(28.750, 24, 6.500, 14, 1.500, K) + box(38.500, 18, 6.500, 20, 1.500, O),
     # a document on a cable
-    "mcp-document-chat": fill("M16 5H34L45 16V37A4 4 0 0 1 41 41H16A4 4 0 0 1 12 37V9A4 4 0 0 1 16 5Z") + line("M20.500 23H36.500M20.500 31H30", 4, K) + fill("M34 5L45 16H36A2 2 0 0 1 34 14Z", O) + line("M24 45V48A7 7 0 0 0 31 55H42", 5, O) + '<circle cx="49.500" cy="55" r="5" fill="none" stroke="#ff4d1f" stroke-width="4.500"/>',
+    "mcp-document-chat": fill("M16 5H34L45 16V37A4 4 0 0 1 41 41H16A4 4 0 0 1 12 37V9A4 4 0 0 1 16 5Z") + line("M20.500 23H36.500M20.500 31H30", 4, K) + fill("M34 5L45 16H36A2 2 0 0 1 34 14Z", O) + line("M24 45V48A7 7 0 0 0 31 55H42", 5, O) + '<circle cx="49.500" cy="55" r="5" fill="none" stroke="#5cc4f5" stroke-width="4.500"/>',
     # a shield with the F cut out, one arm is the payment
     "finguard-payops": fill("M32 6L53 13.500V31C53 43.500 44.500 52.500 32 58C19.500 52.500 11 43.500 11 31V13.500Z") + fill("M23 19H43V25.500H29.500V45H23Z", K) + box(32.500, 29.500, 10.500, 6.500, 0, O),
     # a sprout growing inside a block
@@ -49,9 +49,9 @@ MARKS = {
     # a clock made of linked records, the late plane is its hand
     "aviation-delay-ontology": arc(22, 0, 359.900, 4) + "".join(dot(*at(22, a), 8, K) + dot(*at(22, a), 5.500) for a in (0, 90, 180, 270)) + f'<g transform="translate(32 32) rotate(-45) scale(.5)">{fill(plane, O)}</g>',
     # a battery leaning into the corner
-    "silverstone-telemetry": '<g transform="translate(8.500 0) skewX(-15)">' + '<rect x="8" y="18" width="42" height="28" rx="6" fill="none" stroke="#ece8df" stroke-width="5"/>' + box(54, 26, 5, 12, 2) + box(15.500, 25.500, 7, 13, 1.500) + box(25.500, 25.500, 7, 13, 1.500) + box(35.500, 25.500, 7, 13, 1.500, O) + "</g>",
+    "silverstone-telemetry": '<g transform="translate(8.500 0) skewX(-15)">' + '<rect x="8" y="18" width="42" height="28" rx="6" fill="none" stroke="#e8edf0" stroke-width="5"/>' + box(54, 26, 5, 12, 2) + box(15.500, 25.500, 7, 13, 1.500) + box(25.500, 25.500, 7, 13, 1.500) + box(35.500, 25.500, 7, 13, 1.500, O) + "</g>",
     # one leaves the group
-    "employee-attrition": "".join(dot(x, y, 5.200) for y in (22, 36.500, 51) for x in (13, 27.500, 42) if (x, y) != (42, 22)) + '<circle cx="42" cy="22" r="4.200" fill="none" stroke="#6f6c66" stroke-width="2" stroke-dasharray="2.600 2.600"/>' + dot(53, 11, 6.200, O),
+    "employee-attrition": "".join(dot(x, y, 5.200) for y in (22, 36.500, 51) for x in (13, 27.500, 42) if (x, y) != (42, 22)) + '<circle cx="42" cy="22" r="4.200" fill="none" stroke="#68747b" stroke-width="2" stroke-dasharray="2.600 2.600"/>' + dot(53, 11, 6.200, O),
     # live picture, sent both ways
     "aerolink": arc(15, 52, 128, 5) + arc(24, 48, 132, 5) + arc(15, 232, 308, 5) + arc(24, 228, 312, 5) + poly([(28, 24.500), (28, 39.500), (39, 32)], O),
     # a steering wheel that is also a chip
@@ -62,7 +62,7 @@ MARKS = {
 
 
 def tile(name):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect x=".75" y=".75" width="78.500" height="78.500" rx="18" fill="{K}" stroke="#33312d" stroke-width="1.500"/>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect x=".75" y=".75" width="78.500" height="78.500" rx="18" fill="{K}" stroke="#2b353b" stroke-width="1.500"/>'
             f'<g transform="translate(8 8)">{MARKS[name]}</g></svg>\n')
 
 

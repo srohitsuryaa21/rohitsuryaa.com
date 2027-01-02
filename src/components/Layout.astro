@@ -1,14 +1,12 @@
 ---
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/b612/400.css';
+import '@fontsource/b612/700.css';
 import '../styles/site.css';
 import { localePath, type Lang } from '../i18n/content';
 interface Props { title: string; description: string; path?: string; bodyClass?: string; lang?: Lang; image?: string; imageAlt?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; /** id that must be on the page before it is first shown, so a page transition can find it */ expect?: string }
 const { title, description, path = '/', bodyClass, lang = 'en', image = `/og/home-${lang}.jpg`, imageAlt = title, type = 'website', schema = [], expect } = Astro.props;
 // raise this when the share images change: LinkedIn, WhatsApp and Slack keep their own copy per address
-const ogVersion = '?v=4';
+const ogVersion = '?v=5';
 const url = (l: Lang) => `https://rohitsuryaa.com${localePath(l, path)}`;
 const abs = (p: string) => `https://rohitsuryaa.com${p}`;
 // project pages are prepared as soon as the cursor rests on their link, so they open at once
@@ -23,7 +21,7 @@ const speculation = { prerender: [{ where: { or: [{ href_matches: '/work/*' }, {
   <meta name="description" content={description} />
   <meta name="author" content="Rohit Suryaa Saravanan" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0d0d0c" />
+  <meta name="theme-color" content="#0a0d0f" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
@@ -49,7 +47,7 @@ const speculation = { prerender: [{ where: { or: [{ href_matches: '/work/*' }, {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={abs(image + ogVersion)} />
   {schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })} />}
-  <script is:inline>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f8f5ee'}}catch(e){}</script>
+  <script is:inline>document.documentElement.classList.replace('no-js','js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#e9eef0'}}catch(e){}</script>
   {expect && <link rel="expect" href={`#${expect}`} blocking="render" />}
   <script is:inline src="/page-transition.js"></script>
   <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />

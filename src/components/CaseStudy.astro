@@ -84,7 +84,7 @@ const pageUrl = `${origin}${localePath(lang, path)}`;
     </div>
   </section>
   {Story && <a class="case-play" href="#story">
-    <span class="case-play-btn" aria-hidden="true">▶</span>
+    <span class="case-play-btn" aria-hidden="true"><svg class="play-sign" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg></span>
     <span class="case-play-q">{q(project.hook)}</span>
     <span class="case-play-meta mono"><b>{t.play}</b> · {project.scenes} {t.scenes} · {t.scroll} ↓</span>
   </a>}

@@ -94,7 +94,7 @@ export const home = {
     work: {
       label: 'What I built', title: 'Four fields.', titleEm: 'Eight projects.',
       intro: 'One from a real factory line. Seven with all the code on GitHub.',
-      index: 'Project index', cursor: 'Play ▶', play: 'Play the story', demo: 'Live demo', tiles: ['The project', 'The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
+      index: 'Project index', cursor: 'Play', play: 'Play the story', demo: 'Live demo', tiles: ['The project', 'The question', 'The problem', 'In numbers', 'What I built', 'What came out of it', 'Now watch the whole story'], tilePrev: '← Back', tileNext: 'Next →', scenes: 'scenes', caseStudy: 'Case study', story: 'Interactive story', source: 'Source', more: 'More on GitHub',
     },
     principles: {
       label: 'How I think', aside: 'Three rules, with proof',
@@ -185,7 +185,7 @@ export const home = {
       note: 'Hier rät keine KI. Die Liste kommt aus meinen Projekten, meinem Beruf und meinen Zertifikaten, und jeder Beleg ist ein Link. Bei einer Stelle gelten die Kenntnisse, die solche Anzeigen meist verlangen, bei Ihrer Anzeige die genannten.',
     },
     ask: {
-      soon: { tag: 'Neu', title: 'Der Stellen Check geht schon.', body: 'Freie Fragen an meine KI kommen bald. Bis dahin stehen unten Antworten in meinen eigenen Worten.', placeholder: 'Tool oder Projekt eintippen …' },
+      soon: { tag: 'Neu', title: 'Der Stellen Check geht schon.', body: 'Freie Fragen an meine KI kommen bald. Bis dahin stehen unten Antworten in meinen eigenen Worten.', placeholder: 'Tool oder Projekt …' },
       dock: 'Fragen Sie meine KI', openLong: 'Etwas fragen oder ein Projekt finden', bar: 'Fragen Sie meine KI alles über mich', barGo: 'KI fragen', why: 'Fragen, warum ich es gebaut habe', own: 'In meinen eigenen Worten, aus der Fallstudie auf dieser Seite.',
       placeholder: 'Frage stellen oder Tool eintippen …', again: 'Noch eine Frage …', label: 'Den Assistenten fragen', enter: 'Enter',
       try: 'Das fragen Arbeitgeber oft', examples: ['Hat Rohit im Beruf mit SQL gearbeitet?', 'Wie gut spricht Rohit Deutsch?', 'Was war Rohits eigener Teil im Projekt mit JUMO?', 'Welche Projekte nutzen KI Agenten?'],
@@ -209,7 +209,7 @@ export const home = {
     work: {
       label: 'Was ich gebaut habe', title: 'Vier Gebiete.', titleEm: 'Acht Projekte.',
       intro: 'Eins aus einer echten Fertigungslinie. Sieben mit dem ganzen Code auf GitHub.',
-      index: 'Projektübersicht', cursor: 'Abspielen ▶', play: 'Story abspielen', demo: 'Live Demo', tiles: ['Das Projekt', 'Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
+      index: 'Projektübersicht', cursor: 'Abspielen', play: 'Story abspielen', demo: 'Live Demo', tiles: ['Das Projekt', 'Die Frage', 'Das Problem', 'In Zahlen', 'Was ich gebaut habe', 'Was dabei herauskam', 'Jetzt die ganze Story ansehen'], tilePrev: '← Zurück', tileNext: 'Weiter →', scenes: 'Szenen', caseStudy: 'Fallstudie', story: 'Interaktive Story', source: 'Code', more: 'Mehr auf GitHub',
     },
     principles: {
       label: 'Wie ich denke', aside: 'Drei Regeln, mit Beleg',

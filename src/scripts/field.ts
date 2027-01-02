@@ -1,3 +1,4 @@
+import { tone } from './tones';
 // "Find the signal": a dot-matrix field that shows a noisy data series which
 // settles into a clean fitted curve as `progress` goes from 0 to 1.
 // Dots near the pointer light up. Pure 2D canvas, no dependencies.
@@ -35,7 +36,7 @@ export function createField(canvas: HTMLCanvasElement, { animate }: FieldOptions
   };
 
   const draw = () => {
-    const ink = document.documentElement.dataset.theme === 'light' ? '13,13,12' : '236,232,223';
+    const [ink, signal] = [tone('--paper'), tone('--scene')].map((c) => c.map((v) => Math.round(v * 255)).join());
     ctx.clearRect(0, 0, w, h);
     const sigma = gap * (0.55 + 1.1 * (1 - progress));
     const twoS2 = 2 * sigma * sigma;
@@ -62,7 +63,7 @@ export function createField(canvas: HTMLCanvasElement, { animate }: FieldOptions
     for (const [x, y, k, m, r] of hot) {
       // signal dots are vermilion, pointer-lit dots are bone
       const a = Math.min(0.9, k * 0.8 + m * 0.35);
-      ctx.fillStyle = k >= m ? `rgba(255,77,31,${a})` : `rgba(${ink},${a})`;
+      ctx.fillStyle = k >= m ? `rgba(${signal},${a})` : `rgba(${ink},${a})`;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -70,7 +71,7 @@ export function createField(canvas: HTMLCanvasElement, { animate }: FieldOptions
 
     // the fitted line fades in as the noise disappears
     if (progress > 0.35) {
-      ctx.strokeStyle = `rgba(255,77,31,${Math.min(0.7, (progress - 0.35) * 1.1)})`;
+      ctx.strokeStyle = `rgba(${signal},${Math.min(0.7, (progress - 0.35) * 1.1)})`;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       for (let i = 0; i < cols; i++) {

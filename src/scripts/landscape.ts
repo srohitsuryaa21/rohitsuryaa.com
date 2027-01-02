@@ -1,3 +1,4 @@
+import { tone } from './tones';
 // The opening: raw data as a landscape of dots you fly over. Scrolling lets every dot fall onto one clean curve
 // ("Signal found"). The cursor lifts a small hill. The AI's globe is made of the same rows of dots: it rises out of the ground,
 // sends a ripple over the land when it speaks and becomes an arrow when you point at its button. All the movement is worked out on the graphics card, so it costs
@@ -167,7 +168,6 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
   let globe: [number, number, number] = [0, 0, .001], form = animate ? 0 : 1, arrow = 0, arrowTo = 0, speak = 0, ring = 9, said = false;
 
   const draw = () => {
-    const light = document.documentElement.dataset.theme === 'light';
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -179,8 +179,7 @@ export function createLandscape(canvas: HTMLCanvasElement, { animate }: { animat
     gl.uniform2f(u.uPtr, ptr.x, ptr.y);
     gl.uniform1f(u.uPtrOn, on);
     gl.uniform4f(u.uQuiet, ...quiet);
-    if (light) { gl.uniform3f(u.uCool, 0.05, 0.05, 0.047); gl.uniform3f(u.uHot, 0.9, 0.26, 0.06); }
-    else { gl.uniform3f(u.uCool, 0.925, 0.91, 0.875); gl.uniform3f(u.uHot, 1, 0.3, 0.12); }
+    gl.uniform3f(u.uCool, ...tone('--paper')); gl.uniform3f(u.uHot, ...tone('--scene'));
     gl.uniform3f(u.uGlobe, ...globe);
     gl.uniform1f(u.uForm, form);
     gl.uniform1f(u.uArrow, arrow * arrow * (3 - 2 * arrow));

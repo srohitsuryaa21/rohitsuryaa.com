@@ -2,7 +2,7 @@
 // Run from the repo root:  node scripts/brand/render-seo.mjs
 // Needs playwright-core (npm i -D playwright-core, or point NODE_PATH at an install) and Google Chrome.
 import { chromium } from 'playwright-core';
-import { mkdirSync, copyFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { featured, projects, localize } from '../../src/data/projects.ts';
@@ -48,7 +48,22 @@ for (const [size, file] of [[180, 'apple-touch-icon.png'], [192, 'icon-192.png']
   await page.locator('img').evaluate((img) => img.decode());
   await page.locator('img').screenshot({ path: out(file), omitBackground: true });
 }
-// the multi size .ico for old browsers and Windows comes from the brand kit
-copyFileSync(resolve(repo, '../Rohit Suryaa Brand Kit/02 App and browser icons/favicon.ico'), out('favicon.ico'));
+// the multi size .ico for old browsers and Windows: the same mark as PNG pictures in one file
+const mark = pathToFileURL(resolve(repo, 'public/favicon.svg')).href, sizes = [16, 32, 48], pngs = [];
+for (const size of sizes) {
+  await page.setViewportSize({ width: size, height: size });
+  await page.setContent(`<style>html,body{margin:0}img{display:block;width:${size}px;height:${size}px}</style><img src="${mark}">`);
+  await page.locator('img').evaluate((img) => img.decode());
+  pngs.push(await page.locator('img').screenshot({ omitBackground: true }));
+}
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
+let at = head.length;
+sizes.forEach((size, i) => {
+  const o = 6 + 16 * i;
+  head[o] = size; head[o + 1] = size; head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(pngs[i].length, o + 8); head.writeUInt32LE(at, o + 12);
+  at += pngs[i].length;
+});
+writeFileSync(out('favicon.ico'), Buffer.concat([head, ...pngs]));
 await browser.close();
 console.log('ok');

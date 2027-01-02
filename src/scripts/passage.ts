@@ -109,7 +109,7 @@ export function fit(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
 /** The page's ink and accent colours, read again when the visitor changes the mode. */
 export function inks(el: HTMLElement) {
   const c = { fg: '', accent: '', dim: '' };
-  const read = () => { const s = getComputedStyle(el); c.fg = s.getPropertyValue('--paper').trim(); c.accent = s.getPropertyValue('--accent').trim(); c.dim = s.getPropertyValue('--fg-dim').trim(); };
+  const read = () => { const s = getComputedStyle(el); c.fg = s.getPropertyValue('--paper').trim(); c.accent = s.getPropertyValue('--scene').trim(); c.dim = s.getPropertyValue('--fg-dim').trim(); };
   new MutationObserver(read).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   read();
   return c;

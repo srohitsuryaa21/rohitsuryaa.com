@@ -163,7 +163,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
                 <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[3]}</small><b>{charts[p.slug][0].h}</b><CardChart chart={charts[p.slug][0]} /><em class="mono">{charts[p.slug][0].note}</em></span>
                 <span class="tile"><small class="mono">{t.work.tiles[4]}</small><span>{lead(p.approach)}</span></span>
                 <span class="tile tile-chart" data-ms="4600"><small class="mono">{t.work.tiles[5]}</small><b>{charts[p.slug][1].h}</b><CardChart chart={charts[p.slug][1]} /><em class="mono">{charts[p.slug][1].note}</em></span>
-                <span class="tile tile-end"><i>▶</i><span>{t.work.tiles[6]}</span><small class="mono">{p.scenes} {t.work.scenes}</small></span>
+                <span class="tile tile-end"><i><svg class="play-sign" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg></i><span>{t.work.tiles[6]}</span><small class="mono">{p.scenes} {t.work.scenes}</small></span>
               </span>
               <span class="tile-zone" data-step="-1" data-cursor={t.work.tilePrev}></span>
               <span class="tile-zone" data-step="1" data-cursor={t.work.tileNext}></span>
@@ -176,7 +176,7 @@ const work = (slug: string) => localePath(lang, `/work/${slug}/`);
               <p class="panel-hook">{p.hook}</p>
               <Tags tags={p.tags} lang={lang} />
               <div class="panel-links">
-                <a class="panel-play" href={work(p.slug)}><b>▶</b> {t.work.play}</a>
+                <a class="panel-play" href={work(p.slug)}><b><svg class="play-sign" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg></b> {t.work.play}</a>
                 {p.repo && !p.noDemo && <a href={`${site.demos}/${p.repo}/`} target="_blank" rel="noopener">{t.work.demo} <span>↗</span></a>}
                 {p.repo && <a href={`${site.github}/${p.repo}`} target="_blank" rel="noopener">{t.work.source} <span>↗</span></a>}
                 {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">IEEE <span>↗</span></a>}
